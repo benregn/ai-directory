@@ -1,0 +1,31 @@
+tests/test_parse_detail.py
+  s_fc8d09e21496b6::t_ca929d7c410775 923-996
+data/verify-report.json
+  s_fc8d09e21496b6::t_a28c00624f5775 2
+githits_directory/parse.py
+  s_fc8d09e21496b6::t_05546332509f79 317-325
+  s_fc8d09e21496b6::t_5f341dfbe2fb35 362-365
+  s_fc8d09e21496b6::t_f0b494aa382871 30-44,66-71,73-75
+  s_fc8d09e21496b6::t_4b8cd910200a26 722,790-793
+data/listings.jsonl
+  s_fc8d09e21496b6::t_7827e7b4b71e04 1-239
+tests/test_replay.py
+  s_fc8d09e21496b6::t_7e6bbe621023db 193
+  s_fc8d09e21496b6::t_50b1ffe928043b 179-192,194-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a43a4aae0c9d35f16921d0b2cd8420284f0ae620",
+  "prompts": {},
+  "sessions": {
+    "s_fc8d09e21496b6": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "issue-15-impl",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
