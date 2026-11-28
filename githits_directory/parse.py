@@ -27,15 +27,21 @@ exactly these levels:
   logo then body is required in order inside the anchor; title, summary,
   meta is required in order inside the body (violations surface as
   `malformed-similar-card`); every field comes only from its template
-  position — name and badges only from direct children of the title
-  container, summary/category/stars only from their own containers, the
-  logo URL only from the validated logo child, which must be exactly one
-  image or the initials span. Field-class markup anywhere else cannot
-  contaminate extraction, and every leftover element or visible text node
-  at every level surfaces;
-- embedded media (img, video, audio, iframe, picture, source) inside any
-  whole-text leaf surfaces: text extraction cannot capture media, so media
-  would otherwise be visible content with no trace anywhere.
+  position — the name only from the classed listing-card-name heading as a
+  direct child of the title container (h3 in detail and index cards, h2 in
+  category cards: the heading level is page context, the class is the
+  template identity), badges only from direct children of the title,
+  summary/category/stars only from their own containers, the logo URL only
+  from the validated logo child — exactly one image or the initials span;
+  a logo with neither surfaces as `malformed-similar-card`. Field-class
+  markup anywhere else cannot contaminate extraction, and every leftover
+  element or visible text node at every level surfaces;
+- embedded media — only these elements: img, video, audio, iframe, picture,
+  source — inside any whole-text leaf or terminal position (overview
+  paragraphs, the audience line, feature bullets, detail labels and values,
+  card text spans, the more-link anchor, the logo initials) surfaces: text
+  extraction cannot capture media, so media would otherwise be visible
+  content with no trace anywhere.
 
 Deliberately outside the guarantee:
 
@@ -57,9 +63,16 @@ Deliberately outside the guarantee:
   badge/stars spans and the audience line, every character of visible text
   is captured, so no text can hide — but formatting markup inside them (an
   em, a nested span) is flattened into that text without positional audit;
+- the more-link anchor's interior is navigation furniture: its href and
+  category flag are extracted and its media audited, but its icon and
+  generated label text ("See all N in X") are template chrome, not content
+  — interior text drift there is not audited. The logo initials interior
+  is likewise decorative furniture — derived letters duplicating the card
+  name, extracted nowhere — with its media audited;
 - index and category pages: discovery surfaces. parse_card serves them
-  without the audit walk — their card items legitimately carry furniture
-  (a compare button) the detail-page template does not have.
+  without the audit walk. Their template differs from the detail card in
+  exactly two ways: a compare-button sibling in the item element, and an
+  h2 name heading where detail cards use h3 — both accepted deliberately.
 """
 
 from __future__ import annotations
@@ -301,6 +314,15 @@ def parse_card(li: Tag, base: str = BASE_URL, fallback: list | None = None) -> d
         if logo_child is not None and logo_child.name == "img":
             logo_url = absolute(logo_child["src"], base)
         if auditing:
+            # exactly one image or the initials span: an empty logo, or one
+            # whose only content is neither, is malformed template shape
+            if logo_child is None:
+                fallback.append(fallback_entry("malformed-similar-card", logo))
+            elif logo_child.name == "span":
+                # the initials interior is decorative furniture — derived
+                # letters duplicating the card name — but media inside it
+                # would be real visible content, not furniture
+                audit_leaf_media(logo_child, fallback, "unexpected-similar-element")
             audit_leftovers(logo, [logo_child] if logo_child is not None else [], fallback, "similar")
     card["logo_url"] = logo_url
 
@@ -337,7 +359,10 @@ def parse_card(li: Tag, base: str = BASE_URL, fallback: list | None = None) -> d
                 if not isinstance(child, Tag):
                     continue
                 classes = classes_of(child)
-                if child.name == "h3" and "listing-card-name" in classes and card["name"] is None:
+                # the heading level is incidental context, not template
+                # shape: detail and index cards use h3, category cards h2 —
+                # the class is what makes it the name
+                if child.name in ("h2", "h3") and "listing-card-name" in classes and card["name"] is None:
                     card["name"] = text_of(child)
                     consumed_title.append(child)
                     if auditing:
@@ -694,6 +719,7 @@ def parse_details(section: Tag, fallback: list) -> dict:
             # the row is exactly its dt+dd pair: any further child — element
             # or visible text — is structure the extraction would drop
             audit_leftovers(div, [dt, dd], fallback, "details")
+            audit_leaf_media(dt, fallback, "unexpected-details-element")
             audit_leaf_media(dd, fallback, "unexpected-details-element")
             label = text_of(dt)
             entry = {
@@ -761,6 +787,10 @@ def parse_similar(section: Tag, fallback: list) -> dict:
         # the more paragraph is exactly its single anchor: loose text or a
         # second anchor would vanish behind the first one's extraction
         audit_leftovers(more_p, [more] if more is not None else [], fallback, "similar")
+        if more is not None:
+            # the anchor already carries a decorative svg icon today — if the
+            # site ever swaps that for an image it must surface, not vanish
+            audit_leaf_media(more, fallback, "unexpected-similar-element")
     expect_only_consumed_children(section, consumed, fallback)
     return {
         "cards": cards,

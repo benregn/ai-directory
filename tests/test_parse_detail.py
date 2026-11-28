@@ -920,3 +920,77 @@ def test_image_inside_overview_paragraph_surfaces():
     entries = [f for f in rec["fallback"] if "PROBE IMAGE ALT" in (f.get("html") or "")]
     assert len(entries) == 1
     assert entries[0]["type"] == "unexpected-overview-element"
+
+
+# ---------------------------------------------------------------------------
+# round-3: media audit in the two missed terminal positions, and literal
+# logo-shape validation
+# ---------------------------------------------------------------------------
+
+def test_image_inside_detail_label_surfaces():
+    # the dt is a terminal text-bearing position: its label text is extracted
+    # but media inside it would otherwise leave no trace anywhere
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'(<dt data-astro-cid-upwsehfe>)(License)(</dt>)', text)
+    assert m
+    html = text.replace(m.group(0), m.group(1) + "License" + '<img src="/probe-dt.png" alt="PROBE DT IMG">' + m.group(3), 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE DT IMG" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-details-element"
+    # the label extraction itself is untouched
+    labels = {e["label"]: e for e in rec["sections"]["details"]["entries"]}
+    assert "License" in labels
+
+
+def test_image_inside_more_link_anchor_surfaces():
+    # the anchor already carries a decorative svg icon today — an image in
+    # its place is exactly the realistic drift path, and must surface
+    text = load("detail/aeon.html").decode()
+    start = text.index('<p class="listing-more"')
+    open_end = text.index(">", text.index("<a href", start)) + 1
+    html = text[:open_end] + '<img src="/probe-more.png" alt="PROBE MORE IMG">' + text[open_end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE MORE IMG" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+    # the legitimate svg arrow in the untouched fixture never false-positives
+    clean = parse_listing(load("detail/aeon.html"), "https://githits.com/software-factories/aeon/")
+    assert clean["fallback"] == []
+
+
+def test_empty_logo_span_is_malformed():
+    text = load("detail/aeon.html").decode()
+    idx = text.index('section id="similar"')
+    m = re.search(r'(<span class="listing-logo[^"]*"[^>]*>)(.*?)(</span>)', text[idx:], re.DOTALL)
+    assert m
+    span_open_end = idx + m.start(1) + len(m.group(1))
+    span_close_start = idx + m.start(3)
+    html = text[:span_open_end] + text[span_close_start:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    malformed = [f for f in rec["fallback"] if f["type"] == "malformed-similar-card"]
+    assert len(malformed) == 1
+
+
+def test_media_inside_initials_span_surfaces():
+    # the initials interior is decorative furniture text — but embedded media
+    # there is visible content, not furniture
+    rec_audit = parse_listing(load("detail/aeon.html"), "https://githits.com/software-factories/aeon/")
+    # aeon's first similar cards use image logos, so synthesize the shape on
+    # the first card: replace its img with the initials span + probe media
+    text = load("detail/aeon.html").decode()
+    idx = text.index('section id="similar"')
+    m = re.search(r'(<span class="listing-logo[^"]*"[^>]*>)(.*?)(</span>)', text[idx:], re.DOTALL)
+    assert m
+    logo_inner = m.group(2)
+    html = (
+        text[: idx + m.start(2)]
+        + '<span class="listing-logo-initials">A<img src="/probe-init.png" alt="PROBE INIT IMG"></span>'
+        + text[idx + m.end(2):]
+    )
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE INIT IMG" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+    # the initials furniture itself is accepted: no malformed, no other entries
+    assert not [f for f in rec["fallback"] if f["type"] == "malformed-similar-card"]
