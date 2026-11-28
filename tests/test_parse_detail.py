@@ -478,3 +478,245 @@ def test_second_audience_element_surfaces_in_fallback():
     entries = [f for f in rec["fallback"] if f["type"] == "unexpected-overview-element"]
     assert len(entries) == 1
     assert "Agencies" in entries[0]["text"]
+
+
+# ---------------------------------------------------------------------------
+# adversarial terminal-interior probes (review round 1): elements smuggled
+# inside terminals that extraction treats as units must surface
+# ---------------------------------------------------------------------------
+
+def probe_text(rec, needle):
+    """every fallback entry carrying the probe string, in any field"""
+    return [
+        f for f in rec["fallback"]
+        if needle in (f.get("text") or "") or needle in (f.get("html") or "")
+    ]
+
+
+def test_heading_interior_content_surfaces():
+    # a span smuggled inside the FIRST h2 of a section: the heading is
+    # furniture only while it is exactly the known label with no children
+    text = load("detail/aeon.html").decode()
+    marker = '<h2 id="overview-heading" data-astro-cid-upwsehfe>Overview</h2>'
+    assert marker in text
+    html = text.replace(
+        marker,
+        '<h2 id="overview-heading" data-astro-cid-upwsehfe>Overview<span>PROBE heading hidden</span></h2>',
+        1,
+    )
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE heading hidden")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-overview-element"
+
+
+def test_drifted_heading_text_surfaces():
+    # even without element children, a heading whose text is not the source's
+    # known label is drift the net must report
+    text = load("detail/aeon.html").decode()
+    marker = '<h2 id="features-heading" data-astro-cid-upwsehfe>Features</h2>'
+    assert marker in text
+    html = text.replace(marker, '<h2 id="features-heading" data-astro-cid-upwsehfe>Capabilities</h2>', 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if f["type"] == "unexpected-features-element"]
+    assert len(entries) == 1
+    assert entries[0]["tag"] == "h2"
+    assert "Capabilities" in entries[0]["text"]
+    # valid headings produce nothing: the other sections stay clean
+    assert not [f for f in rec["fallback"] if f["type"] == "unexpected-overview-element"]
+
+
+def test_card_anchor_interior_span_surfaces():
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'<a class="listing-card" href="/software-factories/ai-ready-nx-workspace/"[^>]*>', text)
+    assert m
+    # inject as the last child of the anchor, after the body span
+    close = text.index("</a>", m.end())
+    html = text[:close] + '<span class="promo">PROBE hidden inside card anchor</span>' + text[close:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE hidden inside card anchor")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+    # the card itself still extracted
+    assert len(rec["sections"]["similar"]["cards"]) == 4
+
+
+def test_loose_text_inside_card_item_surfaces():
+    text = load("detail/aeon.html").decode()
+    anchor_end = text.index("</a>", text.index('<a class="listing-card" href="/software-factories/ai-ready-nx-workspace/'))
+    html = text[:anchor_end] + "</a>" + "PROBE loose text in card li" + text[anchor_end + len("</a>"):]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE loose text in card li")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-text"
+
+
+def test_extra_span_inside_card_meta_surfaces():
+    # injected AFTER the category span so the probe itself is the extra —
+    # the meta template is exactly one classless category span plus at most
+    # one stars span
+    text = load("detail/aeon.html").decode()
+    meta = '<span class="listing-card-meta" data-astro-cid-7jnsxd43>'
+    idx = text.index(meta)
+    cat_close = text.index("</span>", idx) + len("</span>")
+    html = text[:cat_close] + '<span>PROBE meta extra</span>' + text[cat_close:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE meta extra")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+    # the real category extraction is untouched
+    assert rec["sections"]["similar"]["cards"][0]["category"] == "Agent orchestration"
+
+
+def test_text_after_more_anchor_surfaces():
+    text = load("detail/aeon.html").decode()
+    close = text.index("</a>", text.index('<p class="listing-more"'))
+    html = text[:close] + "</a>PROBE trailing more text" + text[close + len("</a>"):]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE trailing more text")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-text"
+    # the real more link still extracted
+    assert rec["sections"]["similar"]["more_link"]["url"] == (
+        "https://githits.com/software-factories/category/agent-orchestration/"
+    )
+
+
+def test_second_anchor_inside_more_surfaces():
+    text = load("detail/aeon.html").decode()
+    close = text.index("</a>", text.index('<p class="listing-more"'))
+    html = text[:close] + "</a>" + '<a href="/x">PROBE second more link</a>' + text[close + len("</a>"):]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE second more link")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+    # extraction still yields only the first anchor
+    assert "PROBE" not in rec["sections"]["similar"]["more_link"]["text"]
+
+
+# ---------------------------------------------------------------------------
+# duplicate sections and bare visible text nodes (review round 1)
+# ---------------------------------------------------------------------------
+
+def test_duplicate_section_never_overwrites_and_surfaces():
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'<section id="overview".*?</section>', text, re.DOTALL)
+    original = m.group(0)
+    duplicate = original.replace(
+        "Aeon is an open-source framework", "PROBE duplicate overview only", 1
+    )
+    html = text.replace(original, original + duplicate, 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    # the duplicate surfaces verbatim BEFORE any overwrite can happen
+    dupes = [f for f in rec["fallback"] if f["type"] == "duplicate-section"]
+    assert len(dupes) == 1
+    assert "PROBE duplicate overview only" in dupes[0]["text"]
+    # the first parse stands: original paragraphs intact, probe NOT in them
+    paras = rec["sections"]["overview"]["paragraphs"]
+    assert paras[0]["text"].startswith("Aeon is an open-source framework")
+    assert all("PROBE" not in p["text"] for p in paras)
+    # section_order honestly records what was seen
+    assert rec["section_order"].count("overview") == 2
+
+
+@pytest.mark.parametrize("sid", ["overview", "features", "details", "similar"])
+def test_bare_text_inside_section_surfaces(sid):
+    html = inject_into_section(load("detail/aeon.html"), sid, "PROBE LOOSE TEXT")
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE LOOSE TEXT")
+    assert len(entries) == 1
+    assert entries[0]["type"] == f"unexpected-{sid}-text"
+    assert entries[0]["tag"] is None
+
+
+def test_bare_text_inside_prose_surfaces():
+    text = load("detail/aeon.html").decode()
+    marker = '<div class="listing-prose" data-astro-cid-upwsehfe>'
+    html = text.replace(marker, marker + "PROBE loose prose text", 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE loose prose text")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-overview-text"
+
+
+def test_bare_text_inside_detail_row_surfaces():
+    text = load("detail/aeon.html").decode()
+    # inject after the dd of the License row, inside the row div
+    m = re.search(r'(<dt data-astro-cid-upwsehfe>License</dt><dd data-astro-cid-upwsehfe>MIT</dd>)', text)
+    assert m
+    html = text.replace(m.group(1), m.group(1) + "PROBE row trailing text", 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE row trailing text")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-details-text"
+
+
+def test_bare_text_inside_features_list_surfaces():
+    text = load("detail/aeon.html").decode()
+    marker = '<ul class="listing-features" data-astro-cid-upwsehfe>'
+    html = text.replace(marker, marker + "PROBE loose feature text", 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE loose feature text")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-features-text"
+
+
+def test_whitespace_only_text_stays_free():
+    # formatting whitespace is not content: the untouched fixture parse must
+    # produce zero text fallback entries anywhere
+    rec = parse_listing(load("detail/aeon.html"), "https://githits.com/software-factories/aeon/")
+    assert not [f for f in rec["fallback"] if f["type"].endswith("-text")]
+    assert rec["fallback"] == []
+
+
+# ---------------------------------------------------------------------------
+# audience extraction hygiene (review round 1): position, label exactness,
+# non-destructive stripping
+# ---------------------------------------------------------------------------
+
+def test_audience_inside_prose_is_fallback_not_double_counted():
+    # the audience element belongs beside .listing-prose, never inside it:
+    # a misplaced one is unexpected markup, not prose and not the audience field
+    html = open(FIXTURES / "detail/bolt-new.html").read()
+    m = re.search(r'(<p class="listing-audience".*?</p>)', html, re.DOTALL)
+    audience_el = m.group(1)
+    # move it inside the prose div, before the first paragraph
+    without = html.replace(audience_el, "", 1)
+    prose_marker = '<div class="listing-prose" data-astro-cid-upwsehfe>'
+    moved = without.replace(prose_marker, prose_marker + audience_el, 1)
+    rec = parse_listing(moved, "https://githits.com/software-factories/bolt-new/")
+    entries = [f for f in rec["fallback"] if f["type"] == "unexpected-overview-element"]
+    assert len(entries) == 1
+    assert "Product managers" in entries[0]["text"]
+    # not extracted as audience, not laundered into prose
+    assert rec["sections"]["overview"]["audience"] is None
+    assert all("Who it is for" not in p["text"] for p in rec["sections"]["overview"]["paragraphs"])
+    assert len(rec["sections"]["overview"]["paragraphs"]) == 3
+
+
+def test_drifted_strong_label_is_preserved_not_deleted():
+    # a leading strong whose text is not exactly the label is content:
+    # stripping it would silently delete it and make the drawer label a lie
+    rec = parse_listing(
+        audience_listing("<strong>Important audience fact:</strong> Teams."),
+        "https://githits.com/software-factories/x/",
+    )
+    audience = rec["sections"]["overview"]["audience"]
+    assert audience is not None
+    assert "Important audience fact:" in audience["text"]
+    assert "Teams." in audience["text"]
+
+
+def test_audience_strip_is_non_destructive_for_fallback_html():
+    # wrap the audience element so it surfaces as fallback: the retained html
+    # must still carry the original strong label — extraction must not mutate
+    # the tree that fallback serializes verbatim
+    html = open(FIXTURES / "detail/bolt-new.html").read()
+    m = re.search(r'(<p class="listing-audience".*?</p>)', html, re.DOTALL)
+    audience_el = m.group(1)
+    wrapped = html.replace(audience_el, f'<div class="wrapper">{audience_el}</div>', 1)
+    rec = parse_listing(wrapped, "https://githits.com/software-factories/bolt-new/")
+    entries = [f for f in rec["fallback"] if f["type"] == "unexpected-overview-element"]
+    assert len(entries) == 1
+    assert "<strong" in entries[0]["html"]
+    assert "Who it is for:" in entries[0]["html"]
