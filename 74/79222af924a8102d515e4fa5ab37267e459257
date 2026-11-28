@@ -1,0 +1,20 @@
+githits_directory/parse.py
+  s_fc8d09e21496b6::t_10df1ed7d4444e 66-72,74-76
+  s_fc8d09e21496b6::t_837f3754ec403c 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7479222af924a8102d515e4fa5ab37267e459257",
+  "prompts": {},
+  "sessions": {
+    "s_fc8d09e21496b6": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "issue-15-impl",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
