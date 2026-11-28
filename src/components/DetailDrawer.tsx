@@ -133,6 +133,14 @@ export function DetailDrawer({
           {listing.detail.overview.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
+          {/* the audience line is not prose: it renders as a labeled line in
+              the drawer's mono-label register, and only when the source
+              carries one — absence renders nothing, never filler */}
+          {listing.detail.audience !== null && (
+            <p className="audience">
+              <span className="audience-label">Who it is for:</span> {listing.detail.audience}
+            </p>
+          )}
         </div>
         <div className="dsec cmp">
           <h4>Same class · starred</h4>
