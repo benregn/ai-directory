@@ -63,16 +63,18 @@ Deliberately outside the guarantee:
   badge/stars spans and the audience line, every character of visible text
   is captured, so no text can hide — but formatting markup inside them (an
   em, a nested span) is flattened into that text without positional audit;
-- the more-link anchor's interior is navigation furniture: its href and
-  category flag are extracted and its media audited, but its icon and
-  generated label text ("See all N in X") are template chrome, not content
-  — interior text drift there is not audited. The logo initials interior
-  is likewise decorative furniture — derived letters duplicating the card
-  name, extracted nowhere — with its media audited;
+- the more-link anchor's interior: its href and current anchor text are
+  extracted and its media audited; the svg icon is furniture. Interior
+  text drift there is captured in the extracted text but not separately
+  positionally audited — the generated label ("All agent orchestration"
+  and its siblings) is template chrome, not content. The logo initials
+  interior is likewise decorative furniture — derived letters duplicating
+  the card name, extracted nowhere — with its media audited;
 - index and category pages: discovery surfaces. parse_card serves them
-  without the audit walk. Their template differs from the detail card in
-  exactly two ways: a compare-button sibling in the item element, and an
-  h2 name heading where detail cards use h3 — both accepted deliberately.
+  without the audit walk. What is known about their templates: discovery
+  cards carry a compare-button sibling in the item element, and category
+  cards additionally use h2 name headings where detail and index cards
+  use h3.
 """
 
 from __future__ import annotations
