@@ -150,6 +150,17 @@
   margin-top: 6px;
 }
 
+/* The audience line: prose-sized content, but its label speaks in the
+   drawer's mono-label register — the line reads as structured data, not as
+   a fourth overview paragraph. */
+.dsec .audience-label {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
 /* Real overviews run longer than the mock's single sentence: the sections
    scroll as one body so the pinned footer and facts never clip away — the
    mock's own overflow:hidden would hide real data. When content fits, this

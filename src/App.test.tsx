@@ -755,3 +755,43 @@ describe('copy export (issue #6)', () => {
     expect(screen.getByRole('button', { name: 'Copied ✓' })).toBeTruthy();
   });
 });
+
+describe('audience line (issue #15)', () => {
+  test('a record with an audience line renders it labeled inside the overview section', async () => {
+    window.history.replaceState(null, '', '/?sel=bolt-new');
+    render(<App />);
+    await settle();
+    expect(drawerName()).toBe('Bolt.new');
+    const audience = drawer().querySelector('.audience');
+    expect(audience?.textContent).toBe(
+      'Who it is for: Product managers, entrepreneurs, marketers, agencies and students.',
+    );
+    // it lives in the overview section, distinct from the prose paragraphs —
+    // bolt-new carries exactly 3 of those plus this labeled line
+    const overviewSec = [...drawer().querySelectorAll('.dsec')].find(
+      (el) => el.querySelector('h4')?.textContent === 'Overview',
+    );
+    expect(overviewSec?.contains(audience ?? null)).toBe(true);
+    const paragraphs = [...(overviewSec?.querySelectorAll('p') ?? [])].filter(
+      (p) => !p.classList.contains('audience'),
+    );
+    expect(paragraphs).toHaveLength(3);
+    expect(paragraphs.every((p) => !p.textContent?.includes('Product managers'))).toBe(true);
+    // the label renders in the mono-label register, as its own element
+    expect(audience?.querySelector('.audience-label')?.textContent).toBe('Who it is for:');
+  });
+
+  test('a record without an audience line renders no audience furniture', async () => {
+    window.history.replaceState(null, '', '/?sel=aeon');
+    render(<App />);
+    await settle();
+    expect(drawerName()).toBe('Aeon');
+    expect(drawer().querySelector('.audience')).toBeNull();
+    expect(drawer().textContent).not.toContain('Who it is for');
+    // the overview prose itself is untouched: aeon's two real paragraphs
+    const overviewSec = [...drawer().querySelectorAll('.dsec')].find(
+      (el) => el.querySelector('h4')?.textContent === 'Overview',
+    );
+    expect(overviewSec?.querySelectorAll('p')).toHaveLength(2);
+  });
+});
