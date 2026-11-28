@@ -4,6 +4,38 @@ No extraction decision is made heuristically at runtime: every rule below is a
 fixed, declarative mapping from the site's documented markup to output fields.
 Unknown structure is preserved verbatim in `fallback` lists rather than
 dropped.
+
+Capture guarantee, stated precisely. Within the four parsed content sections
+(overview, features, details, similar) of a detail page, no visible content
+can vanish silently:
+
+- each known section is parsed at most once: a repeated section id surfaces
+  as `duplicate-section` fallback and never overwrites the first parse;
+- every direct child of a section — element or non-whitespace text node — is
+  either consumed by identity, is the section's single shape-validated
+  heading, or is fallback-retained verbatim;
+- the same audit applies inside every container the parser reads: the prose
+  div, the features list, the details list and each detail row (a row is
+  exactly its dt+dd pair), and the similar grid;
+- terminal shapes are validated, not excused wholesale: the first h2 must be
+  exactly the section's known label text with no element children;
+  p.listing-more must contain exactly one anchor and nothing else visible;
+  similar cards are audited against their template (li → exactly one anchor
+  → logo+body spans → title/summary/meta → name+badges / category+stars),
+  any extra element or visible text surfacing as fallback.
+
+One level up, visible bare text directly inside the article element is
+fallback-retained too (its element children are the structural cases
+parse_listing handles one by one — breadcrumbs, header, summary, tabs nav,
+the sections themselves).
+
+Deliberately outside the guarantee: whole-page chrome (site header, footer,
+modals), the article's own header/breadcrumbs/tabs navigation, and the
+interiors of leaf elements whose entire visible text is extracted verbatim
+(feature bullets, detail values, card names/summaries/categories) — nothing
+can hide in text that is fully captured. Card logo spans are template
+furniture (an image or a derived aria-hidden initial). Index and category
+pages are discovery surfaces and not part of this guarantee.
 """
 
 from __future__ import annotations
@@ -11,7 +43,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 BASE_URL = "https://githits.com"
 INDEX_URL = "https://githits.com/software-factories/"
@@ -33,6 +65,15 @@ KNOWN_DETAIL_LABELS = {
 }
 
 KNOWN_SECTION_IDS = {"overview", "features", "details", "similar"}
+
+# the source's exact heading text per section — the first h2 is furniture
+# only while it matches this shape exactly
+EXPECTED_SECTION_HEADINGS = {
+    "overview": "Overview",
+    "features": "Features",
+    "details": "Details",
+    "similar": "Similar software factories",
+}
 
 
 class ListingParseError(Exception):
@@ -278,13 +319,23 @@ def parse_listing(html: bytes | str, page_url: str) -> dict:
     # -- sections -----------------------------------------------------------
     sections: dict = {}
     seen_section_ids = []
-    for element in article.find_all(recursive=False):
+    for element in article.children:
+        if isinstance(element, Comment):
+            continue
+        if isinstance(element, NavigableString):
+            if str(element).strip():
+                fallback.append(fallback_text_entry("unexpected-text", str(element)))
+            continue
         if not isinstance(element, Tag):
             continue
         if element.name == "section":
             sid = element.get("id") or ""
             seen_section_ids.append(sid)
-            if sid == "overview":
+            # a repeated section must never overwrite the first parse —
+            # the overwrite itself would be a silent drop of real content
+            if sid in sections:
+                fallback.append(fallback_entry("duplicate-section", element))
+            elif sid == "overview":
                 sections["overview"] = parse_overview(element, fallback)
             elif sid == "features":
                 sections["features"] = parse_features(element, fallback)
@@ -320,30 +371,84 @@ def parse_byline(byline: Tag) -> dict:
     }
 
 
-def expect_only_consumed_children(section: Tag, consumed: list[Tag], fallback: list) -> None:
-    """Close the section-level blind spot: every direct child of a parsed
-    section must either be an element the section's parser consumed (by
-    identity) or the section's first h2 heading — anything else is retained
-    verbatim in the fallback list, so unknown structure can never drop
-    silently even when it sits beside a known container rather than inside
-    it."""
-    heading_seen = False
-    for child in section.find_all(recursive=False):
+def fallback_text_entry(kind: str, text: str) -> dict:
+    """Structured retention of a visible bare text node — not an element,
+    but renderable content all the same."""
+    return {
+        "type": kind,
+        "tag": None,
+        "id": None,
+        "classes": None,
+        "heading": None,
+        "text": " ".join(text.split()),
+        "html": text,
+    }
+
+
+def audit_leftovers(parent: Tag, consumed: list[Tag], fallback: list, scope: str) -> None:
+    """Fallback-retain every direct child of `parent` — element or visible
+    text — that the parser did not consume by identity. Whitespace-only
+    text is formatting; comments are not visible content."""
+    for child in parent.children:
+        if isinstance(child, Comment):
+            continue
+        if isinstance(child, NavigableString):
+            if str(child).strip():
+                fallback.append(fallback_text_entry(f"unexpected-{scope}-text", str(child)))
+            continue
         if any(child is node for node in consumed):
             continue
-        if child.name == "h2" and not heading_seen:
-            heading_seen = True
-            continue
-        fallback.append(fallback_entry(f"unexpected-{section.get('id') or 'section'}-element", child))
+        fallback.append(fallback_entry(f"unexpected-{scope}-element", child))
+
+
+def expect_only_consumed_children(section: Tag, consumed: list[Tag], fallback: list) -> None:
+    """Close the section-level blind spot: every direct child of a parsed
+    section — element or visible text — must either be an element the
+    section's parser consumed (by identity) or the section's first h2
+    heading, itself shape-validated rather than excused wholesale. Anything
+    else is retained verbatim in the fallback list, so unknown structure
+    can never drop silently even when it sits beside a known container
+    rather than inside it."""
+    sid = section.get("id") or "section"
+    consumed = list(consumed)
+    heading = section.find("h2", recursive=False)
+    if heading is not None:
+        audit_section_heading(heading, sid, fallback)
+        consumed.append(heading)
+    audit_leftovers(section, consumed, fallback, sid)
+
+
+def audit_section_heading(h2: Tag, sid: str, fallback: list) -> None:
+    """The first h2 counts as the section's heading furniture only when it
+    is exactly the source's known label text with no element children —
+    content smuggled inside it is unexpected structure, retained verbatim."""
+    expected = EXPECTED_SECTION_HEADINGS.get(sid)
+    has_element_children = any(True for _ in h2.find_all(recursive=False))
+    if has_element_children or (expected is not None and text_of(h2) != expected):
+        fallback.append(fallback_entry(f"unexpected-{sid}-element", h2))
 
 
 def parse_audience(p: Tag) -> dict:
-    """The audience line without its label: a leading <strong> ('Who it is
-    for:') is the label element, never content. Links survive verbatim."""
+    """The audience line without its label. The label is stripped only when
+    a leading <strong>'s normalized text is exactly 'Who it is for:' — any
+    drift keeps the full original text rather than silently deleting
+    content. Stripping works on a reparsed copy, so the source tree stays
+    verbatim for fallback serialization. Links survive verbatim."""
     first_tag = next((c for c in p.children if isinstance(c, Tag)), None)
-    if first_tag is not None and first_tag.name == "strong":
-        first_tag.extract()
-    return rich_text(p)
+    is_label = (
+        first_tag is not None
+        and first_tag.name == "strong"
+        and " ".join(first_tag.get_text().split()) == "Who it is for:"
+    )
+    if not is_label:
+        return rich_text(p)
+    work = soup(str(p)).select_one("p.listing-audience")
+    if work is None:
+        return rich_text(p)
+    label_copy = next((c for c in work.children if isinstance(c, Tag)), None)
+    if label_copy is not None and label_copy.name == "strong":
+        label_copy.extract()
+    return rich_text(work)
 
 
 def parse_overview(section: Tag, fallback: list) -> dict:
@@ -353,15 +458,28 @@ def parse_overview(section: Tag, fallback: list) -> dict:
     prose = section.select_one(".listing-prose")
     if prose is not None:
         consumed.append(prose)
-        for child in prose.find_all(recursive=False):
-            if child.name == "p":
+        for child in prose.children:
+            if isinstance(child, Comment):
+                continue
+            if isinstance(child, NavigableString):
+                if str(child).strip():
+                    fallback.append(fallback_text_entry("unexpected-overview-text", str(child)))
+                continue
+            classes = child.get("class") or []
+            # an audience element inside the prose container is misplaced
+            # markup, not a paragraph — it must surface, not double-count
+            if child.name == "p" and "listing-audience" not in classes:
                 paragraphs.append(rich_text(child))
             else:
                 fallback.append(fallback_entry("unexpected-overview-element", child))
-    audience_el = section.select_one("p.listing-audience")
-    if audience_el is not None:
-        consumed.append(audience_el)
-        audience = parse_audience(audience_el)
+    # the audience line is recognized only as a direct child of the
+    # section — the source's invariant shape; anywhere else it is fallback
+    for child in section.find_all(recursive=False):
+        classes = child.get("class") or []
+        if child.name == "p" and "listing-audience" in classes:
+            consumed.append(child)
+            audience = parse_audience(child)
+            break
     expect_only_consumed_children(section, consumed, fallback)
     return {"paragraphs": paragraphs, "audience": audience}
 
@@ -372,7 +490,13 @@ def parse_features(section: Tag, fallback: list) -> dict:
     ul = section.select_one("ul.listing-features")
     if ul is not None:
         consumed.append(ul)
-        for child in ul.find_all(recursive=False):
+        for child in ul.children:
+            if isinstance(child, Comment):
+                continue
+            if isinstance(child, NavigableString):
+                if str(child).strip():
+                    fallback.append(fallback_text_entry("unexpected-features-text", str(child)))
+                continue
             if child.name == "li":
                 items.append(rich_text(child))
             else:
@@ -387,7 +511,13 @@ def parse_details(section: Tag, fallback: list) -> dict:
     dl = section.select_one("dl.listing-details")
     if dl is not None:
         consumed.append(dl)
-        for div in dl.find_all(recursive=False):
+        for div in dl.children:
+            if isinstance(div, Comment):
+                continue
+            if isinstance(div, NavigableString):
+                if str(div).strip():
+                    fallback.append(fallback_text_entry("unexpected-details-text", str(div)))
+                continue
             if div.name != "div":
                 fallback.append(fallback_entry("unexpected-details-element", div))
                 continue
@@ -396,12 +526,9 @@ def parse_details(section: Tag, fallback: list) -> dict:
             if dt is None or dd is None:
                 fallback.append(fallback_entry("malformed-detail-row", div))
                 continue
-            # the row is exactly its dt+dd pair: any further child is
-            # structure the extraction would drop without a trace
-            for row_child in div.find_all(recursive=False):
-                if row_child is dt or row_child is dd:
-                    continue
-                fallback.append(fallback_entry("unexpected-details-element", row_child))
+            # the row is exactly its dt+dd pair: any further child — element
+            # or visible text — is structure the extraction would drop
+            audit_leftovers(div, [dt, dd], fallback, "details")
             label = text_of(dt)
             entry = {
                 "label": label,
@@ -449,21 +576,72 @@ def parse_similar(section: Tag, fallback: list) -> dict:
     cards = []
     if grid is not None:
         consumed.append(grid)
-        for child in grid.find_all(recursive=False):
+        for child in grid.children:
+            if isinstance(child, Comment):
+                continue
+            if isinstance(child, NavigableString):
+                if str(child).strip():
+                    fallback.append(fallback_text_entry("unexpected-similar-text", str(child)))
+                continue
             card = parse_card(child) if child.name == "li" else None
             if card is not None:
                 cards.append(card)
+                audit_card(child, fallback)
             else:
                 fallback.append(fallback_entry("unexpected-similar-element", child))
     more_p = section.select_one("p.listing-more")
     more = more_p.select_one("a[href]") if more_p is not None else None
     if more_p is not None:
         consumed.append(more_p)
+        # the more paragraph is exactly its single anchor: loose text or a
+        # second anchor would vanish behind the first one's extraction
+        audit_leftovers(more_p, [more] if more is not None else [], fallback, "similar")
     expect_only_consumed_children(section, consumed, fallback)
     return {
         "cards": cards,
         "more_link": {"text": text_of(more), "url": absolute(more["href"])} if more else None,
     }
+
+
+def audit_card(li: Tag, fallback: list) -> None:
+    """Audit a parsed similar/card li against the exact card template —
+    li carries exactly one anchor; the anchor exactly the logo and body
+    spans; the body exactly title/summary/meta; the title exactly the name
+    heading plus badges; the meta exactly one classless category span and
+    at most one stars span. Any extra element or visible text is
+    fallback-retained. Leaf spans whose full text is extracted (name,
+    summary, category, badges, stars) and the logo furniture span are
+    terminal — their interiors cannot hide visible content."""
+    a = li.select_one("a.listing-card[href]")
+    audit_leftovers(li, [a] if a is not None else [], fallback, "similar")
+    if a is None:
+        return
+    logo = a.select_one(".listing-logo")
+    body = a.select_one(".listing-card-body")
+    audit_leftovers(a, [x for x in (logo, body) if x is not None], fallback, "similar")
+    if body is None:
+        return
+    title = body.select_one(".listing-card-title")
+    summary = body.select_one(".listing-card-summary")
+    meta = body.select_one(".listing-card-meta")
+    audit_leftovers(body, [x for x in (title, summary, meta) if x is not None], fallback, "similar")
+    if title is not None:
+        name = title.select_one(".listing-card-name")
+        consumed_title = [x for x in [name, *title.select(".listing-card-badge")] if x is not None]
+        audit_leftovers(title, consumed_title, fallback, "similar")
+    if meta is not None:
+        consumed_meta: list[Tag] = []
+        category_done = False
+        stars_done = False
+        for span in meta.find_all("span", recursive=False):
+            classes = span.get("class") or []
+            if not classes and not category_done:
+                category_done = True
+                consumed_meta.append(span)
+            elif "listing-card-stars" in classes and not stars_done:
+                stars_done = True
+                consumed_meta.append(span)
+        audit_leftovers(meta, consumed_meta, fallback, "similar")
 
 
 def fallback_entry(kind: str, element: Tag | None) -> dict:
