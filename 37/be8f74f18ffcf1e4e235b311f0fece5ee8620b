@@ -1,0 +1,23 @@
+src/components/DetailDrawer.tsx
+  s_fc8d09e21496b6::t_0a3e80001eaff8 136-143
+src/components/DetailDrawer.css
+  s_fc8d09e21496b6::t_fdeb6a27110be9 153-163
+src/App.test.tsx
+  s_fc8d09e21496b6::t_206038516acbbc 758-797
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37be8f74f18ffcf1e4e235b311f0fece5ee8620b",
+  "prompts": {},
+  "sessions": {
+    "s_fc8d09e21496b6": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "issue-15-impl",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
