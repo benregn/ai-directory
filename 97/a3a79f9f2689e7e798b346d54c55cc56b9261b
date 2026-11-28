@@ -1,0 +1,101 @@
+src/components/ControlBar.tsx
+  s_a936bb961c9ca8::t_3933b8fd372a7e 5
+  s_a936bb961c9ca8::t_2b10cd646e6753 1-4,6-153
+.impeccable/mocks/decision/mobile-matrix-cards.html
+  s_a936bb961c9ca8::t_7ddfd9fa679f94 5,29-35,37-38,40-41,62-63,65-67,70-72,75-77,80-82,85,87,90-92,95-97,100-101
+  s_a936bb961c9ca8::t_8dcea264a2b068 1-4,6-28,36,39,42-61,64,68-69,73-74,78-79,83-84,86,88-89,93-94,98-99,102-105
+.impeccable/mocks/decision/mobile-filter-sheet.html
+  s_a936bb961c9ca8::t_c3d67eeda8098f 1-134
+docs/mobile-adaptation-plan.md
+  s_a936bb961c9ca8::t_b231f3af9a6271 3-15,39,54,57,64-66,73,80,85,90,92,95,97,99,101,104-107,109,111-116,120-123,125,127,129-132,134,136,138-142,144,146,148-150,152,154-155,160-161,164-166,172-173,175-179,183,185,187
+  s_a936bb961c9ca8::t_c2c9178a174bc4 17-18
+  s_a936bb961c9ca8::t_4dc32013edddcf 189-205
+  s_a936bb961c9ca8::t_2a8530541cac8c 103,118
+  s_a936bb961c9ca8::t_aee0d129b708f1 1-2,16,19-38,40-53,55-56,58-63,67-72,74-79,81-84,86-89,91,93-94,96,98,100,102,108,110,117,119,124,126,128,133,135,137,143,145,147,151,153,156-159,162-163,167-171,174,180-182,184,186,188
+src/test/setup.ts
+  s_a936bb961c9ca8::t_c3c3a4c559edae 25-39
+src/matrix-model.ts
+  s_a936bb961c9ca8::t_3933b8fd372a7e 104
+  s_a936bb961c9ca8::t_3a43bc67356619 107-109,111
+  s_a936bb961c9ca8::t_1284a1e743e4a3 103,105-106,110,112-113
+  s_a936bb961c9ca8::t_d133db1db2bc7e 101-102,114-123
+src/components/SpecMatrix.tsx
+  s_a936bb961c9ca8::t_d95403e5cc31a2 5,8,55-72,77-81,89-95,101-120,134,145,148,155-162,164-187,190-200,204,206-209,219-225,228-230,232-234,243-248,262-265,267,281-286,288-291,367-382,390,408-410,428-432,558
+  s_a936bb961c9ca8::t_1405d5e21417b1 149-154,163,188-189,201-203,205
+src/index.css
+  s_a936bb961c9ca8::t_591492b6f6bd1d 55-59,62,66-67,82-83
+  s_a936bb961c9ca8::t_194a28d2bcd78a 84-87
+src/components/SpecMatrix.css
+  s_a936bb961c9ca8::t_f04d4baf8ccd10 85,94-95,103-138
+  s_a936bb961c9ca8::t_9102abcc0579ab 139,271-354,358-378,382,390-397,405-406,408-410,412-429
+  s_a936bb961c9ca8::t_9322b64acb8961 355-357,383-387,389
+  s_a936bb961c9ca8::t_9c2f4ba25d2cc5 379-381,388,398-404,407,411
+  s_a936bb961c9ca8::t_27153adb153d65 140
+.impeccable/mocks/decision/mobile-matrix-tablescroll.html
+  s_a936bb961c9ca8::t_744060e76a97d8 1-98
+.impeccable/mocks/decision/mobile-detail-sheet.html
+  s_a936bb961c9ca8::t_cff9f6db903235 1-125
+.impeccable/mocks/decision/mobile-filter-screen.html
+  s_a936bb961c9ca8::t_8d8c58c74e63e7 1-97
+src/components/SpecMatrix.test.tsx
+  s_a936bb961c9ca8::t_72124a7b8ad999 5-6,30-41,55-61
+src/components/ControlBar.css
+  s_a936bb961c9ca8::t_d1972d2f754a9d 1-185
+.impeccable/mocks/decision/mobile-matrix-register.html
+  s_a936bb961c9ca8::t_3799997fcbc2f2 1-39,41-48,50-119
+  s_a936bb961c9ca8::t_4ffe3b9e94b2aa 40,49
+src/components/DetailDrawer.tsx
+  s_a936bb961c9ca8::t_39158a0b123fe9 1,38-40,50-56,63-75,102-112,137-144
+  s_a936bb961c9ca8::t_263b783c9edc17 145
+src/mobile.test.tsx
+  s_a936bb961c9ca8::t_0417f88a93f694 210
+  s_a936bb961c9ca8::t_a41dbfd4c058bd 201
+  s_a936bb961c9ca8::t_1284a1e743e4a3 1,44,61,117,137
+  s_a936bb961c9ca8::t_216d208c603ad5 2-43,45-46,55-60,62-73,75-116,118-136,138-153,155-175,177-187,189-200,202-206,208-209,211-217,219-318
+  s_a936bb961c9ca8::t_1db12c94358173 47-54,154,176,188,218
+  s_a936bb961c9ca8::t_3a43bc67356619 74,207
+.impeccable/mocks/decision/mobile-detail-push.html
+  s_a936bb961c9ca8::t_d2ddf8f9f71d5b 1-88
+src/components/Masthead.tsx
+  s_a936bb961c9ca8::t_1a54737ad383e9 19,26-28,35
+  s_a936bb961c9ca8::t_527be5a82919c8 20,29-31,52-56
+src/components/FacetRail.tsx
+  s_a936bb961c9ca8::t_0c03b8e6ef348f 1,5,34-46,55-57,68-71,76-85,89-100,106-124,133,135,140-141,143-160,162-181,183-201,203-209,212-221,223-229,231-286,288-308,310-311,314-315,317,319-323
+  s_a936bb961c9ca8::t_9419b68cd3a52b 86-87
+  s_a936bb961c9ca8::t_9247f8ef7e2d66 125-132,142
+  s_a936bb961c9ca8::t_3e5dedd5366403 88
+.impeccable/mocks/decision/mobile-matrix-scanline.html
+  s_a936bb961c9ca8::t_89775351d0b2ac 1-77
+src/components/Masthead.css
+  s_a936bb961c9ca8::t_42a8902c3ce1e7 152,160-163
+  s_a936bb961c9ca8::t_fab29246b45d9d 120-151,153-155,158,164-179
+  s_a936bb961c9ca8::t_51e8f4aed2a692 156-157,159
+src/App.tsx
+  s_a936bb961c9ca8::t_4ea6fcd62406d2 243
+  s_a936bb961c9ca8::t_90ebf216e5ee6e 2,11-12,37-51,66-84,93-97,136-167,216-233,235-237,242,255-257,261-280,287-290,292,303-305
+index.html
+  s_a936bb961c9ca8::t_d8d83cda91932d 6
+src/components/DetailDrawer.css
+  s_a936bb961c9ca8::t_820860a5bceebb 323-329
+  s_a936bb961c9ca8::t_88d9df5108bdd5 225-322,330-333
+src/components/FacetRail.css
+  s_a936bb961c9ca8::t_e64b5725e5ba07 144-293
+.impeccable/mocks/.gitignore
+  s_a936bb961c9ca8::t_a68d0db3b03797 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "97a3a79f9f2689e7e798b346d54c55cc56b9261b",
+  "prompts": {},
+  "sessions": {
+    "s_a936bb961c9ca8": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a223da-3068-72bb-b3b0-0b9392db5a85",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
