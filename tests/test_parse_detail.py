@@ -720,3 +720,203 @@ def test_audience_strip_is_non_destructive_for_fallback_html():
     assert len(entries) == 1
     assert "<strong" in entries[0]["html"]
     assert "Who it is for:" in entries[0]["html"]
+
+
+# ---------------------------------------------------------------------------
+# adversarial round-2 probes: scoped card extraction — field-class smuggling
+# inside the logo region must neither corrupt extraction nor vanish
+# ---------------------------------------------------------------------------
+
+def first_card_logo_open(text):
+    """the span.listing-logo open tag end position of the first similar card
+    (anchored inside the similar section — the page header carries its own
+    larger logo span)"""
+    idx = text.index('section id="similar"')
+    m = re.search(r'<span class="listing-logo[^"]*"[^>]*>', text[idx:])
+    assert m
+    return idx + m.end()
+
+
+def test_fake_name_inside_logo_neither_extracted_nor_silent():
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    html = text[:end] + '<h3 class="listing-card-name">PROBE FAKE NAME</h3>' + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    cards = rec["sections"]["similar"]["cards"]
+    # extraction is scoped to the title container: the REAL name survives
+    assert cards[0]["name"] == "AI-Ready Nx Workspace"
+    assert cards[0]["name"] != "PROBE FAKE NAME"
+    # and the smuggled element surfaces — no silent loss, no invention
+    entries = probe_text(rec, "PROBE FAKE NAME")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+
+
+def test_fake_summary_inside_logo_neither_extracted_nor_silent():
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    html = text[:end] + '<span class="listing-card-summary">PROBE FAKE SUMMARY</span>' + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    cards = rec["sections"]["similar"]["cards"]
+    assert cards[0]["summary"] is not None
+    assert "PROBE FAKE SUMMARY" not in (cards[0]["summary"] or "")
+    entries = probe_text(rec, "PROBE FAKE SUMMARY")
+    assert len(entries) == 1
+
+
+def test_fake_logo_image_does_not_displace_real_one():
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    real_img_start = text.index("<img", end)
+    real_src = re.search(r'src="([^"]+)"', text[real_img_start:real_img_start + 200]).group(1)
+    html = text[:end] + '<img src="/fake-logo.png">' + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    card = rec["sections"]["similar"]["cards"][0]
+    # exactly one image occupies the validated logo position — the first —
+    # and the displaced real one surfaces instead of vanishing
+    assert card["logo_url"].endswith("fake-logo.png")
+    entries = [f for f in rec["fallback"] if real_src in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+
+
+def test_badge_inside_logo_not_extracted_and_surfaces():
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    html = text[:end] + '<span class="listing-card-badge">PROBE BADGE</span>' + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    cards = rec["sections"]["similar"]["cards"]
+    for card in cards:
+        assert "PROBE BADGE" not in card["badges"]
+    entries = probe_text(rec, "PROBE BADGE")
+    assert len(entries) == 1
+
+
+def test_nested_badge_inside_name_not_duplicated():
+    # a badge nested inside the name heading is inside a terminal whole-text
+    # leaf: its text is captured in the name, but it must never ALSO be
+    # extracted as a badge — the round-1 unscoped selectors duplicated it
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'(<h3 class="listing-card-name"[^>]*>)(AI-Ready Nx Workspace)(</h3>)', text)
+    assert m
+    html = text.replace(
+        m.group(0),
+        m.group(1) + "AI-Ready Nx Workspace" + '<span class="listing-card-badge">PROBE NESTED</span>' + m.group(3),
+        1,
+    )
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    card = rec["sections"]["similar"]["cards"][0]
+    assert "PROBE NESTED" not in card["badges"]
+    # the name leaf is whole-text: nothing is lost even inside it
+    assert "PROBE NESTED" in card["name"]
+
+
+def test_loose_text_and_plain_span_inside_logo_surface():
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    html = text[:end] + '<span>PROBE plain in logo</span>' + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    assert len(probe_text(rec, "PROBE plain in logo")) == 1
+    # loose visible text in the logo span
+    text = load("detail/aeon.html").decode()
+    end = first_card_logo_open(text)
+    html = text[:end] + "PROBE loose logo text" + text[end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = probe_text(rec, "PROBE loose logo text")
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-text"
+
+
+def test_second_logo_image_surfaces_first_is_extracted():
+    text = load("detail/aeon.html").decode()
+    # append a second img inside the first card's logo, after the real one
+    end = first_card_logo_open(text)
+    img_close = text.index(">", text.index("<img", end)) + 1
+    html = text[:img_close] + '<img src="/second-logo.png">' + text[img_close:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    card = rec["sections"]["similar"]["cards"][0]
+    assert card["logo_url"] is not None
+    assert "second-logo" not in card["logo_url"]
+    entries = [f for f in rec["fallback"] if "second-logo" in (f.get("html") or "")]
+    assert len(entries) == 1
+
+
+# ---------------------------------------------------------------------------
+# required presence and order in the card template (round 2)
+# ---------------------------------------------------------------------------
+
+def test_reordered_body_elements_surface_as_malformed():
+    text = load("detail/aeon.html").decode()
+    # swap title and summary spans inside the first card body
+    m_title = re.search(r'<span class="listing-card-title"[^>]*>.*?</span>(?=<span class="listing-card-summary")', text, re.DOTALL)
+    m_summary = re.search(r'<span class="listing-card-summary"[^>]*>.*?</span>', text, re.DOTALL)
+    assert m_title and m_summary
+    title_el, summary_el = m_title.group(0), m_summary.group(0)
+    html = text.replace(title_el + summary_el, summary_el + title_el, 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    malformed = [f for f in rec["fallback"] if f["type"] == "malformed-similar-card"]
+    assert len(malformed) == 1
+
+
+def test_missing_body_surfaces_as_malformed():
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'(<span class="listing-card-body"[^>]*>)(.*?)(</span></a>)', text, re.DOTALL)
+    assert m
+    # remove the body span entirely, keeping its content out of the anchor
+    html = text[:m.start()] + text[m.end():]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    malformed = [f for f in rec["fallback"] if f["type"] == "malformed-similar-card"]
+    assert len(malformed) == 1
+    # extraction degrades honestly: nulls, not invention — and nothing silent
+    card = rec["sections"]["similar"]["cards"][0]
+    assert card["name"] is None
+    assert card["summary"] is None
+
+
+def test_missing_logo_surfaces_as_malformed():
+    text = load("detail/aeon.html").decode()
+    idx = text.index('section id="similar"')
+    m = re.search(r'<span class="listing-logo[^"]*"[^>]*>.*?</span>', text[idx:], re.DOTALL)
+    assert m
+    logo_el = text[idx + m.start():idx + m.end()]
+    html = text.replace(logo_el, "", 1)
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    malformed = [f for f in rec["fallback"] if f["type"] == "malformed-similar-card"]
+    assert len(malformed) == 1
+
+
+# ---------------------------------------------------------------------------
+# non-text media inside terminal whole-text leaves (round 2)
+# ---------------------------------------------------------------------------
+
+def test_image_inside_feature_bullet_surfaces():
+    text = load("detail/aeon.html").decode()
+    idx = text.index("<li data-astro-cid-upwsehfe>", text.index("listing-features"))
+    open_end = text.index(">", idx) + 1
+    # after the checkmark svg — inside the li, as a media child
+    html = text[:open_end] + '<img alt="PROBE IMAGE ALT" src="/x.png">' + text[open_end:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE IMAGE ALT" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-features-element"
+
+
+def test_image_inside_card_name_surfaces():
+    text = load("detail/aeon.html").decode()
+    m = re.search(r'<h3 class="listing-card-name"[^>]*>AI-Ready Nx Workspace', text)
+    assert m
+    html = text[:m.end()] + '<img alt="PROBE IMAGE ALT" src="/x.png">' + text[m.end():]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE IMAGE ALT" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-similar-element"
+
+
+def test_image_inside_overview_paragraph_surfaces():
+    text = load("detail/aeon.html").decode()
+    idx = text.index("<p>Aeon is an open-source framework")
+    html = text[:idx] + '<img alt="PROBE IMAGE ALT" src="/x.png">' + text[idx:]
+    rec = parse_listing(html, "https://githits.com/software-factories/aeon/")
+    entries = [f for f in rec["fallback"] if "PROBE IMAGE ALT" in (f.get("html") or "")]
+    assert len(entries) == 1
+    assert entries[0]["type"] == "unexpected-overview-element"

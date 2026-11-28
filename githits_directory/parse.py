@@ -6,36 +6,60 @@ Unknown structure is preserved verbatim in `fallback` lists rather than
 dropped.
 
 Capture guarantee, stated precisely. Within the four parsed content sections
-(overview, features, details, similar) of a detail page, no visible content
-can vanish silently:
+(overview, features, details, similar) of a detail page, no visible TEXT —
+and no embedded media element — can vanish silently. The guarantee covers
+exactly these levels:
 
-- each known section is parsed at most once: a repeated section id surfaces
-  as `duplicate-section` fallback and never overwrites the first parse;
-- every direct child of a section — element or non-whitespace text node — is
-  either consumed by identity, is the section's single shape-validated
-  heading, or is fallback-retained verbatim;
-- the same audit applies inside every container the parser reads: the prose
-  div, the features list, the details list and each detail row (a row is
-  exactly its dt+dd pair), and the similar grid;
-- terminal shapes are validated, not excused wholesale: the first h2 must be
-  exactly the section's known label text with no element children;
+- section uniqueness: a repeated section id surfaces as `duplicate-section`
+  fallback and never overwrites the first parse;
+- every direct child of a section — element or non-whitespace text node —
+  is either consumed by identity, is the section's single shape-validated
+  heading, or is fallback-retained verbatim; visible bare text directly
+  inside the article element is likewise retained;
+- container interiors: the prose div, the features list, the details list
+  and each detail row (a row is exactly its dt+dd pair), and the similar
+  grid — same audit, elements and text;
+- terminal shapes are validated, not excused wholesale: the first h2 must
+  be exactly the section's known label text with no element children;
   p.listing-more must contain exactly one anchor and nothing else visible;
-  similar cards are audited against their template (li → exactly one anchor
-  → logo+body spans → title/summary/meta → name+badges / category+stars),
-  any extra element or visible text surfacing as fallback.
+- similar cards are walked once, extraction and audit in the same traversal
+  so they cannot disagree: the anchor must be a direct child of the li;
+  logo then body is required in order inside the anchor; title, summary,
+  meta is required in order inside the body (violations surface as
+  `malformed-similar-card`); every field comes only from its template
+  position — name and badges only from direct children of the title
+  container, summary/category/stars only from their own containers, the
+  logo URL only from the validated logo child, which must be exactly one
+  image or the initials span. Field-class markup anywhere else cannot
+  contaminate extraction, and every leftover element or visible text node
+  at every level surfaces;
+- embedded media (img, video, audio, iframe, picture, source) inside any
+  whole-text leaf surfaces: text extraction cannot capture media, so media
+  would otherwise be visible content with no trace anywhere.
 
-One level up, visible bare text directly inside the article element is
-fallback-retained too (its element children are the structural cases
-parse_listing handles one by one — breadcrumbs, header, summary, tabs nav,
-the sections themselves).
+Deliberately outside the guarantee:
 
-Deliberately outside the guarantee: whole-page chrome (site header, footer,
-modals), the article's own header/breadcrumbs/tabs navigation, and the
-interiors of leaf elements whose entire visible text is extracted verbatim
-(feature bullets, detail values, card names/summaries/categories) — nothing
-can hide in text that is fully captured. Card logo spans are template
-furniture (an image or a derived aria-hidden initial). Index and category
-pages are discovery surfaces and not part of this guarantee.
+- whole-page chrome (site header, footer, modals) and the article's own
+  header/breadcrumbs/tabs navigation — the guarantee covers the four
+  content sections, not the page frame;
+- attribute-level drift: attributes are not content, so class, data-* or
+  style changes on accepted nodes produce no fallback. This includes
+  visibility-affecting attributes (hidden, inline display CSS): extraction
+  trusts markup structure, not presentation state — content hidden by an
+  attribute is still extracted, and the guarantee is about capture, not
+  about what a browser would paint;
+- decorative inline SVG: the template's own icons (feature checkmarks, the
+  more-link arrow) share one markup shape with hypothetical content-bearing
+  SVGs, so SVG is treated as furniture — a content SVG would not be
+  detected. Embedded media elements ARE audited, as above;
+- structure inside whole-text leaves beyond media: inside overview
+  paragraphs, feature bullets, detail values, card name/summary/category/
+  badge/stars spans and the audience line, every character of visible text
+  is captured, so no text can hide — but formatting markup inside them (an
+  em, a nested span) is flattened into that text without positional audit;
+- index and category pages: discovery surfaces. parse_card serves them
+  without the audit walk — their card items legitimately carry furniture
+  (a compare button) the detail-page template does not have.
 """
 
 from __future__ import annotations
@@ -191,30 +215,168 @@ def urlsplit_path(href: str) -> str:
     return urlsplit(href).path
 
 
-def parse_card(li: Tag, base: str = BASE_URL) -> dict | None:
-    """Parse one li.listing-card-item. Returns None when no card link exists."""
-    a = li.select_one("a.listing-card[href]")
+# embedded media is visible content that text extraction cannot capture.
+# inline svg is the template's own decorative iconography (feature checkmarks,
+# the more-link arrow) and is not audited: content and icons share one markup
+# shape, so that is a documented boundary rather than a detectable drift
+MEDIA_TAGS = ("img", "video", "audio", "iframe", "picture", "source")
+
+
+def audit_leaf_media(leaf: Tag, fallback: list, kind: str) -> None:
+    """Surface embedded media inside a whole-text leaf: the leaf's text is
+    fully captured, but an image or video inside it would be visible content
+    with no trace anywhere in the extraction."""
+    for media in leaf.find_all(list(MEDIA_TAGS)):
+        fallback.append(fallback_entry(kind, media))
+
+
+def classes_of(tag: Tag) -> list:
+    return tag.get("class") or []
+
+
+def parse_card(li: Tag, base: str = BASE_URL, fallback: list | None = None) -> dict | None:
+    """Parse one li.listing-card-item. Every field comes from its template
+    position, never a recursive search of the whole card: the anchor is a
+    direct child of the li; the logo and body spans are direct children of
+    the anchor; the name and badges are direct children of the title
+    container; summary, category and stars come only from their own
+    containers; the logo URL only from the validated logo child. Returns
+    None when no card anchor exists as a direct child of the li.
+
+    When `fallback` is passed (detail-page similar sections), the same walk
+    audits what it extracts: required pieces and their order in the anchor
+    and the body, and every leftover element or visible text node at every
+    level — extraction and audit can never drift apart because they are one
+    traversal."""
+    auditing = fallback is not None
+
+    a = None
+    for child in li.children:
+        if (
+            isinstance(child, Tag)
+            and child.name == "a"
+            and child.get("href")
+            and "listing-card" in classes_of(child)
+        ):
+            a = child
+            break
     if a is None:
         return None
     card: dict = {"url": absolute(a["href"], base)}
-    name = a.select_one(".listing-card-name")
-    card["name"] = text_of(name) if name else None
-    summary = a.select_one(".listing-card-summary")
-    card["summary"] = text_of(summary) if summary else None
-    logo = a.select_one(".listing-logo img[src]")
-    card["logo_url"] = absolute(logo["src"], base) if logo else None
-    badges = [text_of(b) for b in a.select(".listing-card-badge")]
-    card["badges"] = [b for b in badges if b]
-    meta = a.select_one(".listing-card-meta")
+    if auditing:
+        audit_leftovers(li, [a], fallback, "similar")
+
+    # -- anchor interior: exactly logo span then body span -------------------
+    logo = None
+    body = None
+    encountered: list[str] = []
+    for child in a.children:
+        if not isinstance(child, Tag):
+            continue
+        classes = classes_of(child)
+        if child.name == "span" and "listing-logo" in classes and logo is None:
+            logo = child
+            encountered.append("logo")
+        elif child.name == "span" and "listing-card-body" in classes and body is None:
+            body = child
+            encountered.append("body")
+    if auditing:
+        audit_leftovers(a, [x for x in (logo, body) if x is not None], fallback, "similar")
+        if encountered != ["logo", "body"]:
+            fallback.append(fallback_entry("malformed-similar-card", a))
+
+    # -- logo: exactly one image or the derived initials furniture ------------
+    logo_url = None
+    if logo is not None:
+        logo_child = None
+        for child in logo.children:
+            if not isinstance(child, Tag):
+                continue
+            classes = classes_of(child)
+            if (child.name == "img" and child.get("src")) or (
+                child.name == "span" and "listing-logo-initials" in classes
+            ):
+                if logo_child is None:
+                    logo_child = child
+        if logo_child is not None and logo_child.name == "img":
+            logo_url = absolute(logo_child["src"], base)
+        if auditing:
+            audit_leftovers(logo, [logo_child] if logo_child is not None else [], fallback, "similar")
+    card["logo_url"] = logo_url
+
+    # -- body interior: exactly title, summary, meta in order ----------------
+    card["name"] = None
+    card["summary"] = None
+    card["badges"] = []
     category = None
     stars = {"stars": None, "stars_approximate": None, "stars_raw": None}
-    if meta is not None:
-        for span in meta.find_all("span", recursive=False):
-            classes = span.get("class") or []
-            if "listing-card-stars" in classes:
-                stars = parse_stars(text_of(span))
-            elif not classes and category is None:
-                category = text_of(span)
+    if body is not None:
+        title = summary_el = meta = None
+        body_encountered: list[str] = []
+        for child in body.children:
+            if not isinstance(child, Tag):
+                continue
+            classes = classes_of(child)
+            if child.name == "span" and "listing-card-title" in classes and title is None:
+                title = child
+                body_encountered.append("title")
+            elif child.name == "span" and "listing-card-summary" in classes and summary_el is None:
+                summary_el = child
+                body_encountered.append("summary")
+            elif child.name == "span" and "listing-card-meta" in classes and meta is None:
+                meta = child
+                body_encountered.append("meta")
+        if auditing:
+            audit_leftovers(body, [x for x in (title, summary_el, meta) if x is not None], fallback, "similar")
+            if body_encountered != ["title", "summary", "meta"]:
+                fallback.append(fallback_entry("malformed-similar-card", body))
+
+        if title is not None:
+            consumed_title: list[Tag] = []
+            for child in title.children:
+                if not isinstance(child, Tag):
+                    continue
+                classes = classes_of(child)
+                if child.name == "h3" and "listing-card-name" in classes and card["name"] is None:
+                    card["name"] = text_of(child)
+                    consumed_title.append(child)
+                    if auditing:
+                        audit_leaf_media(child, fallback, "unexpected-similar-element")
+                elif child.name == "span" and "listing-card-badge" in classes:
+                    badge_text = text_of(child)
+                    if badge_text:
+                        card["badges"].append(badge_text)
+                    consumed_title.append(child)
+                    if auditing:
+                        audit_leaf_media(child, fallback, "unexpected-similar-element")
+            if auditing:
+                audit_leftovers(title, consumed_title, fallback, "similar")
+
+        if summary_el is not None:
+            card["summary"] = text_of(summary_el)
+            if auditing:
+                audit_leaf_media(summary_el, fallback, "unexpected-similar-element")
+
+        if meta is not None:
+            consumed_meta: list[Tag] = []
+            category_done = False
+            stars_done = False
+            for span in meta.find_all("span", recursive=False):
+                classes = classes_of(span)
+                if not classes and not category_done:
+                    category_done = True
+                    category = text_of(span)
+                    consumed_meta.append(span)
+                    if auditing:
+                        audit_leaf_media(span, fallback, "unexpected-similar-element")
+                elif "listing-card-stars" in classes and not stars_done:
+                    stars_done = True
+                    stars = parse_stars(text_of(span))
+                    consumed_meta.append(span)
+                    if auditing:
+                        audit_leaf_media(span, fallback, "unexpected-similar-element")
+            if auditing:
+                audit_leftovers(meta, consumed_meta, fallback, "similar")
     card["category"] = category
     card.update(stars)
     # machine-readable data attributes exist on homepage results-grid items
@@ -470,6 +632,7 @@ def parse_overview(section: Tag, fallback: list) -> dict:
             # markup, not a paragraph — it must surface, not double-count
             if child.name == "p" and "listing-audience" not in classes:
                 paragraphs.append(rich_text(child))
+                audit_leaf_media(child, fallback, "unexpected-overview-element")
             else:
                 fallback.append(fallback_entry("unexpected-overview-element", child))
     # the audience line is recognized only as a direct child of the
@@ -479,6 +642,7 @@ def parse_overview(section: Tag, fallback: list) -> dict:
         if child.name == "p" and "listing-audience" in classes:
             consumed.append(child)
             audience = parse_audience(child)
+            audit_leaf_media(child, fallback, "unexpected-overview-element")
             break
     expect_only_consumed_children(section, consumed, fallback)
     return {"paragraphs": paragraphs, "audience": audience}
@@ -499,6 +663,7 @@ def parse_features(section: Tag, fallback: list) -> dict:
                 continue
             if child.name == "li":
                 items.append(rich_text(child))
+                audit_leaf_media(child, fallback, "unexpected-features-element")
             else:
                 fallback.append(fallback_entry("unexpected-features-element", child))
     expect_only_consumed_children(section, consumed, fallback)
@@ -529,6 +694,7 @@ def parse_details(section: Tag, fallback: list) -> dict:
             # the row is exactly its dt+dd pair: any further child — element
             # or visible text — is structure the extraction would drop
             audit_leftovers(div, [dt, dd], fallback, "details")
+            audit_leaf_media(dd, fallback, "unexpected-details-element")
             label = text_of(dt)
             entry = {
                 "label": label,
@@ -583,10 +749,9 @@ def parse_similar(section: Tag, fallback: list) -> dict:
                 if str(child).strip():
                     fallback.append(fallback_text_entry("unexpected-similar-text", str(child)))
                 continue
-            card = parse_card(child) if child.name == "li" else None
+            card = parse_card(child, fallback=fallback) if child.name == "li" else None
             if card is not None:
                 cards.append(card)
-                audit_card(child, fallback)
             else:
                 fallback.append(fallback_entry("unexpected-similar-element", child))
     more_p = section.select_one("p.listing-more")
@@ -603,45 +768,7 @@ def parse_similar(section: Tag, fallback: list) -> dict:
     }
 
 
-def audit_card(li: Tag, fallback: list) -> None:
-    """Audit a parsed similar/card li against the exact card template —
-    li carries exactly one anchor; the anchor exactly the logo and body
-    spans; the body exactly title/summary/meta; the title exactly the name
-    heading plus badges; the meta exactly one classless category span and
-    at most one stars span. Any extra element or visible text is
-    fallback-retained. Leaf spans whose full text is extracted (name,
-    summary, category, badges, stars) and the logo furniture span are
-    terminal — their interiors cannot hide visible content."""
-    a = li.select_one("a.listing-card[href]")
-    audit_leftovers(li, [a] if a is not None else [], fallback, "similar")
-    if a is None:
-        return
-    logo = a.select_one(".listing-logo")
-    body = a.select_one(".listing-card-body")
-    audit_leftovers(a, [x for x in (logo, body) if x is not None], fallback, "similar")
-    if body is None:
-        return
-    title = body.select_one(".listing-card-title")
-    summary = body.select_one(".listing-card-summary")
-    meta = body.select_one(".listing-card-meta")
-    audit_leftovers(body, [x for x in (title, summary, meta) if x is not None], fallback, "similar")
-    if title is not None:
-        name = title.select_one(".listing-card-name")
-        consumed_title = [x for x in [name, *title.select(".listing-card-badge")] if x is not None]
-        audit_leftovers(title, consumed_title, fallback, "similar")
-    if meta is not None:
-        consumed_meta: list[Tag] = []
-        category_done = False
-        stars_done = False
-        for span in meta.find_all("span", recursive=False):
-            classes = span.get("class") or []
-            if not classes and not category_done:
-                category_done = True
-                consumed_meta.append(span)
-            elif "listing-card-stars" in classes and not stars_done:
-                stars_done = True
-                consumed_meta.append(span)
-        audit_leftovers(meta, consumed_meta, fallback, "similar")
+
 
 
 def fallback_entry(kind: str, element: Tag | None) -> dict:
