@@ -1,0 +1,130 @@
+{
+  "title": "Choose the visual world — factory directory viewer",
+  "question": "The roll assigned The Printed Trade Directory. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "The Printed Trade Directory",
+      "kicker": "THE ROLL",
+      "lineage": "printed trade directories, buyers' guides, telephone books",
+      "thesis": "The directory owning what it is: 239 boldface entries in a dense ruled register, set with printer's ink discipline.",
+      "palette": ["#fbfaf6", "#1a1815", "#8a8578", "#2c4a9e"],
+      "materials": ["thin paper white", "letterpress ink black", "hairline rules", "one spot blue"],
+      "viewport": "A working dense-table screen: filter toolbar, sortable ruled register filling the page, boldface product names, and a thumb-index rail down the right edge for jumping the dataset.",
+      "risk": "Reads as paper nostalgia cosplay when the ink discipline goes soft — it must stay a working screen first.",
+      "raised": [
+        {"from": "challenger-font-specimen", "raise": "Machine facts — counts, dates, star numbers — speak in a small monospace voice, separate from the text face, so data and metadata never blur."},
+        {"from": "challenger-orienteering", "raise": "One ink is reserved for exactly one meaning — marked-for-shortlist — and nothing else on the page may use it."},
+        {"from": "challenger-emigre", "raise": "Row heights and type sizes snap to whole-pixel steps; nothing renders at fractional sizes."},
+        {"from": "challenger-jcard", "raise": "The fill rule: every cell is exactly one line; truncation is designed, overflow is a defect."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "The Parametric Parts Catalog",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "industrial parametric parts catalogs and spec sheets",
+      "thesis": "The directory as a parts catalog: every product a part with parameters, every filter a spec, spec-sheet precision throughout.",
+      "palette": ["#ffffff", "#14181d", "#6b7280", "#0057b8"],
+      "materials": ["catalog white", "spec-sheet hairlines", "parameter strips"],
+      "viewport": "A working dense-table screen: facet filter rail, spec-matrix table where every attribute is a sortable parameter column, active filters rendered above as a catalog parameter strip.",
+      "risk": "The closest to where most runs in this category land — familiar and effective, the trade is distinctiveness.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+      "label": "Airport Wayfinding",
+      "verdict": "competitive",
+      "lineage": "international airport sign systems, Schiphol yellow bands",
+      "thesis": "The directory as a signed concourse: at every moment one yellow band says where you are — category, count, filters — in black type at monumental confidence.",
+      "palette": ["#ffcc00", "#0b0b0b", "#ffffff", "#e5e6e6"],
+      "materials": ["saturated yellow panels", "black humanist sans", "white pictograms on black squares"],
+      "viewport": "A working dense-table screen under a sticky yellow orientation band that repaints on every filter change — 'AGENT ORCHESTRATION · 74 OF 239' — with monumental count numerals and edge-locked arrows.",
+      "case": "Fuses cleanly: everyone has read an airport sign under time pressure, and the position band is a genuinely useful move; the yellow must be rationed hard or sustained scanning suffers.",
+      "risk": "The yellow floods the screen and exhausts the eye when it is not rationed to orientation only.",
+      "html": ".impeccable/mocks/decision/challenger-wayfinding.html",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "challenger-rw-manual",
+      "kind": "challenger",
+      "catalogId": "rw-manual-acetate-tab-board",
+      "label": "Boxed Reference Manual",
+      "verdict": "competitive",
+      "lineage": "boxed-software reference manuals with tabbed divider boards",
+      "thesis": "The directory as a tabbed reference manual: categories as colored edge tabs sized by their share of the 239, machine facts in mono, print-discipline type.",
+      "palette": ["#f6f2e9", "#1a1815", "#f5c400", "#e8622c", "#3a9e4f", "#1f9e9e", "#2c4a9e", "#7c4a9e", "#8a5a2c"],
+      "materials": ["milk acetate warm white", "section boards at full-strength hues", "a stepped tab rail"],
+      "viewport": "A working dense-table screen on warm paper ground with a stepped color tab rail down the right edge — eight category tabs, height proportional to count — and machine facts in a mono voice.",
+      "case": "The reference-manual grammar fits a reference product deeply, and the proportional tab rail makes category extents visible at a glance; the boxed-manual world is beloved but not universal.",
+      "risk": "Reads retro when the acetate warmth is overplayed; the rail must carry real proportion, not decoration.",
+      "html": ".impeccable/mocks/decision/challenger-rw-manual.html",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board.webp"
+    },
+    {
+      "id": "challenger-font-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Variable Font Specimen",
+      "verdict": "declined",
+      "lineage": "interactive type specimens",
+      "case": "A specimen exists to show type, not data; evaluators do not read specimen sheets and the scan task strained against it.",
+      "kept": "Scale-contrast hierarchy and the monospace micro-label voice for machine facts.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    },
+    {
+      "id": "challenger-orienteering",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-orienteering-map",
+      "label": "Orienteering Map",
+      "verdict": "declined",
+      "lineage": "orienteering maps and their ISO ink language",
+      "case": "A beautiful system few evaluators have ever read; terrain grammar cannot carry tabular facts.",
+      "kept": "One color strictly reserved for one meaning.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    },
+    {
+      "id": "challenger-emigre",
+      "kind": "challenger",
+      "catalogId": "emigre-bitmap-specimen",
+      "label": "Emigre Bitmap Specimen",
+      "verdict": "declined",
+      "lineage": "Emigre bitmap type specimens",
+      "case": "Pixel display type fights trust in data at scan sizes, however honest the discipline.",
+      "kept": "Whole-pixel sizing honesty.",
+      "hero": "https://impeccable.style/worlds/cards/emigre-bitmap-specimen-hero.webp"
+    },
+    {
+      "id": "challenger-jcard",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-cassette-j-card",
+      "label": "Cassette J-Card",
+      "verdict": "declined",
+      "lineage": "hand-lettered cassette j-cards",
+      "case": "Hand-lettered ink contradicts machine-verified data; the warmth is real but the truth channel is wrong.",
+      "kept": "The hard fill rule — nothing overflows its measure.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "steer": true,
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "The modern SaaS data table — neutral chrome, one blue accent, standard filter bar, clean sortable rows — executed impeccably, no irony.",
+    "palette": ["#ffffff", "#111827", "#6b7280", "#2563eb"],
+    "materials": ["neutral light chrome", "one blue accent", "clean grid"],
+    "viewport": "The arrangement everyone expects: top filter bar, clean sortable table, row click opens a detail panel — at the craft level of the best product in the category.",
+    "risk": "Indistinguishable from the competition by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  }
+}

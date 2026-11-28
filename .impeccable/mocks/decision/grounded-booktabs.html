@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index — The Measurement Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#ffffff;color:#17150f;font-family:'Spectral',Georgia,serif;font-size:13px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.screen{width:1440px;height:900px;padding:34px 56px 20px;display:flex;flex-direction:column}
+.masthead{display:flex;align-items:baseline;justify-content:space-between}
+h1{font-size:20px;font-weight:500;letter-spacing:.01em}
+h1 em{font-size:13px;color:#6e6a60;font-weight:400;margin-left:16px}
+.nav{font-size:12px;color:#6e6a60;letter-spacing:.05em}
+.nav b{color:#17150f;font-weight:500}
+.nav span{margin-left:28px}
+.controls{display:flex;align-items:baseline;margin-top:18px;font-size:12px;color:#6e6a60}
+input{font:inherit;font-size:13px;color:#17150f;background:none;border:none;border-bottom:1px solid rgba(23,21,15,.28);width:212px;padding:2px 0;outline:none}
+input::placeholder{color:#6e6a60;font-style:italic}
+.controls .sep{margin:0 20px;color:rgba(23,21,15,.22)}
+.controls b{color:#17150f;font-weight:500}
+.controls .right{margin-left:auto;letter-spacing:.03em}
+.tablewrap{margin-top:26px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+col.mark{width:26px}col.name{width:168px}col.topics{width:136px}col.lic{width:112px}col.dep{width:156px}col.stars{width:76px}col.ver{width:72px}
+th,td{padding:5px 14px;line-height:18px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-top:1px solid #17150f;border-bottom:1px solid rgba(23,21,15,.42);font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#6e6a60;padding:7px 14px 6px}
+tr.gl td{font-size:12px;color:#6e6a60}
+tr.gl em{font-style:italic}
+tr.gl span{font-style:normal}
+tbody+tbody tr:first-child td{border-top:1px solid rgba(23,21,15,.15)}
+tbody:last-child tr:last-child td{border-bottom:1px solid #17150f}
+td.nm{font-weight:500}
+td.g{color:#6e6a60}
+td.num{text-align:right}
+td.ctr{text-align:center;color:#6e6a60}
+td.mark i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b3352c;position:relative;top:-1px}
+.notes{margin-top:10px;font-size:11px;font-style:italic;color:#6e6a60;line-height:16px}
+.status{margin-top:auto;display:flex;justify-content:space-between;font-size:11px;color:#6e6a60;letter-spacing:.03em}
+.status b{color:#17150f;font-weight:500}
+</style>
+</head>
+<body>
+<div class="screen">
+<header>
+<div class="masthead">
+<h1>Factory Index<em>a measured index of agent tooling</em></h1>
+<div class="nav"><b>Index</b><span>Compare</span><span>Topics</span><span>Shortlist — 2</span></div>
+</div>
+<div class="controls">
+<input type="text" placeholder="Filter by name, summary, topic">
+<span class="sep">·</span><span>Topics — <b>MCP</b>&nbsp;&nbsp;CLI&nbsp;&nbsp;Enterprise</span>
+<span class="sep">·</span><span>License — All</span>
+<span class="sep">·</span><span>Deployment — All</span>
+<span class="right">Group — <b>Category</b>, in count order</span>
+</div>
+</header>
+<div class="tablewrap">
+<table>
+<colgroup><col class="mark"><col class="name"><col><col class="topics"><col class="lic"><col class="dep"><col class="stars"><col class="ver"></colgroup>
+<thead><tr><th></th><th>Name</th><th>Summary</th><th>Topics</th><th>License</th><th>Deployment</th><th style="text-align:right">Stars</th><th style="text-align:center">Verified</th></tr></thead>
+<tbody>
+<tr class="gl"><td colspan="8"><em>Agent orchestration</em> <span>— 74</span></td></tr>
+<tr><td class="mark"></td><td class="nm">Atomic</td><td>Composable primitives for multi-agent systems</td><td class="g">MCP · CLI</td><td class="g">MIT</td><td class="g">Self-hosted</td><td class="num">861</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">Cyrus</td><td>Distributed task routing across coding agents</td><td class="g">CLI</td><td class="g">Apache-2.0</td><td class="g">Self-hosted</td><td class="num">857</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"><i></i></td><td class="nm">Aeon</td><td>Durable execution for long-running agent work</td><td class="g">MCP</td><td class="g">MIT</td><td class="g">Cloud · Self-hosted</td><td class="num">777</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">Foreman</td><td>Supervises parallel agents across repositories</td><td class="g">CLI · Enterprise</td><td class="g">MIT</td><td class="g">Self-hosted</td><td class="num">443</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">8090</td><td>Managed control plane for agent fleets</td><td class="g">Enterprise</td><td class="g">Proprietary</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">—</td></tr>
+</tbody>
+<tbody>
+<tr class="gl"><td colspan="8"><em>App builders</em> <span>— 65</span></td></tr>
+<tr><td class="mark"></td><td class="nm">Anything</td><td>Generates full-stack applications from a prompt</td><td class="g">Enterprise</td><td class="g">—</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">AppWizzy</td><td>Prompt-driven builder for internal tools</td><td class="g">MCP · Enterprise</td><td class="g">—</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">—</td></tr>
+</tbody>
+<tbody>
+<tr class="gl"><td colspan="8"><em>Engineering factories</em> <span>— 56</span></td></tr>
+<tr><td class="mark"></td><td class="nm">Agentic Software Factory</td><td>Pipeline of specialised agents shipping software</td><td class="g">MCP · Enterprise</td><td class="g">—</td><td class="g">Cloud · Self-hosted</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">AppFactor</td><td>Delivery-floor automation for engineering teams</td><td class="g">Enterprise</td><td class="g">Proprietary</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">Agentic Engineering OS</td><td>Operating layer for agentic engineering teams</td><td class="g">Enterprise</td><td class="g">—</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">—</td></tr>
+<tr><td class="mark"></td><td class="nm">AIFactory</td><td>Assembles and operates agent workforces</td><td class="g">Enterprise</td><td class="g">—</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">—</td></tr>
+<tr><td class="mark"></td><td class="nm">AI-Ready Nx Workspace</td><td>Monorepo workspace prepared for agentic development</td><td class="g">CLI</td><td class="g">—</td><td class="g">Self-hosted</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+</tbody>
+<tbody>
+<tr class="gl"><td colspan="8"><em>Code review</em> <span>— 10</span></td></tr>
+<tr><td class="mark"></td><td class="nm">Baz</td><td>Automated review agents for pull requests</td><td class="g">CLI</td><td class="g">AGPL-3.0</td><td class="g">Self-hosted</td><td class="num">46</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">Actual</td><td>Continuous review across large codebases</td><td class="g">MCP</td><td class="g">—</td><td class="g">Cloud</td><td class="num g">—</td><td class="ctr">—</td></tr>
+</tbody>
+<tbody>
+<tr class="gl"><td colspan="8"><em>Workspaces</em> <span>— 9</span></td></tr>
+<tr><td class="mark"><i></i></td><td class="nm">Cline</td><td>Autonomous coding agent inside the editor</td><td class="g">MCP · CLI</td><td class="g">Apache-2.0</td><td class="g">Desktop</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+<tr><td class="mark"></td><td class="nm">Conductor</td><td>Parallel agent workspaces in isolated copies</td><td class="g">CLI</td><td class="g">—</td><td class="g">Desktop</td><td class="num g">—</td><td class="ctr">✓</td></tr>
+</tbody>
+</table>
+<div class="notes">Stars count GitHub stars at capture; a dash marks undisclosed or not applicable. Rows marked in red are on the shortlist.</div>
+</div>
+<div class="status">
+<span>orchestration 74 · app builders 65 · engineering factories 56 · agent infrastructure 19 · code review 10 · workspaces 9 · ai labs 4 · dev platforms 2</span>
+<span><b>239</b> products — 8 categories</span>
+</div>
+</div>
+</body>
+</html>

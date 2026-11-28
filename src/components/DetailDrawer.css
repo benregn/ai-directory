@@ -222,3 +222,112 @@
   justify-content: space-between;
   letter-spacing: 0.05em;
 }
+
+/* ── phone pass: the drawer as a full-screen pushed view
+   (docs/mobile-adaptation-plan.md §3.5) — back bar, two actions (Compare is
+   desktop-only), breathed touch sizes. Hidden unless the composition root's
+   navigation state has detail open. ── */
+@media (max-width: 767px) {
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    width: auto;
+    border-left: 0;
+    background: var(--white);
+    display: none;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .app.detail-open .drawer {
+    display: flex;
+  }
+
+  /* the back bar is the honest exit — the inert ✕ stays out of phones */
+  .xbtn {
+    display: none;
+  }
+
+  .dbackbar {
+    height: 52px;
+    flex: none;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .dbk {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+
+  .dbk .arr {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .dbk:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .dcrumb {
+    margin-left: auto;
+    color: var(--masthead-muted);
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .dactions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dactions button,
+  .dactions a {
+    height: 40px;
+    font-size: 12.5px;
+  }
+
+  .fact {
+    min-height: 32px;
+    height: auto;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 10.5px;
+  }
+
+  .dsec p {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .cmp button {
+    height: 36px;
+    font-size: 13px;
+  }
+
+  /* the programmatic navigation focus must not paint a ring on phones:
+     activation here is touch, the heading is never interactive, and the
+     ring is noise in that modality. Desktop keeps its keyboard signal. */
+  .drawer h2:focus {
+    outline: none;
+  }
+
+  .dfoot {
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+  }
+}

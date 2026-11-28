@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440,height=900">
+<title>Factory Index — The Printed Trade Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--ink:#1a1815;--gray:#8a8578;--blue:#2c4a9e;--red:#c2331f;--hair:rgba(26,24,21,.24);--wash:rgba(138,133,120,.13)}
+*{box-sizing:border-box}
+html,body{width:1440px;height:900px;margin:0;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:"Archivo Narrow",Arial,sans-serif;font-size:13px;line-height:18px}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+.mono{font-family:"Roboto Mono",monospace}
+.app{width:1440px;height:900px;display:grid;grid-template-rows:86px 58px 34px 722px;overflow:hidden}
+.masthead{border-top:6px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;padding:9px 20px 7px 22px}
+.kicker{font-family:"Roboto Mono",monospace;font-size:10px;line-height:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+h1{margin:2px 0 0;font-size:34px;line-height:36px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.edition{align-self:end;text-align:right;font-family:"Roboto Mono",monospace;font-size:10px;line-height:14px;color:var(--gray);text-transform:uppercase}
+.edition b{display:block;color:var(--ink);font-size:11px;font-weight:700}
+.toolbar{display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid var(--ink)}
+.toolbar input,.toolbar select{height:32px;border:1px solid var(--ink);border-radius:0;background:var(--paper);padding:0 8px;font-size:13px;outline:0}
+.toolbar input{width:270px}.toolbar select{max-width:170px}
+.toolbar button{height:32px;border:1px solid var(--blue);border-radius:0;background:var(--paper);color:var(--blue);padding:0 13px;font-weight:600}
+.result{margin-left:auto;font-family:"Roboto Mono",monospace;font-size:10px;line-height:12px;color:var(--ink);white-space:nowrap}
+.result span{color:var(--gray)}
+.filterline{display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid var(--ink);font-size:12px;line-height:14px;white-space:nowrap}
+.filterline .label{font-family:"Roboto Mono",monospace;font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.filterline a{font-weight:600}
+.filterline .marked{margin-left:auto;font-family:"Roboto Mono",monospace;font-size:10px;color:var(--gray)}
+.main{display:grid;grid-template-columns:1058px 348px 34px;height:722px;overflow:hidden}
+.tablepane{min-width:0;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+.c1{width:36px}.c2{width:190px}.c3{width:326px}.c4{width:116px}.c5{width:158px}.c6{width:92px}.c7{width:58px}.c8{width:82px}
+th{height:28px;padding:0 6px;border-bottom:1px solid var(--ink);font-family:"Roboto Mono",monospace;font-size:10px;line-height:28px;font-weight:500;color:var(--gray);text-align:left;text-transform:uppercase;white-space:nowrap}
+td{padding:0 6px;border-bottom:1px solid var(--hair);font-size:12px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tr.product td{height:26px}
+tr.letter td{height:20px;background:var(--wash);border-bottom:1px solid var(--ink);font-family:"Roboto Mono",monospace;font-size:10px;line-height:20px;color:var(--gray);letter-spacing:1px}
+.prod{font-size:14px;font-weight:700;color:var(--ink)}
+.num,.stars{text-align:right;font-family:"Roboto Mono",monospace;font-size:10px;color:var(--gray)}
+.stars{color:var(--ink)}
+tr.selected td{background:rgba(44,74,158,.08)}
+tr.selected td:first-child{box-shadow:inset 3px 0 var(--blue)}
+tr.short td{background:rgba(194,51,31,.09)}
+tr.short .prod{color:var(--red)}
+tr.short td:first-child{box-shadow:inset 3px 0 var(--red)}
+.index{margin-top:auto;flex:1;min-height:0;border-top:1px solid var(--ink);display:grid;grid-template-rows:30px 1fr 24px}
+.index-head{display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--hair)}
+.index-head h3{margin:0;font-size:13px;line-height:16px;letter-spacing:1px;text-transform:uppercase}
+.index-head span,.index-foot{font-family:"Roboto Mono",monospace;font-size:10px;color:var(--gray)}
+.index-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
+.cat{min-width:0;overflow:hidden;padding:8px 10px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cat:nth-child(4n){border-right:0}.cat:nth-child(n+5){border-bottom:0}
+.catline{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.code{background:var(--ink);color:var(--paper);font-family:"Roboto Mono",monospace;font-size:9px;line-height:12px;padding:0 4px}
+.catname{font-size:12px;line-height:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.count{margin-left:auto;font-family:"Roboto Mono",monospace;font-size:11px;line-height:14px}
+.cat::after{content:"";display:block;height:3px;background:var(--ink);margin-top:8px;width:100%}
+.w88::after{width:88%}.w76::after{width:76%}.w26::after{width:26%}.w14::after{width:14%}.w12::after{width:12%}.w5::after{width:5%}.w3::after{width:3%}
+.index-foot{display:flex;align-items:center;padding:0 12px;border-top:1px solid var(--hair)}
+.detail{min-width:0;border-right:1px solid var(--ink);display:flex;flex-direction:column;background:var(--paper)}
+.detail-head{background:var(--ink);color:var(--paper);padding:14px 16px 13px}
+.detail-head .kicker{color:var(--paper);opacity:.72}
+.detail-head h2{margin:3px 0 5px;font-size:34px;line-height:36px;font-weight:700}
+.detail-head p{margin:0;font-size:13px;line-height:18px;color:var(--paper)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ink)}
+.actions button{height:30px;border:1px solid var(--blue);border-radius:0;background:var(--paper);color:var(--blue);font-size:12px;font-weight:700}
+.actions .primary{background:var(--blue);color:var(--paper)}
+.facts{padding:2px 0;border-bottom:1px solid var(--ink)}
+.fact{display:grid;grid-template-columns:102px 1fr;height:26px;align-items:center;padding:0 16px;border-bottom:1px solid var(--hair);font-family:"Roboto Mono",monospace;font-size:10px;line-height:12px;white-space:nowrap}
+.fact:last-child{border-bottom:0}.fact span:first-child{color:var(--gray)}.fact span:last-child{overflow:hidden;text-overflow:ellipsis}
+.section{padding:11px 16px 12px;border-bottom:1px solid var(--ink)}
+.section h3{margin:0 0 6px;font-size:12px;line-height:14px;letter-spacing:1px;text-transform:uppercase}
+.section p{margin:0;font-size:13px;line-height:18px}
+.compare-row{display:flex;align-items:center;height:26px;border-bottom:1px solid var(--hair);font-size:12px;line-height:14px;white-space:nowrap}
+.compare-row:last-child{border-bottom:0}.compare-row b{font-size:13px}.compare-row span{margin-left:auto;font-family:"Roboto Mono",monospace;font-size:10px}
+.detail-foot{margin-top:auto;padding:10px 16px;border-top:1px solid var(--ink);font-family:"Roboto Mono",monospace;font-size:10px;line-height:12px;color:var(--gray);display:flex;justify-content:space-between}
+.rail{display:flex;flex-direction:column;gap:5px;padding:8px 0 0 4px;background:var(--paper)}
+.rail a{display:flex;align-items:center;justify-content:center;width:30px;height:57px;background:var(--ink);color:var(--paper);font-family:"Roboto Mono",monospace;font-size:10px;line-height:12px;font-weight:700;text-decoration:none;letter-spacing:1px}
+.rail a:first-child{background:var(--blue)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="masthead">
+<div><div class="kicker">AI-agent products · buyers’ register · October 2026</div><h1>Factory Index</h1></div>
+<div class="edition"><b>239 listings / 102 open source</b>8 categories · verified entries<br>scan · compare · shortlist</div>
+</header>
+<div class="toolbar">
+<input type="search" aria-label="Search the register" placeholder="Search products, topics, licenses">
+<select aria-label="Category"><option>All categories</option><option>orchestration</option><option>app builders</option><option>engineering factories</option><option>code review</option></select>
+<select aria-label="License"><option>All licenses</option><option>MIT</option><option>Apache-2.0</option><option>AGPL-3.0</option><option>Proprietary</option></select>
+<select aria-label="Open source"><option>Open source: all</option><option>Open source only</option><option>Proprietary only</option></select>
+<select aria-label="Topic"><option>All topics</option><option>MCP</option><option>CLI</option><option>Enterprise</option><option>Background agents</option></select>
+<select aria-label="Sort"><option>Sort: name A–Z</option><option>Sort: stars high–low</option><option>Sort: recently verified</option></select>
+<button>Compare</button>
+<div class="result">016 SHOWN <span>/ 239 REGISTERED · 102 OSS</span></div>
+</div>
+<div class="filterline"><span class="label">Topic index</span><a href="#mcp">MCP</a><a href="#cli">CLI</a><a href="#enterprise">Enterprise</a><a href="#background">Background agents</a><span class="label">Register order: A–Z</span><span class="marked">2 ENTRIES MARKED FOR SHORTLIST</span></div>
+<main class="main">
+<section class="tablepane" aria-label="Product register">
+<table>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup>
+<thead><tr><th>#</th><th>Product</th><th>Summary</th><th>Category</th><th>Topics</th><th>License</th><th>Stars</th><th>Verified</th></tr></thead>
+<tbody>
+<tr class="letter"><td colspan="8">0–9</td></tr>
+<tr class="product"><td class="num">001</td><td class="prod">8090</td><td>AI-native software company that builds enterprise software with AI agents under governance and audit controls.</td><td>orchestration</td><td>Enterprise, Governance</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="letter"><td colspan="8">A</td></tr>
+<tr class="product"><td class="num">002</td><td class="prod">Actual</td><td>Turns a team's code, docs and tickets into architecture decisions and reviews every pull request against them.</td><td>code review</td><td>Code review, MCP</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product selected"><td class="num">003</td><td class="prod">Aeon</td><td>Open-source framework that runs unattended on GitHub Actions, dispatching markdown-defined skills and repairing failing ones.</td><td>orchestration</td><td>Background agents, MCP</td><td>MIT</td><td class="stars">777★</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">004</td><td class="prod">Agentic Engineering OS</td><td>Platform for running and governing coding agents across software delivery, with Knowledge Core, Ledger and Mission Control.</td><td>orchestration</td><td>Enterprise, Governance</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">005</td><td class="prod">Agentic Software Factory</td><td>Open-source reference design for OpenShift AI where a chain of agents turns requirements into issues, code and reviewed pull requests.</td><td>eng-factories</td><td>Multi-agent, Code review</td><td>—</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">006</td><td class="prod">AIFactory</td><td>Self-hosted, browser-based software factory where planner, coder and QA agents take a spec to working code.</td><td>orchestration</td><td>Spec-driven, Multi-agent</td><td>—</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">007</td><td class="prod">AI-Ready Nx Workspace</td><td>Agent-agnostic governance layer that makes coding agents follow a repository's architecture, SDLC phases and quality gates.</td><td>orchestration</td><td>MCP, Governance</td><td>—</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product short"><td class="num">008</td><td class="prod">Anything</td><td>AI agent that builds mobile and web apps from a chat, with database, login, backend and payments built in.</td><td>app-builders</td><td>Prompt to app, Mobile</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">009</td><td class="prod">AppFactor</td><td>Persistent AI agents that maintain and modernize a company's whole software estate, built for regulated enterprises.</td><td>eng-factories</td><td>Enterprise, MCP</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">010</td><td class="prod">AppWizzy</td><td>Builds web apps and websites from a plain English description, each running on its own hosted virtual machine.</td><td>app-builders</td><td>Prompt to app, Web apps</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product short"><td class="num">011</td><td class="prod">Atomic</td><td>Verifiable coding agent runtime that models the engineering process as a graph of stages, checks and approval gates.</td><td>orchestration</td><td>Governance, Testing</td><td>MIT</td><td class="stars">861</td><td class="num">10/2026</td></tr>
+<tr class="letter"><td colspan="8">B</td></tr>
+<tr class="product"><td class="num">012</td><td class="prod">Baz</td><td>Agentic code review platform that extends AI review upstream into planning, reviewing coding plans before code is written.</td><td>code review</td><td>Code review, Spec-driven</td><td>AGPL-3.0</td><td class="stars">46</td><td class="num">10/2026</td></tr>
+<tr class="letter"><td colspan="8">C</td></tr>
+<tr class="product"><td class="num">013</td><td class="prod">Cline</td><td>Open-source agentic coding assistant with Plan and Act modes and MCP tooling.</td><td>workspaces</td><td>IDE, CLI</td><td>Apache-2.0</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">014</td><td class="prod">Conductor</td><td>Mac app that runs Claude Code, Codex, Cursor and OpenCode agents in parallel isolated workspaces with multiplayer review.</td><td>workspaces</td><td>Parallel agents</td><td>Proprietary</td><td class="stars">—</td><td class="num">10/2026</td></tr>
+<tr class="product"><td class="num">015</td><td class="prod">Cyrus</td><td>Claude Code background agent for Linear, Slack, GitHub and GitLab that can be self-hosted or used as a cloud service.</td><td>orchestration</td><td>Background agents</td><td>Apache-2.0</td><td class="stars">857</td><td class="num">10/2026</td></tr>
+<tr class="letter"><td colspan="8">F</td></tr>
+<tr class="product"><td class="num">016</td><td class="prod">Foreman</td><td>Terminal UI orchestrator that supervises headless Claude Code agents through a gated pipeline.</td><td>orchestration</td><td>CLI, Works with agents</td><td>MIT</td><td class="stars">443</td><td class="num">10/2026</td></tr>
+</tbody>
+</table>
+<section class="index" aria-label="Category index">
+<div class="index-head"><h3>Classified index</h3><span>COUNTS ARE REGISTER SHARES</span></div>
+<div class="index-grid">
+<div class="cat"><div class="catline"><span class="code">OR</span><span class="catname">orchestration</span><span class="count">74</span></div></div>
+<div class="cat w88"><div class="catline"><span class="code">AB</span><span class="catname">app builders</span><span class="count">65</span></div></div>
+<div class="cat w76"><div class="catline"><span class="code">EF</span><span class="catname">engineering factories</span><span class="count">56</span></div></div>
+<div class="cat w26"><div class="catline"><span class="code">IN</span><span class="catname">agent infrastructure</span><span class="count">19</span></div></div>
+<div class="cat w14"><div class="catline"><span class="code">CR</span><span class="catname">code review</span><span class="count">10</span></div></div>
+<div class="cat w12"><div class="catline"><span class="code">WS</span><span class="catname">workspaces</span><span class="count">9</span></div></div>
+<div class="cat w5"><div class="catline"><span class="code">AL</span><span class="catname">ai labs</span><span class="count">4</span></div></div>
+<div class="cat w3"><div class="catline"><span class="code">DP</span><span class="catname">dev platforms</span><span class="count">2</span></div></div>
+</div>
+<div class="index-foot">CATEGORY SHARES SCALE TO COUNT · TOTAL 239 · OPEN SOURCE 102</div>
+</section>
+</section>
+<aside class="detail" aria-label="Selected product">
+<div class="detail-head"><div class="kicker">Selected entry · orchestration</div><h2>Aeon</h2><p>Open-source framework that runs unattended on GitHub Actions, dispatching markdown-defined skills and repairing failing ones.</p></div>
+<div class="actions"><button class="primary">Open listing</button><button>Compare</button><button>Shortlist</button></div>
+<div class="facts">
+<div class="fact"><span>CATEGORY</span><span>orchestration</span></div>
+<div class="fact"><span>LICENSE</span><span>MIT</span></div>
+<div class="fact"><span>STARS</span><span>777★</span></div>
+<div class="fact"><span>OPEN SOURCE</span><span>yes</span></div>
+<div class="fact"><span>TOPICS</span><span>Background agents, MCP</span></div>
+<div class="fact"><span>DEPLOYMENT</span><span>GitHub Actions</span></div>
+<div class="fact"><span>SKILLS</span><span>86</span></div>
+<div class="fact"><span>CONNECT</span><span>hosted dashboard + MCP endpoint</span></div>
+<div class="fact"><span>VERIFIED</span><span>October 2026</span></div>
+</div>
+<div class="section"><h3>Register extract</h3><p>The framework runs unattended on the user's own GitHub Actions. Workflows dispatch markdown-defined skills, invoke agents through MCP, and repair failing skills.</p></div>
+<div class="section"><h3>Same class · starred</h3>
+<div class="compare-row"><b>Atomic</b><span>861</span></div>
+<div class="compare-row"><b>Cyrus</b><span>857</span></div>
+<div class="compare-row"><b>Aeon</b><span>777</span></div>
+<div class="compare-row"><b>Foreman</b><span>443</span></div>
+</div>
+<div class="detail-foot"><span>ENTRY 003 / 239</span><span>MIT · OSS</span></div>
+</aside>
+<nav class="rail" aria-label="Category thumb index">
+<a href="#or">OR</a><a href="#ab">AB</a><a href="#ef">EF</a><a href="#in">IN</a><a href="#cr">CR</a><a href="#ws">WS</a><a href="#al">AL</a><a href="#dp">DP</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

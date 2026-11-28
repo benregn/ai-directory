@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile detail — full-screen push (option 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:"Barlow",system-ui,sans-serif;background:#fff;color:#14181d;-webkit-font-smoothing:antialiased}
+:root{--ink:#14181d;--gray:#6b7280;--blue:#0057b8;--line:#e2e4e7;--wash:#f4f5f6;--ink-soft:#2a3138;--dim:#b8bec5}
+.mono{font-family:"Red Hat Mono",monospace}
+
+/* ── detail chrome: back bar replaces the masthead inside the pushed screen ── */
+.backbar{height:52px;background:var(--ink);display:flex;align-items:center;padding:0 12px;gap:10px}
+.backbar .bk{appearance:none;border:0;background:none;color:#fff;font-family:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px}
+.backbar .bk .arr{font-size:18px;line-height:1}
+.backbar .crumb{color:#8a919a;font-family:"Red Hat Mono",monospace;font-size:10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── drawer canon, full width ── */
+.dtop{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.dmeta-row{display:flex;align-items:center;justify-content:space-between}
+.dpill{display:inline-block;padding:2px 8px;background:var(--ink);color:#fff;font-family:"Red Hat Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:9px 0 2px}
+.dsub{color:var(--gray);font-size:11.5px;font-family:"Red Hat Mono",monospace}
+.dactions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dactions a,.dactions button{height:40px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit}
+.dactions .pri{background:var(--blue);color:#fff}
+.facts{border-bottom:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:110px 1fr;align-items:center;min-height:32px;padding:4px 16px;border-bottom:1px solid var(--line);font-family:"Red Hat Mono",monospace;font-size:10.5px}
+.fact:last-child{border-bottom:0}
+.fact span:first-child{color:var(--gray);letter-spacing:.06em}
+.fact span:last-child{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsec{padding:11px 16px 12px;border-bottom:1px solid var(--line)}
+.dsec h4{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.dsec p{font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+.dsec p+p{margin-top:7px}
+.cmp button{appearance:none;background:none;border:0;padding:0;width:100%;display:flex;align-items:center;height:36px;border-bottom:1px solid var(--line);font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.cmp button:last-child{border-bottom:0}
+.cmp button em{font-style:normal;margin-left:auto;font-family:"Red Hat Mono",monospace;font-size:10px;color:var(--gray);padding-left:8px}
+.cmp button em.dim{color:var(--dim)}
+.dfoot{padding:9px 16px;border-top:1px solid var(--line);font-family:"Red Hat Mono",monospace;font-size:9.5px;color:var(--gray);display:flex;justify-content:space-between;letter-spacing:.05em;position:absolute;bottom:0;left:0;right:0;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="backbar">
+  <button class="bk" type="button"><span class="arr">‹</span> Index</button>
+  <span class="crumb">ENTRY 114 / 239</span>
+</div>
+
+<div class="dtop">
+  <div class="dmeta-row"><span class="dpill">Engineering factories</span></div>
+  <h2>opencode</h2>
+  <div class="dsub mono">★ ~217,100 · MIT · open source</div>
+</div>
+<div class="dactions">
+  <a class="pri" href="#">Open listing</a>
+  <button type="button">Shortlist</button>
+</div>
+<div class="facts">
+  <div class="fact"><span>CATEGORY</span><span>Engineering factories</span></div>
+  <div class="fact"><span>LICENSE</span><span>MIT</span></div>
+  <div class="fact"><span>STARS</span><span>~217,100</span></div>
+  <div class="fact"><span>OPEN SOURCE</span><span>yes</span></div>
+  <div class="fact"><span>TOPICS</span><span>CLI, Desktop app, IDE, Parallel a…</span></div>
+  <div class="fact"><span>DEPLOYMENT</span><span>Local</span></div>
+  <div class="fact"><span>COMMERCIAL</span><span>yes, paid offering available</span></div>
+  <div class="fact"><span>LISTED</span><span>September 2026</span></div>
+  <div class="fact"><span>VERIFIED</span><span>October 2026</span></div>
+</div>
+<div class="dsec">
+  <h4>Overview</h4>
+  <p>opencode is an open-source coding agent that runs on your machine as a terminal app, desktop app or code editor extension, and can run several agents in parallel on one project. It connects to models from more than 75 providers, including local models, and lets users sign in with a GitHub Copilot or ChatGPT Plus or Pro account.</p>
+</div>
+<div class="dsec cmp">
+  <h4>Same class · starred</h4>
+  <button type="button">Kiro<em class="dim">—</em></button>
+  <button type="button">TRAE<em class="dim">—</em></button>
+  <button type="button">Zencoder<em class="dim">—</em></button>
+  <button type="button">Cursor<em>~27,400</em></button>
+</div>
+<div class="dfoot"><span>ENTRY 114 / 239</span><span>MIT · OSS</span></div>
+
+</body>
+</html>

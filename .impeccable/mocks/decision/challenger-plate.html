@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index — Design Annual Plate</title>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4f6;--warm:#faf6f5;--green:#eef3ef;--ink:#16181a;--line:#c9c7c4;--seal:#dcddf3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{position:relative;color:var(--ink);font-family:"Chivo Mono",monospace;font-weight:500;background:radial-gradient(700px 430px at 0 0,var(--warm),rgba(250,246,245,0) 72%),radial-gradient(760px 500px at 100% 100%,var(--green),rgba(238,243,239,0) 74%),var(--paper)}
+.micro{font-size:11px;line-height:1.1;text-transform:uppercase;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.plate-no{position:absolute;left:32px;top:22px}
+.rev{position:absolute;right:32px;top:22px;text-align:right}
+h1{position:absolute;left:30px;top:43px;font-size:62px;line-height:.86;letter-spacing:-.09em;text-transform:uppercase;font-weight:500}
+.total{position:absolute;right:32px;top:37px;text-align:right}
+.total b{display:block;font-size:88px;line-height:.86;font-weight:500;letter-spacing:-.08em}
+.total span{display:block;margin-top:9px}
+.mastrule{position:absolute;left:32px;right:32px;top:151px;border-top:1px solid var(--line)}
+.controls{position:absolute;left:32px;top:166px;width:1376px;height:30px;display:flex;align-items:center;gap:7px}
+.controls .micro{margin-right:4px}
+select{height:28px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:500 11px/1 "Chivo Mono",monospace;text-transform:uppercase;letter-spacing:.09em;padding:0 28px 0 8px;outline:none}
+button{height:28px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font:500 10.5px/1 "Chivo Mono",monospace;text-transform:uppercase;letter-spacing:.12em;padding:0 10px;cursor:pointer}
+button.accent{background:var(--seal);color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.readout{margin-left:auto;margin-right:132px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tablewrap{position:absolute;left:32px;top:216px;width:1056px;height:594px}
+.tablewrap:before{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none;z-index:2}
+table{width:1056px;border-collapse:collapse;table-layout:fixed;background:transparent}
+col.c1{width:44px}col.c2{width:264px}col.c3{width:180px}col.c4{width:128px}col.c5{width:84px}col.c6{width:356px}
+th{height:32px;padding:0 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.13em;white-space:nowrap}
+td{height:29px;padding:0 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+th:last-child,td:last-child{border-right:0}
+tbody tr:hover{background:rgba(220,221,243,.42)}
+tbody tr.sel{background:var(--seal)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.dim{color:rgba(22,24,26,.48)}
+td.dist em{display:inline-block;width:28px;font-style:normal;font-variant-numeric:tabular-nums}
+td.dist i{display:inline-block;height:8px;margin-left:12px;background:var(--seal);vertical-align:1px}
+.w74{width:148px}.w65{width:130px}.w56{width:112px}.w10{width:20px}.w9{width:18px}
+.credits{position:absolute;left:0;right:0;bottom:0;height:81px;border-top:1px solid var(--line);background:transparent;z-index:1}
+.credit{height:27px;display:grid;grid-template-columns:44px 264px 1fr;align-items:center;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.credit:last-child{border-bottom:0}
+.credit span{padding:0 8px}.credit span+span{border-left:1px solid var(--line)}
+.registry{position:absolute;inset:0;pointer-events:none;z-index:4}
+.reg{position:absolute;width:13px;height:13px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);transform:translate(-50%,-50%)}
+.reg:before,.reg:after{content:"";position:absolute;background:var(--ink)}
+.reg:before{left:6px;top:-4px;width:1px;height:19px}.reg:after{left:-4px;top:6px;width:19px;height:1px}
+.x0{left:0}.x1{left:44px}.x2{left:308px}.x3{left:488px}.x4{left:616px}.x5{left:700px}.x6{left:1056px}.yt{top:0}.yb{top:594px}
+.detail{position:absolute;left:1112px;top:216px;width:296px;height:594px;border:1px solid var(--line);padding:56px 18px 16px}
+.detail .micro{color:rgba(22,24,26,.72)}
+.detail h2{font-size:42px;line-height:.9;font-weight:500;letter-spacing:-.07em;margin:9px 0 16px}
+.stars{font-size:64px;line-height:.95;letter-spacing:-.08em;margin-bottom:19px}
+.facts{border-top:1px solid var(--line);margin-bottom:17px;display:grid;grid-template-columns:1fr auto}
+.facts dt,.facts dd{min-height:25px;display:flex;align-items:center;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.09em}
+.facts dt{color:rgba(22,24,26,.62)}.facts dd{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.topics{display:flex;gap:5px;margin:8px 0 18px}
+.topics span{height:22px;display:flex;align-items:center;padding:0 7px;border:1px solid var(--line);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.ledger{list-style:none;border-top:1px solid var(--line)}
+.ledger li{height:22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+.ledger li span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ledgertotal{display:flex;justify-content:space-between;margin-top:9px;font-size:11px;text-transform:uppercase;letter-spacing:.13em}
+.seal{position:absolute;width:104px;height:104px;top:-52px;right:22px;z-index:5}
+.ringtext{font-size:8.2px;letter-spacing:1.35px;fill:var(--ink)}
+.sealday{font-size:24px;fill:var(--ink);letter-spacing:-1px}.sealmon{font-size:8px;fill:var(--ink);letter-spacing:1.2px}
+.matrix{position:absolute;left:1112px;bottom:20px;width:296px;height:42px;background-image:radial-gradient(circle,var(--ink) 1px,transparent 1.3px);background-size:8px 8px;opacity:.58}
+.colophon{position:absolute;left:32px;bottom:24px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(22,24,26,.68)}
+</style>
+</head>
+<body>
+<div class="plate-no micro">Factory Index / Plate 01</div>
+<div class="rev micro">Design annual section<br>Uncoated stock proof</div>
+<h1>Factory<br>Index</h1>
+<div class="total"><b>239</b><span class="micro">AI agent products</span></div>
+<div class="mastrule"></div>
+<form class="controls" method="get" action="">
+  <span class="micro">Scan</span>
+  <select name="section" aria-label="Section"><option>All sections / 239</option><option>orchestration / 74</option><option>app builders / 65</option><option>engineering factories / 56</option><option>agent infrastructure / 19</option><option>code review / 10</option><option>workspaces / 9</option><option>ai labs / 4</option><option>dev platforms / 2</option></select>
+  <select name="license" aria-label="License"><option>Any license</option><option>MIT</option><option>Apache-2.0</option><option>AGPL-3.0</option><option>Proprietary</option></select>
+  <button type="submit" name="topic" value="MCP" class="accent">MCP</button><button type="submit" name="topic" value="CLI">CLI</button><button type="submit" name="topic" value="Enterprise">Enterprise</button><button type="submit">Apply</button><button type="reset">Reset</button>
+  <span class="readout">16 / 239 records on plate</span>
+</form>
+<section class="tablewrap" aria-label="Product index table">
+<table>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+<thead><tr><th>No</th><th>Product</th><th>Section</th><th>License</th><th class="num">Stars</th><th>Section count / distribution</th></tr></thead>
+<tbody>
+<tr class="sel"><td class="num">001</td><td>Aeon</td><td>orchestration</td><td>MIT</td><td class="num">777★</td><td class="dist"><em>74</em><i class="w74"></i></td></tr>
+<tr><td class="num">002</td><td>Atomic</td><td>orchestration</td><td>MIT</td><td class="num">861</td><td class="dist"><em>74</em><i class="w74"></i></td></tr>
+<tr><td class="num">003</td><td>Cyrus</td><td>orchestration</td><td>Apache-2.0</td><td class="num">857</td><td class="dist"><em>74</em><i class="w74"></i></td></tr>
+<tr><td class="num">004</td><td>Foreman</td><td>orchestration</td><td>MIT</td><td class="num">443</td><td class="dist"><em>74</em><i class="w74"></i></td></tr>
+<tr><td class="num">005</td><td>Baz</td><td>code review</td><td>AGPL-3.0</td><td class="num">46</td><td class="dist"><em>10</em><i class="w10"></i></td></tr>
+<tr><td class="num">006</td><td>Cline</td><td>workspaces</td><td>Apache-2.0</td><td class="num dim">—</td><td class="dist"><em>9</em><i class="w9"></i></td></tr>
+<tr><td class="num">007</td><td>8090</td><td>orchestration</td><td>Proprietary</td><td class="num dim">—</td><td class="dist"><em>74</em><i class="w74"></i></td></tr>
+<tr><td class="num">008</td><td>AIFactory</td><td class="dim">—</td><td class="dim">—</td><td class="num dim">—</td><td class="dim">—</td></tr>
+<tr><td class="num">009</td><td>AI-Ready Nx Workspace</td><td class="dim">—</td><td class="dim">—</td><td class="num dim">—</td><td class="dim">—</td></tr>
+<tr><td class="num">010</td><td>Agentic Engineering OS</td><td class="dim">—</td><td class="dim">—</td><td class="num dim">—</td><td class="dim">—</td></tr>
+<tr><td class="num">011</td><td>Agentic Software Factory</td><td>eng-factories</td><td class="dim">—</td><td class="num dim">—</td><td class="dist"><em>56</em><i class="w56"></i></td></tr>
+<tr><td class="num">012</td><td>AppFactor</td><td>eng-factories</td><td>Proprietary</td><td class="num dim">—</td><td class="dist"><em>56</em><i class="w56"></i></td></tr>
+<tr><td class="num">013</td><td>Anything</td><td>app-builders</td><td class="dim">—</td><td class="num dim">—</td><td class="dist"><em>65</em><i class="w65"></i></td></tr>
+<tr><td class="num">014</td><td>AppWizzy</td><td>app-builders</td><td class="dim">—</td><td class="num dim">—</td><td class="dist"><em>65</em><i class="w65"></i></td></tr>
+<tr><td class="num">015</td><td>Conductor</td><td>workspaces</td><td class="dim">—</td><td class="num dim">—</td><td class="dist"><em>9</em><i class="w9"></i></td></tr>
+<tr><td class="num">016</td><td>Actual</td><td>code review</td><td class="dim">—</td><td class="num dim">—</td><td class="dist"><em>10</em><i class="w10"></i></td></tr>
+</tbody>
+</table>
+<div class="credits"><div class="credit"><span>Plate</span><span>Design annual section</span><span>Registration fixed to table grid</span></div><div class="credit"><span>Stock</span><span>Uncoated near-white</span><span>Warm/green corner cast</span></div><div class="credit"><span>Ink</span><span>16181A near-black</span><span>Letterpress seal DCDDF3</span></div></div>
+<div class="registry"><i class="reg x0 yt"></i><i class="reg x1 yt"></i><i class="reg x2 yt"></i><i class="reg x3 yt"></i><i class="reg x4 yt"></i><i class="reg x5 yt"></i><i class="reg x6 yt"></i><i class="reg x0 yb"></i><i class="reg x1 yb"></i><i class="reg x2 yb"></i><i class="reg x3 yb"></i><i class="reg x4 yb"></i><i class="reg x5 yb"></i><i class="reg x6 yb"></i></div>
+</section>
+<aside class="detail" aria-label="Selected product detail">
+<svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Verified 26 November 2026"><defs><path id="sealring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><circle cx="60" cy="60" r="58" fill="#dcddf3"/><circle cx="60" cy="60" r="49" fill="none" stroke="#16181a" stroke-width="1" opacity=".7"/><circle cx="60" cy="60" r="30" fill="none" stroke="#16181a" stroke-width="1" opacity=".45"/><text class="ringtext"><textPath href="#sealring">VERIFIED • 26 NOV 2026 • FACTORY INDEX •</textPath></text><text class="sealday" x="60" y="59" text-anchor="middle">26</text><text class="sealmon" x="60" y="73" text-anchor="middle">NOV 2026</text></svg>
+<div class="micro">Selected record / 001</div><h2>Aeon</h2><div class="stars">777★</div>
+<dl class="facts"><dt>Section</dt><dd>orchestration</dd><dt>License</dt><dd>MIT</dd><dt>Stars</dt><dd>777★</dd></dl>
+<div class="micro">Topic index</div><div class="topics"><span>MCP</span><span>CLI</span><span>Enterprise</span></div>
+<div class="micro">Section ledger</div><ul class="ledger"><li><span>orchestration</span><span>74</span></li><li><span>app builders</span><span>65</span></li><li><span>engineering factories</span><span>56</span></li><li><span>agent infrastructure</span><span>19</span></li><li><span>code review</span><span>10</span></li><li><span>workspaces</span><span>9</span></li><li><span>ai labs</span><span>4</span></li><li><span>dev platforms</span><span>2</span></li></ul><div class="ledgertotal"><span>Total</span><span>239</span></div>
+</aside>
+<div class="matrix" aria-hidden="true"></div>
+<div class="colophon">Factory Index / 239 records / plate printed at 1440 × 900</div>
+</body>
+</html>

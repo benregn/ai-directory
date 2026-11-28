@@ -2,9 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
+  TouchEvent as ReactTouchEvent,
 } from 'react';
 import type { MatrixRowView, SortColumn, SortDirection } from '../matrix-model.ts';
-import { initialDirection, sortRows } from '../matrix-model.ts';
+import { SORT_COLUMN_LABELS, sortRows } from '../matrix-model.ts';
 import './SpecMatrix.css';
 
 /**
@@ -51,9 +52,32 @@ import './SpecMatrix.css';
  * reset a new scan would get is suppressed for this mutation. When nothing
  * visible remains, focus lands on the rail's hide control — the one
  * control that reverses the situation — never on <body>.
+ *
+ * The mobile pass (docs/mobile-adaptation-plan.md) layers onto the same
+ * DOM — the transformation to cards is CSS on these same cells:
+ *
+ * - Sort state is a prop now: it was lifted to the composition root so the
+ *   phone control bar's sort sheet and these headers share one model.
+ * - `cat/lic/dep` sit inside `.mfacts`, a wrapper that is display:contents
+ *   on desktop (no visual effect) and the concatenated fact line on phones.
+ *   The licensing slot carries the mobile ladder: rows that are open source
+ *   without a license id render an `.osslit` span — literal OSS — that
+ *   desktop CSS hides and phone CSS reveals in place of the absence dash.
+ * - pressRow is activation, distinct from selection: clicking/Enter calls
+ *   onActivateRow, which on phones also pushes detail. Arrows still only
+ *   move the cursor. The callbacks share the composition root's selection.
+ * - Row touch swipe is the phone's marking gesture (owner decision — the
+ *   keyboard's `s` successor): a horizontal drag past the commit threshold
+ *   toggles the row's mark. Vertical scrolling always wins; the panel is
+ *   pure feedback, the gesture is the whole control.
  */
 const ROW_H = 27;
 const HEAD_H = 30;
+
+/** Swipe geometry: the reveal panel's width and the drag distance that
+    commits the mark on release. */
+const SWIPE_W = 96;
+const SWIPE_COMMIT = 64;
 
 interface HeaderSpec {
   column: SortColumn;
@@ -62,19 +86,38 @@ interface HeaderSpec {
 }
 
 const HEADERS: Array<HeaderSpec> = [
-  { column: 'idx', label: '#' },
-  { column: 'name', label: 'Product' },
-  { column: 'cat', label: 'Category' },
-  { column: 'lic', label: 'License' },
-  { column: 'dep', label: 'Deployment' },
-  { column: 'oss', label: 'OSS' },
-  { column: 'star', label: 'Stars', right: true },
+  { column: 'idx', label: SORT_COLUMN_LABELS.idx },
+  { column: 'name', label: SORT_COLUMN_LABELS.name },
+  { column: 'cat', label: SORT_COLUMN_LABELS.cat },
+  { column: 'lic', label: SORT_COLUMN_LABELS.lic },
+  { column: 'dep', label: SORT_COLUMN_LABELS.dep },
+  { column: 'oss', label: SORT_COLUMN_LABELS.oss },
+  { column: 'star', label: SORT_COLUMN_LABELS.star, right: true },
 ];
 
 function Fact({ value, className }: { value: string | null; className: string }) {
   return (
     <div className={value === null ? `${className} dim` : className} role="gridcell">
-      {value ?? '—'}
+      <span className="fv">{value ?? '—'}</span>
+    </div>
+  );
+}
+
+/**
+ * The licensing slot, extended for the phone fact line (owner decision,
+ * plan §3.3): desktop sees no change — `licenseLabel ?? '—'` exactly as
+ * before, the literal-OSS span hidden. Phone CSS reveals the span for rows
+ * that are open source without a license id, where a bare `—` would erase
+ * the only positive open-source signal the scan carries. The `.hasoss`
+ * class lets the phone stylesheet hide the dash without :has().
+ */
+function LicenseFact({ row }: { row: MatrixRowView }) {
+  const ossAlone = row.licenseLabel === null && row.ossYes;
+  const className = `lic${row.licenseLabel === null ? ' dim' : ''}${ossAlone ? ' hasoss' : ''}`;
+  return (
+    <div className={className} role="gridcell">
+      <span className="fv">{row.licenseLabel ?? '—'}</span>
+      {ossAlone && <span className="osslit">OSS</span>}
     </div>
   );
 }
@@ -88,6 +131,7 @@ function Row({
   onPress,
   onKey,
   onFocus,
+  onSwipeMark,
   rowRef,
 }: {
   row: MatrixRowView;
@@ -98,8 +142,71 @@ function Row({
   onPress: (index: number) => void;
   onKey: (event: ReactKeyboardEvent, index: number) => void;
   onFocus: (id: string) => void;
+  onSwipeMark: (index: number) => void;
   rowRef: (id: string, el: HTMLElement | null) => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const gesture = useRef<{
+    x0: number;
+    y0: number;
+    mode: 'scroll' | 'swipe' | null;
+    reveal: number;
+  } | null>(null);
+  const suppressClick = useRef(false);
+
+  // The swipe is the whole control: the panel is feedback, release past the
+  // commit distance is the mark. Vertical scrolling always wins — the 8px
+  // slop decides direction once, and a gesture that went vertical is dead.
+  function touchStart(event: ReactTouchEvent) {
+    const touch = event.touches[0];
+    if (touch) {
+      gesture.current = { x0: touch.clientX, y0: touch.clientY, mode: null, reveal: 0 };
+    }
+  }
+
+  function touchMove(event: ReactTouchEvent) {
+    const state = gesture.current;
+    const touch = event.touches[0];
+    if (!state || !touch || state.mode === 'scroll') {
+      return;
+    }
+    const dx = touch.clientX - state.x0;
+    const dy = touch.clientY - state.y0;
+    if (state.mode === null) {
+      if (Math.abs(dy) > 8) {
+        state.mode = 'scroll';
+        return;
+      }
+      if (Math.abs(dx) > 8) {
+        state.mode = 'swipe';
+        if (panelRef.current) {
+          panelRef.current.style.transition = 'none';
+        }
+      }
+    }
+    if (state.mode === 'swipe' && panelRef.current) {
+      state.reveal = Math.max(0, Math.min(SWIPE_W, -dx));
+      panelRef.current.style.transform = `translateX(${SWIPE_W - state.reveal}px)`;
+    }
+  }
+
+  function touchEnd() {
+    const state = gesture.current;
+    gesture.current = null;
+    if (!state || state.mode !== 'swipe') {
+      return;
+    }
+    suppressClick.current = true;
+    const panel = panelRef.current;
+    if (panel) {
+      panel.style.transition = '';
+      panel.style.transform = '';
+    }
+    if (state.reveal >= SWIPE_COMMIT) {
+      onSwipeMark(index);
+    }
+  }
+
   return (
     <div
       className={`mrow${selected ? ' sel' : ''}${marked ? ' marked' : ''}`}
@@ -109,10 +216,22 @@ function Row({
       aria-description={marked ? 'shortlisted' : undefined}
       tabIndex={tabStop ? 0 : -1}
       ref={(el) => rowRef(row.id, el)}
-      onClick={() => onPress(index)}
+      onClick={() => {
+        if (suppressClick.current) {
+          suppressClick.current = false;
+          return;
+        }
+        onPress(index);
+      }}
       onKeyDown={(event) => onKey(event, index)}
       onFocus={() => onFocus(row.id)}
+      onTouchStart={touchStart}
+      onTouchMove={touchMove}
+      onTouchEnd={touchEnd}
     >
+      <div className="mswipe" aria-hidden="true" ref={panelRef}>
+        {marked ? 'Unmark' : 'Shortlist'}
+      </div>
       <div className="idx" role="gridcell">
         {row.entryLabel}
       </div>
@@ -121,11 +240,13 @@ function Row({
         <span className="nname">{row.name}</span>
         <span className="nsum">{row.summary}</span>
       </div>
-      <div className="cat" role="gridcell">
-        {row.category}
+      <div className="mfacts">
+        <div className="cat" role="gridcell">
+          {row.category}
+        </div>
+        <LicenseFact row={row} />
+        <Fact className="dep" value={row.deploymentLabel} />
       </div>
-      <Fact className="lic" value={row.licenseLabel} />
-      <Fact className="dep" value={row.deploymentLabel} />
       <Fact className="oss" value={row.ossYes ? 'YES' : null} />
       <Fact className="star" value={row.starsLabel} />
     </div>
@@ -138,7 +259,12 @@ export function SpecMatrix({
   shortlist,
   hiddenShortlisted,
   preHideEmpty,
+  sortColumn,
+  sortDirection,
+  listActive,
+  onSort,
   onSelect,
+  onActivateRow,
   onToggleShortlist,
   onScanEnd,
   onClearFilters,
@@ -152,14 +278,22 @@ export function SpecMatrix({
       with a non-empty matching set is hiding's work, and an empty
       matching set is the parameters' — regardless of hide state. */
   preHideEmpty: boolean;
+  sortColumn: SortColumn;
+  sortDirection: SortDirection;
+  /** False while a full-screen phone view covers the list. Returning to
+      the list restores focus to the scan — see the effect below. */
+  listActive: boolean;
+  onSort: (column: SortColumn) => void;
   onSelect: (id: string) => void;
+  /** pressRow's callback: click/Enter activation. On phones the
+      composition root also pushes detail; on desktop it is selection,
+      identical to before. */
+  onActivateRow: (id: string) => void;
   onToggleShortlist: (id: string) => void;
   /** Focus destination when a mark hides the last visible row. */
   onScanEnd: () => void;
   onClearFilters: () => void;
 }) {
-  const [sortColumn, setSortColumn] = useState<SortColumn>('star');
-  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
   const [focusId, setFocusId] = useState<string | null>(null);
 
   const sorted = useMemo(
@@ -230,6 +364,22 @@ export function SpecMatrix({
     }
   }, [selectedId, rows]);
 
+  // Returning to the list from a full-screen phone view restores the scan's
+  // focus: the roving stop's row, exactly where the scan left it. Only the
+  // false→true transition fires — mount never steals focus, and desktop
+  // (where listActive never changes) never sees this at all.
+  const wasActiveRef = useRef(listActive);
+  useEffect(() => {
+    const was = wasActiveRef.current;
+    wasActiveRef.current = listActive;
+    if (!listActive || was) {
+      return;
+    }
+    if (stopId !== null) {
+      rowEls.current.get(stopId)?.focus({ preventScroll: true });
+    }
+  }, [listActive, stopId]);
+
   function pressHeader(event: ReactMouseEvent<HTMLButtonElement>, column: SortColumn) {
     // Rows never carry focus across a re-sort: focus moves onto the control
     // deliberately, because Safari and Firefox on macOS never focus clicked
@@ -237,12 +387,7 @@ export function SpecMatrix({
     // focus placement in every browser.
     event.currentTarget.focus();
     setFocusId(null);
-    if (column === sortColumn) {
-      setSortDirection((dir) => (dir === 'asc' ? 'desc' : 'asc'));
-    } else {
-      setSortColumn(column);
-      setSortDirection(initialDirection(column));
-    }
+    onSort(column);
   }
 
   // DOM focus — exactly what Tab produces — syncs the roving stop. No
@@ -260,7 +405,9 @@ export function SpecMatrix({
     // keyboard focus on it in every browser, not almost every browser.
     rowEls.current.get(row.id)?.focus({ preventScroll: true });
     setFocusId(row.id);
-    onSelect(row.id);
+    // pressRow is activation: on phones the composition root also pushes
+    // detail, on desktop this is exactly the selection it always was.
+    onActivateRow(row.id);
   }
 
   function moveFocus(index: number) {
@@ -278,12 +425,11 @@ export function SpecMatrix({
     onSelect(row.id);
   }
 
-  // `s` toggles shortlist membership on the focused row. When the row
-  // vanishes (hide active, row newly marked), focus and selection move
-  // deliberately before the DOM mutates: the target exists on both sides
-  // of the mutation, so no flushSync is needed — moving focus first means
-  // the unmount can never drop it. Modifier chords (Ctrl/Cmd/Alt+S) pass
-  // through to the browser untouched.
+  // Shared by the `s` key and the swipe gesture: toggle the row's mark, and
+  // when the row vanishes (hide active, newly marked) move focus+selection
+  // deliberately before the DOM mutates — the target exists on both sides
+  // of the mutation, so no flushSync is needed. Touch never sees the focus
+  // half: focusing a row div is inert there, never a keyboard popover.
   function markRow(index: number) {
     const row = sorted[index];
     if (!row) {
@@ -409,6 +555,7 @@ export function SpecMatrix({
             onPress={pressRow}
             onKey={keyRow}
             onFocus={focusRow}
+            onSwipeMark={markRow}
             rowRef={rowRef}
           />
         ))

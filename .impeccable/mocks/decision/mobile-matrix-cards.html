@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile matrix — cards (chosen direction, v2 reference)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:"Barlow",system-ui,sans-serif;background:#fff;color:#14181d;-webkit-font-smoothing:antialiased}
+:root{--ink:#14181d;--gray:#6b7280;--blue:#0057b8;--line:#e2e4e7;--wash:#f4f5f6;--ink-soft:#2a3138;--dim:#b8bec5}
+.mono{font-family:"Red Hat Mono",monospace}
+
+header{height:52px;background:var(--ink);display:flex;align-items:center;padding:0 12px;gap:10px}
+.mark{display:flex;align-items:center;gap:7px;flex:none}
+.mark .tile{width:20px;height:20px;background:#fff;color:var(--ink);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.mark b{color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.mastsearch{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.mastsearch input{flex:1;min-width:0;height:32px;border:1px solid #3a4149;background:#1d232b;color:#c3c9d0;padding:0 10px;font-family:"Red Hat Mono",monospace;font-size:16px;outline:none;border-radius:0}
+.mastsearch input::placeholder{color:#6b7280;font-size:11px}
+.copylink{flex:none;appearance:none;border:0;background:none;color:#c3c9d0;font-family:"Red Hat Mono",monospace;font-size:10px;letter-spacing:.06em;cursor:pointer;padding:6px 2px;white-space:nowrap}
+
+.controlbar{height:44px;background:var(--wash);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;gap:8px;font-family:"Red Hat Mono",monospace;font-size:11px;color:var(--gray)}
+.cb-btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:500;height:30px;padding:0 10px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.cb-res{margin-left:auto;color:var(--ink);font-weight:500;white-space:nowrap}
+
+/* ── CHOSEN: cards — v2 implementation reference ──
+   Owner corrections applied: summary present even truncated; no bare YES —
+   the licensing slot is a precision ladder (SPDX → Proprietary → OSS → —);
+   entry number restored to the scan grammar. */
+.mcard{border-bottom:1px solid var(--line);padding:11px 12px 10px;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px}
+.mcard .mtile{grid-row:1;grid-column:1;width:24px;height:24px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-transform:uppercase;align-self:start;margin-top:1px}
+.mcard.marked .mtile{background:var(--blue)}
+.mcard .nname{grid-row:1;grid-column:2;font-size:15.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center;line-height:24px}
+.mcard .star{grid-row:1;grid-column:3;font-family:"Red Hat Mono",monospace;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);align-self:center;text-align:right}
+.mcard .star.dim{color:var(--dim)}
+.mcard .sum{grid-row:2;grid-column:2 / 4;font-size:12.5px;color:var(--ink-soft);line-height:1.42;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .facts{grid-row:3;grid-column:2 / 4;margin-top:7px;font-family:"Red Hat Mono",monospace;font-size:9.5px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;line-height:14px}
+.mcard .facts .dim{color:var(--dim)}
+.mcard.sel{background:#eaf2fc;box-shadow:inset 2px 0 0 var(--blue)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark"><span class="tile">F</span><b>Factory Index</b></div>
+  <div class="mastsearch">
+    <input type="search" placeholder="Search products" aria-label="Search products">
+    <button class="copylink" type="button">Copy link</button>
+  </div>
+</header>
+
+<div class="controlbar">
+  <button class="cb-btn" type="button">Refine</button>
+  <button class="cb-btn" type="button">Sort&nbsp;·&nbsp;<b>Stars</b>&nbsp;↓</button>
+  <span class="cb-res">239 results</span>
+</div>
+
+<!-- fact grammar: Category · Licensing slot · Deployment — the licensing slot is a
+     precision ladder: SPDX id → Proprietary → literal OSS (open, license unspecified) → — -->
+<div class="mcard sel">
+  <span class="mtile">O</span><span class="nname">opencode</span><span class="star">~217,100</span>
+  <p class="sum">Open-source coding agent that runs in the terminal, as a desktop app or in your editor, with 75+ model providers.</p>
+  <div class="facts">Engineering factories · MIT · Local</div>
+</div>
+<div class="mcard">
+  <span class="mtile">C</span><span class="nname">Caveman</span><span class="star">~113,500</span>
+  <p class="sum">Open-source layer in front of coding agents that cuts tokens by shortening replies, compressing context and picking the model per turn.</p>
+  <div class="facts">Agent infrastructure · Apache-2.0 · Local, Cloud</div>
+</div>
+<div class="mcard marked">
+  <span class="mtile">✓</span><span class="nname">Zed</span><span class="star">~91,900</span>
+  <p class="sum">Open-source code editor written in Rust, with a built-in agent and support for outside agents such as Claude and Codex.</p>
+  <div class="facts">Engineering factories · GPL-3.0 · Local</div>
+</div>
+<div class="mcard">
+  <span class="mtile">O</span><span class="nname">OpenHands</span><span class="star">~91,200</span>
+  <p class="sum">Open-source platform for AI software engineering agents, available as a web UI, CLI, Python SDK and cloud service.</p>
+  <div class="facts">Engineering factories · MIT · Local, Cloud, Self-h…</div>
+</div>
+<div class="mcard">
+  <span class="mtile">C</span><span class="nname">Cline</span><span class="star">~70,500</span>
+  <p class="sum">Open-source agentic coding assistant with Plan and Act modes and MCP tooling.</p>
+  <div class="facts">Agent workspaces · Apache-2.0 · <span class="dim">—</span></div>
+</div>
+<div class="mcard">
+  <span class="mtile">M</span><span class="nname">MetaGPT</span><span class="star">~70,500</span>
+  <p class="sum">Open-source multi-agent framework behind Atoms, a chat-based builder where AI agents plan and build web apps.</p>
+  <div class="facts">App builders · MIT · Cloud</div>
+</div>
+<div class="mcard">
+  <span class="mtile">M</span><span class="nname">Multica</span><span class="star">~53,100</span>
+  <p class="sum">Linear-style board where humans and coding agents share one workspace and agents claim, work and report on issues.</p>
+  <div class="facts">Agent orchestration · OSS · Cloud</div>
+</div>
+<div class="mcard">
+  <span class="mtile">8</span><span class="nname">8090</span><span class="star dim">—</span>
+  <p class="sum">AI-native software company that builds enterprise software with AI agents under governance.</p>
+  <div class="facts">Agent orchestration · Proprietary · <span class="dim">—</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "title": "Choose the visual world — factory directory viewer",
+  "question": "The familiar end, at full commitment: three grounded directions and the category standard executed against named competitors. Keep one, or re-roll.",
+  "options": [
+    {
+      "id": "grounded-broadsheet",
+      "kind": "grounded",
+      "label": "The Market Listings Page",
+      "lineage": "financial broadsheet market-data pages",
+      "thesis": "The directory as a market listings page: ruled columns of tabular figures scanned daily by people who decide on numbers, hairline discipline, zero noise.",
+      "palette": ["#faf9f5", "#141210", "#8f8a7d", "#1a4a8a"],
+      "materials": ["paper white", "hairline column rules", "tabular lining figures"],
+      "viewport": "A working dense-table screen: a compact index strip under the masthead quoting the eight categories and their counts like market indices, then the ruled register — numbers right-aligned in tabular figures, hairline column rhythm, one restrained ink blue reserved for links and marked state.",
+      "risk": "Drifts into newspaper costume if the rules multiply; it must stay a working screen that happens to carry print discipline.",
+      "html": ".impeccable/mocks/decision/grounded-broadsheet.html"
+    },
+    {
+      "id": "grounded-booktabs",
+      "kind": "grounded",
+      "label": "The Measurement Table",
+      "lineage": "academic benchmark tables, the booktabs discipline",
+      "thesis": "The directory as an honest measurement table: no vertical rules ever, three horizontal hairlines, grouped rows, nothing between the reader and the numbers.",
+      "palette": ["#ffffff", "#17150f", "#6e6a60", "#b3352c"],
+      "materials": ["plain white", "black ink", "three hairlines per table"],
+      "viewport": "A working dense-table screen stripped to measurement discipline: category groups separated by single hairlines with quiet mid-table group labels, tabular numerals, generous column air at exactly the right places; one deep red reserved solely for shortlist marks.",
+      "risk": "So restrained it can read as un-designed — the craft is invisible until you hold it against a normal table.",
+      "html": ".impeccable/mocks/decision/grounded-booktabs.html"
+    },
+    {
+      "id": "grounded-michelin",
+      "kind": "grounded",
+      "label": "The Inspector's Guide",
+      "lineage": "michelin guide listings and their symbol vocabulary",
+      "thesis": "The directory as an inspector's guide: compact entries, a small glyph vocabulary for license, deployment and commercial state, stars where deserved, a key that rewards learning.",
+      "palette": ["#f8f5ef", "#1c1a16", "#7a746a", "#b3352c"],
+      "materials": ["warm paper", "black ink", "guide red reserved for distinction"],
+      "viewport": "A working dense-table screen: each row a compact guide entry with a trailing cluster of small glyphs — license, deployment, commercial — the key always visible in the header margin, stars crisp, shortlist marks in guide red.",
+      "risk": "Symbol vocabularies tax first-time readers; the key must stay visible and the glyphs must earn their compression.",
+      "html": ".impeccable/mocks/decision/grounded-michelin.html"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "steer": true,
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "The modern SaaS data table as Linear, Airtable and GitHub ship it — neutral chrome, one blue accent, standard filter bar, clean sortable rows — executed at their craft level, no irony.",
+    "palette": ["#ffffff", "#111827", "#6b7280", "#2563eb"],
+    "materials": ["neutral light chrome", "one blue accent", "clean grid"],
+    "viewport": "The arrangement everyone expects: top filter bar, clean sortable table, row click opens a detail panel — measured against Linear's issue list, Airtable's grid and GitHub's pull-request table, not a generic average.",
+    "risk": "Indistinguishable from the competition by design — that is the trade you are choosing, with eyes open.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  }
+}

@@ -2,8 +2,8 @@ import { act, fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, test } from 'vitest';
 import { listings } from '../data/listings.ts';
-import type { MatrixRowView } from '../matrix-model.ts';
-import { deriveRows } from '../matrix-model.ts';
+import type { MatrixRowView, SortColumn, SortDirection } from '../matrix-model.ts';
+import { deriveRows, initialDirection } from '../matrix-model.ts';
 import { SpecMatrix } from './SpecMatrix.tsx';
 
 const matrixRows = deriveRows(listings);
@@ -27,6 +27,18 @@ const matrixRows = deriveRows(listings);
 function Harness({ rows, hiddenShortlisted = false }: { rows: Array<MatrixRowView>; hiddenShortlisted?: boolean }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [shortlist, setShortlist] = useState<ReadonlySet<string>>(new Set());
+  // Sort state lives in the composition root since the mobile pass (the
+  // phone sort sheet shares it); the harness mirrors that wiring exactly.
+  const [sortColumn, setSortColumn] = useState<SortColumn>('star');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  const onSort = (column: SortColumn) => {
+    if (column === sortColumn) {
+      setSortDirection((dir) => (dir === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortColumn(column);
+      setSortDirection(initialDirection(column));
+    }
+  };
   // The hide-filtering itself lives in the composition root; the harness
   // mirrors that wiring exactly so the matrix sees the same row-set
   // mutations it would see in the app.
@@ -40,6 +52,13 @@ function Harness({ rows, hiddenShortlisted = false }: { rows: Array<MatrixRowVie
       shortlist={shortlist}
       hiddenShortlisted={hiddenShortlisted}
       preHideEmpty={rows.length === 0}
+      sortColumn={sortColumn}
+      sortDirection={sortDirection}
+      listActive={true}
+      onSort={onSort}
+      // pressRow is activation; on desktop — and in this harness — that is
+      // exactly the selection it always was.
+      onActivateRow={setSelectedId}
       onSelect={setSelectedId}
       onScanEnd={() => undefined}
       onClearFilters={() => undefined}

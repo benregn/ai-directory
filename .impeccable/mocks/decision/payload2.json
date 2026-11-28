@@ -1,0 +1,113 @@
+{
+  "title": "Choose the visual world — factory directory viewer",
+  "question": "Bolder hand, all foreign forms. The Factory Catalog leads by deal order — keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "leader",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-saville-catalog-sleeve",
+      "label": "The Factory Catalog",
+      "kicker": "THE ROLL",
+      "lineage": "factory records catalog identity, saville sleeves",
+      "thesis": "Every product a numbered artifact in a matte black catalog: white hairline ink, entries by catalog number, categories as industrial color-code strips, the directory's own shape drawn as a white pulsar plot.",
+      "palette": ["#141412", "#f4f2ec", "#3a3a38", "#e23c28", "#f5c400", "#2c4a9e"],
+      "materials": ["matte black absorbent surface", "white plot ink hairlines", "industrial color-code blocks"],
+      "viewport": "A working dense-table screen on matte black: numbered entries in white hairline rows, category encoded as a color-block strip beside each legible name, and the directory's shape — entries per category — drawn as a white pulsar-line plot owning the header field; selection lifts one line to double weight.",
+      "risk": "Black ground taxes long scanning sessions, and the color codes must never replace legible names.",
+      "raised": [
+        {"from": "challenger-doujin", "raise": "Shortlist marks are hand-drawn white circles around an entry's number — a human gesture inside the machine catalog."},
+        {"from": "challenger-rail", "raise": "Provenance hangs in the detail panel as margin apparatus — snapshot hash, fetch date, parser version in ruled microtype; every hairline at one device pixel."}
+      ],
+      "html": ".impeccable/mocks/decision/leader.html",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve.webp"
+    },
+    {
+      "id": "challenger-splitflap",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse",
+      "verdict": "wins",
+      "lineage": "rail concourse split-flap departure boards",
+      "thesis": "The directory as a departure board: every product a row of fixed character cells in condensed white caps on black flaps, and every sort, filter and refresh cascading character by character.",
+      "palette": ["#0b0b0d", "#2a2d31", "#f2f2f2", "#ffb000", "#b00020"],
+      "materials": ["matte black flap faces", "brushed steel frame", "white paint letters in fixed cells"],
+      "viewport": "A working dense-table screen as the board: rows of fixed-width flap cells with hairline gaps, condensed white caps, column headers riveted in place; amber marks stale verifications, dim red marks dead entries; the mid-cascade ripple visible on a re-sorted column.",
+      "case": "The board IS a dense information display — fixed cells, condensed caps, state rows restyled without breaking the grid. It beats the leader on recognition (everyone has watched flaps cascade) and on fit: the table is its native form.",
+      "risk": "Condensed caps sacrifice lowercase readability at small sizes, and black rows in long sessions need the steel frame's quiet relief.",
+      "html": ".impeccable/mocks/decision/challenger-splitflap.html",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    },
+    {
+      "id": "challenger-plate",
+      "kind": "challenger",
+      "catalogId": "design-annual-s-plate-section",
+      "label": "Design Annual Plate",
+      "verdict": "competitive",
+      "lineage": "design annual plate sections on uncoated stock",
+      "thesis": "The directory as a print-production plate sheet: near-white stock, registration crosshairs aligning real grid corners, mono uppercase micro-labels, verification as a letterpress seal.",
+      "palette": ["#f5f4f6", "#16181a", "#dcddf3", "#c9c7c4"],
+      "materials": ["uncoated near-white stock drifting warm at the edges", "1px hairlines", "one periwinkle stamp ink"],
+      "viewport": "A working dense-table screen on near-white: one grotesque throughout, 11px mono uppercase micro-labels for machine facts, registration crosshairs at the table grid's corners, and the detail panel's verification date struck as a circular letterpress seal.",
+      "case": "Print-production precision doing real work, on a light ground that sustains long scanning — the strongest product clarity in the hand; but the design annual is a designer's shelf, not this audience's.",
+      "risk": "Registration furniture reads as decoration the moment it stops aligning real things.",
+      "html": ".impeccable/mocks/decision/challenger-plate.html",
+      "hero": "https://impeccable.style/worlds/cards/design-annual-s-plate-section-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/design-annual-s-plate-section.webp"
+    },
+    {
+      "id": "challenger-ticketwallet",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Jet-Age Ticket Wallet",
+      "verdict": "competitive",
+      "lineage": "jet-age airline ticket wallets, carbon-copy coupons",
+      "thesis": "The directory as a coupon book of validated passages: crisp white coupon stock, carrier navy and red, carbon-purple numerals in fixed fields, verification struck as a stamp.",
+      "palette": ["#ffffff", "#1b2a52", "#c0282c", "#5a4a9e"],
+      "materials": ["crisp coupon stock", "carbon-copy purple ink", "rubber stamp red"],
+      "viewport": "A working dense-table screen on coupon white: navy grotesk caps, hairline-ruled fields with carbon-purple numerals, each row's verification struck as a red VALIDATED stamp; stale entries fade toward VOID.",
+      "case": "The stamp-state system is a true fit — the data literally carries verification fields — and jet-age official ephemera reads widely; strain: the coupon-book topology must be fully translated into table form.",
+      "risk": "Navy-and-red official styling tips into retro-kitsch when over-applied.",
+      "html": ".impeccable/mocks/decision/challenger-ticketwallet.html",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet.webp"
+    },
+    {
+      "id": "challenger-doujin",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-doujin-event-catalog",
+      "label": "Convention Circle Catalog",
+      "verdict": "declined",
+      "lineage": "doujin convention catalogs on newsprint",
+      "case": "Postage-stamp thumbnails can't carry comparison data, and the convention-catalog world is narrow.",
+      "kept": "Marking as a human gesture — the hand-drawn circle.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-doujin-event-catalog-hero.webp"
+    },
+    {
+      "id": "challenger-rail",
+      "kind": "challenger",
+      "catalogId": "rw-centre-rail-reference-setting",
+      "label": "Centre-Rail Reference",
+      "verdict": "declined",
+      "lineage": "wide-margin scholarly reference settings",
+      "case": "The scholarly apparatus is too foreign to the scan task; two-column reference text is not a data surface.",
+      "kept": "Provenance apparatus in the margin; every rule at one device pixel.",
+      "hero": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "steer": true,
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "The modern SaaS data table — neutral chrome, one blue accent, standard filter bar, clean sortable rows — executed impeccably, no irony.",
+    "palette": ["#ffffff", "#111827", "#6b7280", "#2563eb"],
+    "materials": ["neutral light chrome", "one blue accent", "clean grid"],
+    "viewport": "The arrangement everyone expects: top filter bar, clean sortable table, row click opens a detail panel — at the craft level of the best product in the category.",
+    "risk": "Indistinguishable from the competition by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  }
+}

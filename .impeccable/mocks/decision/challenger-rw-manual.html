@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440,height=900,initial-scale=1">
+<title>Factory Index — Boxed Reference Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2e9;--ink:#1a1815;--rule:#c9c0ae;--yellow:#f5c400;--orange:#e8622c;--grass:#3a9e4f;--teal:#1f9e9e;--blue:#2c4a9e;--violet:#7c4a9e;--sienna:#8a5a2c}
+*{box-sizing:border-box}
+html,body{width:1440px;height:900px;margin:0;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:12px/1.3 "Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.screen{position:relative;width:1440px;height:900px;overflow:hidden;background:var(--paper)}
+.masthead{height:82px;padding:13px 138px 12px 28px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:space-between}
+.eyebrow,.meta,.countline,th,.num,.stars,.license,.topics,.statusbar,.tab{font-family:"Roboto Mono",monospace}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:1px 0 0;font:700 39px/0.9 "Archivo Narrow",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.mastfact{display:flex;align-items:baseline;gap:14px;text-align:right}
+.mastfact strong{font:700 56px/0.75 "Archivo Narrow",sans-serif;letter-spacing:-.04em}
+.meta{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.toolbar{height:52px;padding:0 138px 0 28px;border-bottom:1px solid var(--ink);background:#f0ebdf;display:flex;align-items:center;gap:10px}
+label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+select,input{height:29px;border:1px solid var(--ink);border-radius:0;background:var(--paper);padding:0 8px;font-size:12px}
+select{min-width:142px}
+input{width:220px;margin-left:8px}
+.topic{height:29px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:transparent;font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.06em}
+.countline{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em}
+.main{height:766px;padding:16px 138px 54px 28px}
+.indexbar{height:38px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:space-between}
+h2{margin:0;font:700 24px/1 "Archivo Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.indexbar span{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.1em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+col.n{width:48px}col.product{width:270px}col.catcol{width:204px}col.liccol{width:170px}col.starcol{width:90px}
+th{height:34px;padding:0 10px;border-right:1px solid var(--rule);border-bottom:2px solid var(--ink);font-size:9px;font-weight:700;letter-spacing:.1em;text-align:left;text-transform:uppercase;background:#e9e2d3}
+td{height:38px;padding:0 10px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:nth-child(even){background:rgba(26,24,21,.035)}
+.name{font:600 17px/1 "Archivo Narrow",sans-serif;letter-spacing:.01em}
+.cat{display:flex;align-items:center;gap:8px;font-size:11px;text-transform:lowercase}
+.chip{flex:0 0 11px;width:11px;height:11px;border:1px solid var(--ink);background:var(--c)}
+.orchestration{--c:var(--yellow)}.app-builders{--c:var(--orange)}.engineering-factories{--c:var(--grass)}.agent-infrastructure{--c:var(--teal)}
+.code-review{--c:var(--blue)}.workspaces{--c:var(--violet)}.ai-labs{--c:var(--sienna)}.dev-platforms{--c:var(--blue)}
+.license,.stars,.topics,.num{font-size:11px;letter-spacing:.02em}
+.stars{text-align:right}th.stars{text-align:right}
+.statusbar{position:absolute;left:0;right:0;bottom:0;height:48px;padding:0 138px 0 28px;border-top:2px solid var(--ink);display:flex;align-items:center;gap:22px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);white-space:nowrap;overflow:hidden}
+.legend{display:flex;align-items:center;gap:12px;margin-left:auto}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:4px;border:1px solid var(--ink);background:var(--c)}
+.tabrail{position:absolute;z-index:5;top:14px;right:0;width:118px;height:872px;display:flex;flex-direction:column;gap:2px}
+.tab{--w:70px;position:relative;flex:var(--n) 0 0;width:var(--w);margin-left:auto;overflow:hidden;border:1px solid rgba(26,24,21,.72);border-right:0;background:var(--c);opacity:.68;color:var(--ink)}
+.tab b{position:absolute;top:7px;right:7px;font:700 19px/1 "Archivo Narrow",sans-serif}
+.tab span{position:absolute;right:7px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tab.active{--w:114px;opacity:1;box-shadow:-4px 0 0 rgba(26,24,21,.16)}
+.tab.active b{font-size:28px}.tab.active span{font-size:10px}
+.tab:nth-of-type(1){--n:74}.tab:nth-of-type(2){--n:65}.tab:nth-of-type(3){--n:56}.tab:nth-of-type(4){--n:19}.tab:nth-of-type(5){--n:10}.tab:nth-of-type(6){--n:9}.tab:nth-of-type(7){--n:4}.tab:nth-of-type(8){--n:2}
+.t2{--w:72px}.t3{--w:66px}.t4{--w:58px}.t5{--w:52px}.t6{--w:46px}.t7{--w:40px}.t8{--w:34px}
+.t4 span,.t5 span,.t6 span,.t7 span,.t8 span{display:none}
+.t5 b,.t6 b{font-size:15px;top:5px}.t7 b,.t8 b{font-size:11px;top:2px;right:4px}
+.dark{color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="screen">
+<header class="masthead">
+<div><div class="eyebrow">AI-agent product register</div><h1>Factory Index</h1></div>
+<div class="mastfact"><strong>239</strong><div class="meta">products<br>8 sections</div></div>
+</header>
+<nav class="toolbar" aria-label="Directory controls">
+<label for="category">Category</label><select id="category"><option>All categories</option><option>orchestration</option><option>app builders</option><option>engineering factories</option></select>
+<label for="license">License</label><select id="license"><option>Any license</option><option>MIT</option><option>Apache-2.0</option><option>AGPL-3.0</option><option>Proprietary</option></select>
+<button class="topic">MCP</button><button class="topic">CLI</button><button class="topic">Enterprise</button>
+<input aria-label="Search" type="search">
+<div class="countline">239 / 239 records</div>
+</nav>
+<main class="main">
+<div class="indexbar"><h2>Master register</h2><span>001–016 · 239 records</span></div>
+<table aria-label="Factory Index product register">
+<colgroup><col class="n"><col class="product"><col class="catcol"><col class="liccol"><col class="starcol"><col></colgroup>
+<thead><tr><th>No.</th><th>Product</th><th>Category</th><th>License / source</th><th class="stars">Stars</th><th>Topic signals</th></tr></thead>
+<tbody>
+<tr><td class="num">001</td><td class="name">Aeon</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">MIT</td><td class="stars">777★</td><td class="topics">MCP</td></tr>
+<tr><td class="num">002</td><td class="name">Atomic</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">MIT</td><td class="stars">861</td><td class="topics">—</td></tr>
+<tr><td class="num">003</td><td class="name">Cyrus</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">Apache-2.0</td><td class="stars">857</td><td class="topics">—</td></tr>
+<tr><td class="num">004</td><td class="name">Foreman</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">MIT</td><td class="stars">443</td><td class="topics">CLI</td></tr>
+<tr><td class="num">005</td><td class="name">Baz</td><td><span class="cat code-review"><i class="chip"></i>code review</span></td><td class="license">AGPL-3.0</td><td class="stars">46</td><td class="topics">MCP · CLI · Enterprise</td></tr>
+<tr><td class="num">006</td><td class="name">Cline</td><td><span class="cat workspaces"><i class="chip"></i>workspaces</span></td><td class="license">Apache-2.0</td><td class="stars">—</td><td class="topics">MCP · CLI · Enterprise</td></tr>
+<tr><td class="num">007</td><td class="name">8090</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">Enterprise</td></tr>
+<tr><td class="num">008</td><td class="name">AIFactory</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">Open source</td><td class="stars">—</td><td class="topics">—</td></tr>
+<tr><td class="num">009</td><td class="name">AI-Ready Nx Workspace</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">Open source</td><td class="stars">—</td><td class="topics">MCP</td></tr>
+<tr><td class="num">010</td><td class="name">Agentic Engineering OS</td><td><span class="cat orchestration"><i class="chip"></i>orchestration</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">Enterprise</td></tr>
+<tr><td class="num">011</td><td class="name">Agentic Software Factory</td><td><span class="cat engineering-factories"><i class="chip"></i>engineering factories</span></td><td class="license">Open source</td><td class="stars">—</td><td class="topics">Enterprise</td></tr>
+<tr><td class="num">012</td><td class="name">AppFactor</td><td><span class="cat engineering-factories"><i class="chip"></i>engineering factories</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">MCP · Enterprise</td></tr>
+<tr><td class="num">013</td><td class="name">Anything</td><td><span class="cat app-builders"><i class="chip"></i>app builders</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">—</td></tr>
+<tr><td class="num">014</td><td class="name">AppWizzy</td><td><span class="cat app-builders"><i class="chip"></i>app builders</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">—</td></tr>
+<tr><td class="num">015</td><td class="name">Conductor</td><td><span class="cat workspaces"><i class="chip"></i>workspaces</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">MCP</td></tr>
+<tr><td class="num">016</td><td class="name">Actual</td><td><span class="cat code-review"><i class="chip"></i>code review</span></td><td class="license">Proprietary</td><td class="stars">—</td><td class="topics">MCP</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="statusbar"><span>Register scan · 016 shown</span><span>8 category sections</span><div class="legend"><span><i class="orchestration"></i>orchestration 74</span><span><i class="app-builders"></i>app builders 65</span><span><i class="engineering-factories"></i>engineering factories 56</span><span><i class="agent-infrastructure"></i>agent infrastructure 19</span><span><i class="code-review"></i>code review 10</span><span><i class="workspaces"></i>workspaces 9</span><span><i class="ai-labs"></i>ai labs 4</span><span><i class="dev-platforms"></i>dev platforms 2</span></div></footer>
+<aside class="tabrail" aria-label="Category extents">
+<div class="tab orchestration active"><b>74</b><span>orchestration</span></div>
+<div class="tab app-builders t2"><b>65</b><span>app builders</span></div>
+<div class="tab engineering-factories t3"><b>56</b><span>engineering factories</span></div>
+<div class="tab agent-infrastructure t4 dark"><b>19</b><span>agent infrastructure</span></div>
+<div class="tab code-review t5 dark"><b>10</b><span>code review</span></div>
+<div class="tab workspaces t6 dark"><b>9</b><span>workspaces</span></div>
+<div class="tab ai-labs t7 dark"><b>4</b><span>ai labs</span></div>
+<div class="tab dev-platforms t8 dark"><b>2</b><span>dev platforms</span></div>
+</aside>
+</div>
+</body>
+</html>

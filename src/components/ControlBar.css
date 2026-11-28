@@ -1,0 +1,185 @@
+/* ── control bar: phone-only chrome (never rendered on desktop) ──
+   The wash bar and the parameter strip share a register: same height
+   grammar, same mono vocabulary, same restraint. */
+.cbar {
+  height: 44px;
+  flex: none;
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.cb-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  height: 30px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.cb-btn b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cb-btn.on {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.cbdge {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.cb-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.cb-res {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* chips row: the strip's active-parameter honesty, horizontally scrollable */
+.cb-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10.5px;
+  color: var(--gray);
+  scrollbar-width: none;
+}
+
+.cb-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.cb-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 4px 8px;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-chip b {
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-chip-x {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cb-chip-x:focus-visible,
+.cb-clearall:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.cb-clearall {
+  flex: none;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* sort sheet: short transient content — the correct use of a bottom sheet */
+.sortsheet-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  border: 0;
+  padding: 0;
+  background: rgba(20, 24, 29, 0.34);
+  cursor: default;
+}
+
+.sortsheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  background: var(--white);
+  border-top: 1px solid var(--ink);
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.sortsheet-row {
+  appearance: none;
+  border: 0;
+  background: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.sortsheet-row:last-child {
+  border-bottom: 0;
+}
+
+.sortsheet-row.act {
+  font-weight: 700;
+}
+
+.sortsheet-row.act .sortsheet-dir {
+  margin-left: auto;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.sortsheet-row:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index — Split-Flap Concourse</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#16181b;font-family:'Oswald',sans-serif;padding:12px}
+.board{width:1416px;height:876px;background:#050506;border-radius:10px;border:1px solid #3a3d41;box-shadow:inset 0 0 0 3px #101114,inset 0 0 60px #000;padding:14px 30px;display:flex;flex-direction:column}
+.steel{background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),linear-gradient(#3a3d42,#26282c 55%,#2e3135);border:1px solid #494c52;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.5)}
+.title{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:10px}
+.bf{display:inline-block;width:30px;height:52px;line-height:52px;background:linear-gradient(#101013 48.5%,#000 48.5%,#000 51%,#191920 51%,#0b0b0d 53%);margin-right:3px;text-align:center;font-size:33px;font-weight:600;color:#f2f2f2;border-radius:2px;box-shadow:inset 0 3px 4px rgba(0,0,0,.85),inset 0 -2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06);font-style:normal}
+.meta{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.strip{background:#0b0b0d repeating-linear-gradient(90deg,transparent 0 12px,#232329 12px 13px);border:1px solid #1e2023;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.8);color:#f2f2f2;font-size:14px;font-weight:500;letter-spacing:3px;padding:5px 12px;white-space:nowrap}
+.strip.dim{color:#9a9da2;font-size:11px;letter-spacing:2.5px;padding:4px 10px}
+.filters{height:92px;margin-bottom:10px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.frow{display:flex;align-items:center;gap:10px}
+.lbl{font-size:10px;letter-spacing:2.5px;color:#8b8e94;text-shadow:0 -1px 0 #000;font-weight:500}
+.searchbox{width:230px;height:26px;background:#0b0b0d repeating-linear-gradient(90deg,transparent 0 12px,#232329 12px 13px);border:1px solid #1e2023;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.85);display:flex;align-items:center;padding:0 8px}
+.cur{width:9px;height:15px;background:#f2f2f2;opacity:.85}
+.ctl{height:26px;background:#0b0b0d;border:1px solid #1e2023;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.85);color:#f2f2f2;font-size:12px;letter-spacing:2px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:500}
+.tri{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid #f2f2f2}
+.chip{height:24px;background:#0b0b0d;border:1px solid #1e2023;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.8);color:#c7cacf;font-size:10.5px;letter-spacing:1.6px;padding:4px 9px;display:flex;align-items:center;gap:7px;font-weight:400;white-space:nowrap}
+.chip b{color:#f2f2f2;font-weight:600;font-size:12px;letter-spacing:1px}
+.chip.on{border-color:#5b5e63;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),inset 0 0 8px rgba(242,242,242,.06);color:#f2f2f2}
+.colhead{height:34px;margin-bottom:4px;display:flex;align-items:center;padding:0 10px;gap:12px;background:radial-gradient(circle,#8f9298 0 1px,#54575c 1.5px,#202225 2.6px,transparent 3.2px) 6px 3px/86px 8px repeat-x,radial-gradient(circle,#8f9298 0 1px,#54575c 1.5px,#202225 2.6px,transparent 3.2px) 6px calc(100% - 3px)/86px 8px repeat-x,repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),linear-gradient(#3a3d42,#26282c 55%,#2e3135);border:1px solid #494c52;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.55)}
+.colhead span{font-size:11px;letter-spacing:3px;color:#d4d7db;text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.07);font-weight:500}
+.rows{flex:1;min-height:0}
+.r{height:34px;margin-bottom:2px;position:relative;display:flex;align-items:center;gap:12px;padding:0 10px;background:#0b0b0d;border-radius:2px;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),inset 0 -1px 2px rgba(0,0,0,.5);color:#f2f2f2;font-size:19px;font-weight:500}
+.r::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75);box-shadow:0 1px 0 rgba(255,255,255,.045);z-index:2}
+.r.amb{color:#ffb000}
+.r.dead{color:#b00020}
+.cell{height:34px;line-height:34px;overflow:hidden;white-space:nowrap;flex:none;background:repeating-linear-gradient(90deg,transparent 0 16px,#23232b 16px 17px)}
+.cell i{display:inline-block;width:17px;text-align:center;font-style:normal;font-weight:inherit}
+.n{width:34px}.cn{width:408px}.cc{width:306px}.cl{width:221px}.cs{width:102px;text-align:right}.ct{width:204px}
+.cs i{text-align:center}
+.fl{display:inline-block;width:17px;height:34px;position:relative;overflow:hidden;vertical-align:top}
+.fl b{position:absolute;left:0;right:0;overflow:hidden;font-weight:inherit;font-style:normal;text-align:center}
+.fl s{display:block;height:34px;line-height:34px;text-decoration:none;font-style:normal;font-weight:inherit}
+.fl .up{top:0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.14)}
+.fl .dn{bottom:0;opacity:.55}
+.f1 .up{height:8px}.f1 .dn{height:26px}.f1 .dn s{margin-top:-8px}
+.f2 .up{height:17px}.f2 .dn{height:17px}.f2 .dn s{margin-top:-17px}
+.f3 .up{height:26px}.f3 .dn{height:8px}.f3 .dn s{margin-top:-26px}
+.status{height:28px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.status .lbl{display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:1px;display:inline-block}
+.dw{background:#f2f2f2}.da{background:#ffb000}.dr{background:#b00020}
+</style>
+</head>
+<body>
+<div class="board">
+<div class="title steel"><div><b class="bf">F</b><b class="bf">A</b><b class="bf">C</b><b class="bf">T</b><b class="bf">O</b><b class="bf">R</b><b class="bf">Y</b><b class="bf"></b><b class="bf">I</b><b class="bf">N</b><b class="bf">D</b><b class="bf">E</b><b class="bf">X</b></div><div class="meta"><div class="strip">239 PRODUCTS ON BOARD</div><div class="strip dim">UPDATED 09:42 UTC &nbsp;·&nbsp; ALL GATES OPEN</div></div></div>
+<div class="filters steel"><div class="frow"><span class="lbl">SEARCH</span><div class="searchbox"><b class="cur"></b></div><span class="lbl">SORT</span><div class="ctl">NAME <b class="tri"></b></div><span class="lbl">VIEW</span><div class="ctl">TABLE</div></div><div class="frow"><div class="chip on">ALL <b>239</b></div><div class="chip">ORCHESTRATION <b>74</b></div><div class="chip">APP BUILDERS <b>65</b></div><div class="chip">ENGINEERING FACTORIES <b>56</b></div><div class="chip">AGENT INFRASTRUCTURE <b>19</b></div><div class="chip">CODE REVIEW <b>10</b></div><div class="chip">WORKSPACES <b>9</b></div><div class="chip">AI LABS <b>4</b></div><div class="chip">DEV PLATFORMS <b>2</b></div></div></div>
+<div class="colhead"><span class="n">#</span><span class="cn">NAME</span><span class="cc">CATEGORY</span><span class="cl">LICENSE</span><span class="cs">STARS</span><span class="ct">STATUS</span></div>
+<div class="rows">
+<div class="r"><div class="cell n"><i>0</i><i>1</i></div><div class="cell cn"><i>A</i><i>E</i><i>O</i><i>N</i></div><div class="cell cc"><i>O</i><i>R</i><i>C</i><i>H</i><i>E</i><i>S</i><i>T</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div><div class="cell cl"><i>M</i><i>I</i><i>T</i></div><div class="cell cs"><i>7</i><i>7</i><i>7</i></div><div class="cell ct"></div></div>
+<div class="r amb"><div class="cell n"><i>0</i><i>2</i></div><div class="cell cn"><i>A</i><i>T</i><i>O</i><i>M</i><i>I</i><i>C</i></div><div class="cell cc"><i>O</i><i>R</i><i>C</i><i>H</i><i>E</i><i>S</i><i>T</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div><div class="cell cl"><i>M</i><i>I</i><i>T</i></div><div class="cell cs"><span class="fl f1"><b class="up"><s>8</s></b><b class="dn"><s>7</s></b></span><i>6</i><i>1</i></div><div class="cell ct"><i>S</i><i>T</i><i>A</i><i>L</i><i>E</i></div></div>
+<div class="r"><div class="cell n"><i>0</i><i>3</i></div><div class="cell cn"><i>C</i><i>Y</i><i>R</i><i>U</i><i>S</i></div><div class="cell cc"><i>O</i><i>R</i><i>C</i><i>H</i><i>E</i><i>S</i><i>T</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div><div class="cell cl"><i>A</i><i>P</i><i>A</i><i>C</i><i>H</i><i>E</i><i>-</i><i>2</i><i>.</i><i>0</i></div><div class="cell cs"><span class="fl f2"><b class="up"><s>8</s></b><b class="dn"><s>7</s></b></span><i>5</i><i>7</i></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>0</i><i>4</i></div><div class="cell cn"><i>F</i><i>O</i><i>R</i><i>E</i><i>M</i><i>A</i><i>N</i></div><div class="cell cc"><i>O</i><i>R</i><i>C</i><i>H</i><i>E</i><i>S</i><i>T</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div><div class="cell cl"><i>M</i><i>I</i><i>T</i></div><div class="cell cs"><span class="fl f3"><b class="up"><s>4</s></b><b class="dn"><s>3</s></b></span><i>4</i><i>3</i></div><div class="cell ct"></div></div>
+<div class="r dead"><div class="cell n"><i>0</i><i>5</i></div><div class="cell cn"><i>B</i><i>A</i><i>Z</i></div><div class="cell cc"><i>C</i><i>O</i><i>D</i><i>E</i><i></i><i>R</i><i>E</i><i>V</i><i>I</i><i>E</i><i>W</i></div><div class="cell cl"><i>A</i><i>G</i><i>P</i><i>L</i><i>-</i><i>3</i><i>.</i><i>0</i></div><div class="cell cs"><i>4</i><i>6</i></div><div class="cell ct"><i>D</i><i>E</i><i>L</i><i>I</i><i>S</i><i>T</i><i>E</i><i>D</i></div></div>
+<div class="r"><div class="cell n"><i>0</i><i>6</i></div><div class="cell cn"><i>C</i><i>L</i><i>I</i><i>N</i><i>E</i></div><div class="cell cc"><i>W</i><i>O</i><i>R</i><i>K</i><i>S</i><i>P</i><i>A</i><i>C</i><i>E</i><i>S</i></div><div class="cell cl"><i>A</i><i>P</i><i>A</i><i>C</i><i>H</i><i>E</i><i>-</i><i>2</i><i>.</i><i>0</i></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r amb"><div class="cell n"><i>0</i><i>7</i></div><div class="cell cn"><i>8</i><i>0</i><i>9</i><i>0</i></div><div class="cell cc"><i>O</i><i>R</i><i>C</i><i>H</i><i>E</i><i>S</i><i>T</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div><div class="cell cl"><i>P</i><i>R</i><i>O</i><i>P</i><i>R</i><i>I</i><i>E</i><i>T</i><i>A</i><i>R</i><i>Y</i></div><div class="cell cs"></div><div class="cell ct"><i>S</i><i>T</i><i>A</i><i>L</i><i>E</i></div></div>
+<div class="r"><div class="cell n"><i>0</i><i>8</i></div><div class="cell cn"><i>A</i><i>I</i><i>F</i><i>A</i><i>C</i><i>T</i><i>O</i><i>R</i><i>Y</i></div><div class="cell cc"></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>0</i><i>9</i></div><div class="cell cn"><i>A</i><i>I</i><i>-</i><i>R</i><i>E</i><i>A</i><i>D</i><i>Y</i><i></i><i>N</i><i>X</i><i></i><i>W</i><i>O</i><i>R</i><i>K</i><i>S</i><i>P</i><i>A</i><i>C</i><i>E</i></div><div class="cell cc"></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>0</i></div><div class="cell cn"><i>A</i><i>G</i><i>E</i><i>N</i><i>T</i><i>I</i><i>C</i><i></i><i>E</i><i>N</i><i>G</i><i>I</i><i>N</i><i>E</i><i>E</i><i>R</i><i>I</i><i>N</i><i>G</i><i></i><i>O</i><i>S</i></div><div class="cell cc"></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>1</i></div><div class="cell cn"><i>A</i><i>G</i><i>E</i><i>N</i><i>T</i><i>I</i><i>C</i><i></i><i>S</i><i>O</i><i>F</i><i>T</i><i>W</i><i>A</i><i>R</i><i>E</i><i></i><i>F</i><i>A</i><i>C</i><i>T</i><i>O</i><i>R</i><i>Y</i></div><div class="cell cc"><i>E</i><i>N</i><i>G</i><i>I</i><i>N</i><i>E</i><i>E</i><i>R</i><i>I</i><i>N</i><i>G</i><i></i><i>F</i><i>A</i><i>C</i><i>T</i><i>O</i><i>R</i></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>2</i></div><div class="cell cn"><i>A</i><i>P</i><i>P</i><i>F</i><i>A</i><i>C</i><i>T</i><i>O</i><i>R</i></div><div class="cell cc"><i>E</i><i>N</i><i>G</i><i>I</i><i>N</i><i>E</i><i>E</i><i>R</i><i>I</i><i>N</i><i>G</i><i></i><i>F</i><i>A</i><i>C</i><i>T</i><i>O</i><i>R</i></div><div class="cell cl"><i>P</i><i>R</i><i>O</i><i>P</i><i>R</i><i>I</i><i>E</i><i>T</i><i>A</i><i>R</i><i>Y</i></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>3</i></div><div class="cell cn"><i>A</i><i>N</i><i>Y</i><i>T</i><i>H</i><i>I</i><i>N</i><i>G</i></div><div class="cell cc"><i>A</i><i>P</i><i>P</i><i></i><i>B</i><i>U</i><i>I</i><i>L</i><i>D</i><i>E</i><i>R</i><i>S</i></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>4</i></div><div class="cell cn"><i>A</i><i>P</i><i>P</i><i>W</i><i>I</i><i>Z</i><i>Z</i><i>Y</i></div><div class="cell cc"><i>A</i><i>P</i><i>P</i><i></i><i>B</i><i>U</i><i>I</i><i>L</i><i>D</i><i>E</i><i>R</i><i>S</i></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>5</i></div><div class="cell cn"><i>C</i><i>O</i><i>N</i><i>D</i><i>U</i><i>C</i><i>T</i><i>O</i><i>R</i></div><div class="cell cc"><i>W</i><i>O</i><i>R</i><i>K</i><i>S</i><i>P</i><i>A</i><i>C</i><i>E</i><i>S</i></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+<div class="r"><div class="cell n"><i>1</i><i>6</i></div><div class="cell cn"><i>A</i><i>C</i><i>T</i><i>U</i><i>A</i><i>L</i></div><div class="cell cc"><i>C</i><i>O</i><i>D</i><i>E</i><i></i><i>R</i><i>E</i><i>V</i><i>I</i><i>E</i><i>W</i></div><div class="cell cl"></div><div class="cell cs"></div><div class="cell ct"></div></div>
+</div>
+<div class="status steel"><span class="lbl">239 PRODUCTS · 8 CATEGORIES · 16 ROWS IN VIEW</span><span class="lbl"><b class="dot dw"></b>CURRENT&nbsp;&nbsp;<b class="dot da"></b>STALE&nbsp;&nbsp;<b class="dot dr"></b>DELISTED</span><span class="lbl">GATE A · CONCOURSE 01</span></div>
+</div>
+</body>
+</html>

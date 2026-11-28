@@ -141,3 +141,153 @@
   color: var(--dim);
   cursor: default;
 }
+
+/* The scroll-body wrapper: transparent on desktop — the whole aside scrolls
+   there, as before — and the refine screen's scrolling middle on phones. */
+.railbody {
+  display: contents;
+}
+
+/* ── phone pass: the rail as a full-screen pushed refine screen
+   (docs/mobile-adaptation-plan.md §3.4) — dark chrome bar, touch-sized
+   checkboxes, the draft-apply footer. Hidden unless filter-open. ── */
+@media (max-width: 767px) {
+  .rail {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: auto;
+    border-right: 0;
+    padding: env(safe-area-inset-top) 0 0;
+    background: var(--white);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .app.filter-open .rail {
+    display: flex;
+  }
+
+  .railbody {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px;
+  }
+
+  .railback {
+    height: 52px;
+    flex: none;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .railback b {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-left: 2px;
+  }
+
+  .rbk {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+
+  .rbk .arr {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .rbk:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .railback .rcount {
+    margin-left: auto;
+    color: var(--masthead-muted);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  /* the dark bar carries the Refine-by grammar — the classic railhead is
+     redundant inside the pushed screen */
+  .railhead {
+    display: none;
+  }
+
+  .facet label {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0;
+  }
+
+  .facet [data-slot='checkbox'] {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .facet .more {
+    font-size: 11.5px;
+    padding: 6px 0;
+  }
+
+  .railfoot {
+    flex: none;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .rapply {
+    flex: 1;
+    height: 44px;
+    background: var(--blue);
+    color: var(--white);
+    border: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .rclearall {
+    width: 110px;
+    height: 44px;
+    background: var(--white);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .rapply:focus-visible,
+  .rclearall:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+}

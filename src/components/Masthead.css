@@ -117,3 +117,63 @@
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
+
+/* ── phone pass: one dark row, search keeps its place
+   (docs/mobile-adaptation-plan.md §3.1). The nav furniture drops — it is
+   decorative on desktop and decorative chrome is a luxury phone width can't
+   carry; CAT. NO. and the count drop as redundant with the control bar. ── */
+@media (max-width: 767px) {
+  .masthead {
+    padding: 0 12px;
+    padding-top: env(safe-area-inset-top);
+    height: calc(52px + env(safe-area-inset-top));
+    gap: 10px;
+  }
+
+  .mastnav,
+  .mark .catno,
+  .mastsearch .count {
+    display: none;
+  }
+
+  .mark {
+    gap: 7px;
+  }
+
+  .mark .tile {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .mark b {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .mastsearch {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  .mastsearch .copylink {
+    flex: none;
+  }
+
+  .mastsearch input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 32px;
+    /* 16px minimum — the one non-negotiable mobile type size: anything
+       smaller triggers the iOS focus auto-zoom */
+    font-size: 16px;
+  }
+
+  .mastsearch input::placeholder {
+    font-size: 11px;
+  }
+}

@@ -98,6 +98,29 @@ export function deriveRows(rows: Array<MatrixRow>): Array<MatrixRowView> {
   }));
 }
 
+/** Display labels for the sort vocabulary — one source for the matrix
+    column headers (desktop) and the phone sort sheet. */
+/** the iteration order of sortable columns — the phone sort sheet reads it. */
+export const SORT_COLUMNS: Array<SortColumn> = [
+  'idx',
+  'name',
+  'cat',
+  'lic',
+  'dep',
+  'oss',
+  'star',
+];
+
+export const SORT_COLUMN_LABELS: Record<SortColumn, string> = {
+  idx: '#',
+  name: 'Product',
+  cat: 'Category',
+  lic: 'License',
+  dep: 'Deployment',
+  oss: 'OSS',
+  star: 'Stars',
+};
+
 /** The direction a column takes on its first click — the scan-useful one. */
 export function initialDirection(column: SortColumn): SortDirection {
   switch (column) {

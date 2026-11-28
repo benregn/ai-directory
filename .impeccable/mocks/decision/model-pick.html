@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index — All Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:"Barlow",system-ui,sans-serif;background:#fff;color:#14181d;-webkit-font-smoothing:antialiased}
+:root{--ink:#14181d;--gray:#6b7280;--blue:#0057b8;--line:#e2e4e7;--wash:#f4f5f6}
+.mono{font-family:"Red Hat Mono",monospace}
+a{color:var(--blue);text-decoration:none}
+
+/* ── masthead ── */
+header{height:52px;background:var(--ink);display:flex;align-items:center;padding:0 20px;gap:28px}
+.mark{display:flex;align-items:center;gap:10px}
+.mark .tile{width:22px;height:22px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.mark b{color:#fff;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mark span{color:#8a919a;font-size:10px;letter-spacing:.1em;margin-left:2px}
+nav{display:flex;gap:20px;margin-left:6px}
+nav a{color:#c3c9d0;font-size:12px;font-weight:500;letter-spacing:.04em}
+nav a.on{color:#fff;border-bottom:2px solid #fff;padding-bottom:3px}
+.search{margin-left:auto;display:flex;align-items:center;gap:14px}
+.search input{width:300px;height:30px;border:1px solid #3a4149;background:#1d232b;color:#c3c9d0;padding:0 10px;font-family:"Red Hat Mono",monospace;font-size:11px;outline:none}
+.search input::placeholder{color:#6b7280}
+.count{color:#8a919a;font-size:10px;letter-spacing:.08em}
+
+/* ── shell ── */
+.shell{display:flex;height:848px}
+
+/* ── facet rail ── */
+aside{width:230px;flex:none;border-right:1px solid var(--line);padding:16px 16px 0 20px}
+.railhead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.railhead b{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.railhead span{font-size:10px;color:var(--gray)}
+.facet{padding:13px 0 12px;border-bottom:1px solid var(--line)}
+.facet h3{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:9px}
+.facet label{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1;padding:4.5px 0;cursor:pointer;color:#2a3138}
+.facet label em{font-style:normal;margin-left:auto;font-family:"Red Hat Mono",monospace;font-size:10px;color:var(--gray)}
+.facet input{width:12px;height:12px;accent-color:var(--blue);margin:0;flex:none}
+.facet label.ck{font-weight:600;color:var(--ink)}
+.facet .more{font-size:10.5px;margin-top:7px;display:inline-block}
+
+/* ── main ── */
+main{flex:1;min-width:0}
+.strip{height:38px;background:var(--wash);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:8px;font-family:"Red Hat Mono",monospace;font-size:11px;color:var(--gray);white-space:nowrap}
+.strip b{color:var(--ink);font-weight:500}
+.strip .x{color:var(--blue);font-weight:500;margin-right:6px}
+.strip .sep{margin:0 4px;color:#b8bec5}
+.strip .res{margin-left:auto;color:var(--ink);font-weight:500}
+.strip .clear{margin-left:14px;font-size:10.5px}
+
+/* ── spec matrix ── */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+col.c-idx{width:44px}col.c-name{width:412px}col.c-cat{width:150px}col.c-lic{width:108px}col.c-dep{width:158px}col.c-oss{width:64px}col.c-star{width:92px}
+th{font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gray);text-align:left;padding:9px 10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+th .srt{color:var(--blue);font-size:9px;margin-left:3px}
+th.act{color:var(--ink)}
+th.r,td.r{text-align:right}
+td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:12.5px;height:48px;overflow:hidden}
+td.idx{font-family:"Red Hat Mono",monospace;font-size:10px;color:var(--gray)}
+td.cat,td.dep{font-size:11.5px;color:#2a3138}
+td.lic{font-family:"Red Hat Mono",monospace;font-size:10.5px}
+td.oss{font-family:"Red Hat Mono",monospace;font-size:10.5px;color:var(--gray)}
+td.star{font-family:"Red Hat Mono",monospace;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
+td.dim{color:#b8bec5}
+.ncell{display:flex;align-items:center;gap:10px}
+.mtile{width:24px;height:24px;flex:none;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.ntxt{min-width:0}
+.nname{font-size:13px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nsum{font-size:11px;color:var(--gray);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover{background:#fafafb}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark"><span class="tile">F</span><b>Factory Index</b><span class="mono">CAT. NO. FIX-239</span></div>
+  <nav><a class="on" href="#">Index</a><a href="#">Categories</a><a href="#">Topics</a><a href="#">About</a></nav>
+  <div class="search"><input type="search" placeholder="Search 239 products — name, topic, license…"><span class="count mono">239 PRODUCTS / 8 CATEGORIES</span></div>
+</header>
+
+<div class="shell">
+<aside>
+  <div class="railhead"><b>Refine by</b><span class="mono">239 / 239</span></div>
+  <div class="facet">
+    <h3>Category</h3>
+    <label class="ck"><input type="checkbox" checked>Agent orchestration<em>74</em></label>
+    <label><input type="checkbox">App builders<em>65</em></label>
+    <label><input type="checkbox">Engineering factories<em>56</em></label>
+    <label><input type="checkbox">Agent infrastructure<em>19</em></label>
+    <label><input type="checkbox">Code review<em>10</em></label>
+    <label><input type="checkbox">Agent workspaces<em>9</em></label>
+    <label><input type="checkbox">AI labs<em>4</em></label>
+    <label><input type="checkbox">Dev platforms<em>2</em></label>
+  </div>
+  <div class="facet">
+    <h3>License</h3>
+    <label><input type="checkbox">MIT</label>
+    <label><input type="checkbox">Apache-2.0</label>
+    <label><input type="checkbox">AGPL-3.0</label>
+    <label><input type="checkbox">Proprietary</label>
+  </div>
+  <div class="facet">
+    <h3>Deployment</h3>
+    <label><input type="checkbox">Cloud</label>
+    <label><input type="checkbox">Self-hosted</label>
+    <label><input type="checkbox">Local</label>
+  </div>
+  <div class="facet">
+    <h3>Open source</h3>
+    <label><input type="checkbox">Open source only</label>
+  </div>
+  <div class="facet">
+    <h3>Topics</h3>
+    <label><input type="checkbox">MCP</label>
+    <label><input type="checkbox">CLI</label>
+    <label><input type="checkbox">Enterprise</label>
+    <label><input type="checkbox">Background agents</label>
+    <a class="more" href="#">Show all topics →</a>
+  </div>
+</aside>
+
+<main>
+  <div class="strip">
+    <span><span class="x">×</span>Category: <b>Agent orchestration</b></span><span class="sep">·</span>
+    <span>License: <b>any</b></span><span class="sep">·</span>
+    <span><span class="x">×</span>Stars: <b>≥ 100</b></span><span class="sep">·</span>
+    <span class="res">38 results</span><a class="clear" href="#">Clear all</a>
+  </div>
+
+  <table>
+    <colgroup><col class="c-idx"><col class="c-name"><col class="c-cat"><col class="c-lic"><col class="c-dep"><col class="c-oss"><col class="c-star"></colgroup>
+    <thead><tr>
+      <th>#</th><th>Product<span class="srt">↕</span></th><th>Category<span class="srt">↕</span></th><th>License<span class="srt">↕</span></th><th>Deployment</th><th>OSS</th><th class="r act">Stars<span class="srt">▼</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="idx">001</td><td><div class="ncell"><span class="mtile">C</span><div class="ntxt"><div class="nname"><a href="#">Cline</a></div><div class="nsum">Open-source agentic coding assistant with Plan and Act modes and MCP tooling.</div></div></div></td><td class="cat">Agent workspaces</td><td class="lic">Apache-2.0</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star">70,500</td></tr>
+      <tr><td class="idx">002</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Atomic</a></div><div class="nsum">Verifiable coding agent runtime that models engineering as a graph of stages, checks and approval gates.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic">MIT</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star">861</td></tr>
+      <tr><td class="idx">003</td><td><div class="ncell"><span class="mtile">C</span><div class="ntxt"><div class="nname"><a href="#">Cyrus</a></div><div class="nsum">Claude Code background agent for Linear, Slack, GitHub and GitLab, self-hosted or cloud.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic">Apache-2.0</td><td class="dep">Cloud, Self-hosted</td><td class="oss">YES</td><td class="star">857</td></tr>
+      <tr><td class="idx">004</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Aeon</a></div><div class="nsum">Open-source framework that runs unattended on GitHub Actions.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic">MIT</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star">777</td></tr>
+      <tr><td class="idx">005</td><td><div class="ncell"><span class="mtile">F</span><div class="ntxt"><div class="nname"><a href="#">Foreman</a></div><div class="nsum">Terminal UI orchestrator that supervises headless Claude Code agents through a gated pipeline.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic">MIT</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star">443</td></tr>
+      <tr><td class="idx">006</td><td><div class="ncell"><span class="mtile">B</span><div class="ntxt"><div class="nname"><a href="#">Baz</a></div><div class="nsum">Agentic code review platform that extends AI review upstream into planning.</div></div></div></td><td class="cat">Code review</td><td class="lic">AGPL-3.0</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star">46</td></tr>
+      <tr><td class="idx">007</td><td><div class="ncell"><span class="mtile">8</span><div class="ntxt"><div class="nname"><a href="#">8090</a></div><div class="nsum">AI-native software company that builds enterprise software with AI agents under governance and audit controls.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic">Proprietary</td><td class="dep dim">—</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">008</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">AIFactory</a></div><div class="nsum">Self-hosted, browser-based software factory where planner, coder and QA agents take a spec to working code.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic dim">—</td><td class="dep">Self-hosted</td><td class="oss">YES</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">009</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">AI-Ready Nx Workspace</a></div><div class="nsum">Agent-agnostic governance layer that makes coding agents follow a repository's architecture and quality gates.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic dim">—</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">010</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Agentic Engineering OS</a></div><div class="nsum">Platform for running and governing coding agents across software delivery, with Knowledge Core and Mission Control.</div></div></div></td><td class="cat">Agent orchestration</td><td class="lic dim">—</td><td class="dep">Cloud</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">011</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Agentic Software Factory</a></div><div class="nsum">Open-source reference design for OpenShift AI where a chain of agents turns requirements into code.</div></div></div></td><td class="cat">Engineering factories</td><td class="lic dim">—</td><td class="dep dim">—</td><td class="oss">YES</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">012</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">AppFactor</a></div><div class="nsum">Persistent AI agents that maintain and modernize a company's whole software estate.</div></div></div></td><td class="cat">Engineering factories</td><td class="lic">Proprietary</td><td class="dep">Self-hosted</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">013</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Anything</a></div><div class="nsum">AI agent that builds mobile and web apps from a chat, with database, login, backend and payments.</div></div></div></td><td class="cat">App builders</td><td class="lic dim">—</td><td class="dep">Cloud</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">014</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">AppWizzy</a></div><div class="nsum">Builds web apps and websites from a plain English description, each running on its own hosting.</div></div></div></td><td class="cat">App builders</td><td class="lic dim">—</td><td class="dep">Cloud</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">015</td><td><div class="ncell"><span class="mtile">C</span><div class="ntxt"><div class="nname"><a href="#">Conductor</a></div><div class="nsum">Mac app that runs Claude Code, Codex, Cursor and OpenCode agents in parallel isolated worktrees.</div></div></div></td><td class="cat">Agent workspaces</td><td class="lic dim">—</td><td class="dep">Local</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+      <tr><td class="idx">016</td><td><div class="ncell"><span class="mtile">A</span><div class="ntxt"><div class="nname"><a href="#">Actual</a></div><div class="nsum">Turns a team's code, docs and tickets into architecture decisions and reviews every pull request.</div></div></div></td><td class="cat">Code review</td><td class="lic dim">—</td><td class="dep dim">—</td><td class="oss dim">—</td><td class="star dim">—</td></tr>
+    </tbody>
+  </table>
+</main>
+</div>
+
+</body>
+</html>

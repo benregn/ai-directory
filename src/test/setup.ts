@@ -22,6 +22,21 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 };
 
+// jsdom doesn't implement matchMedia; the viewer's phone breakpoint depends
+// on it. Default stub matches nothing, so every test runs the desktop path
+// unless it installs its own phone-matching stub first.
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    dispatchEvent: () => false,
+  }) as MediaQueryList;
+
 // jsdom doesn't implement scrollIntoView; the matrix calls it to reveal
 // externally-changed selections. No-op is fine: jsdom has no layout.
 Element.prototype.scrollIntoView = () => undefined;

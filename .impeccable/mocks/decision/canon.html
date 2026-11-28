@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;overflow:hidden;background:#fff;color:#111827;font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+header{height:52px;flex:none;display:flex;align-items:center;gap:32px;padding:0 20px;border-bottom:1px solid #e5e7eb}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.mark{width:20px;height:20px;border-radius:5px;background:#2563eb;display:inline-block;box-shadow:inset 0 0 0 5px #fff,0 0 0 1px #2563eb}
+nav{display:flex;gap:4px}
+nav a{padding:6px 12px;border-radius:6px;color:#6b7280;font-weight:500;text-decoration:none}
+nav a.on{color:#111827;background:#f3f4f6}
+.hmeta{margin-left:auto;color:#6b7280;font-size:12.5px}
+.mid{flex:1;display:flex;min-height:0}
+aside{width:224px;flex:none;border-right:1px solid #e5e7eb;padding:18px 12px;overflow:hidden}
+aside h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;padding:0 10px;margin:18px 0 6px}
+aside h3:first-child{margin-top:0}
+aside a{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:6px;color:#374151;text-decoration:none;font-size:13px}
+aside a span{color:#6b7280;font-size:12px}
+aside a.on{background:#eff6ff;color:#2563eb;font-weight:600}
+aside a.on span{color:#2563eb}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.filters{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid #e5e7eb}
+.search{display:flex;align-items:center;gap:8px;width:260px;height:32px;padding:0 10px;border:1px solid #d1d5db;border-radius:7px;background:#fff}
+.search svg{flex:none;color:#6b7280}
+.search input{border:none;outline:none;font:inherit;width:100%;color:#111827}
+.search input::placeholder{color:#9ca3af}
+.chip{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #d1d5db;border-radius:7px;color:#374151;font-weight:500;background:#fff}
+.chip b{color:#111827;font-weight:600}
+.chip .caret{color:#6b7280;font-size:10px}
+.count{margin-left:auto;color:#6b7280;font-size:12.5px;white-space:nowrap}
+.count b{color:#111827;font-weight:600}
+.twrap{flex:1;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{height:34px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;padding:0 16px;border-bottom:1px solid #e5e7eb;background:#fff;white-space:nowrap}
+th .caret{font-size:9px;margin-left:4px}
+th.sorted{color:#2563eb}
+td{height:36px;padding:0 16px;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:nth-child(even){background:#f9fafb}
+tbody tr.sel{background:#eff6ff;box-shadow:inset 2px 0 0 #2563eb}
+td.name{font-weight:600;color:#111827}
+tr.sel td.name{color:#2563eb}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#f3f4f6;color:#4b5563;font-size:11.5px;font-weight:500;line-height:16px}
+td.lic{color:#6b7280}
+td.stars{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+th.stars{text-align:right}
+td.stars i{font-style:normal;color:#9ca3af;margin-right:4px;font-size:11px}
+.na{color:#9ca3af}
+.pager{flex:none;display:flex;align-items:center;gap:16px;padding:0 20px;height:46px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12.5px}
+.pager .pages{margin-left:auto;display:flex;align-items:center;gap:2px}
+.pager .pages a{min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#374151;text-decoration:none;padding:0 6px}
+.pager .pages a.on{background:#2563eb;color:#fff;font-weight:600}
+.pager .pages a.dim{color:#6b7280}
+.detail{width:392px;flex:none;border-left:1px solid #e5e7eb;padding:22px 24px;overflow:hidden}
+.dtop{display:flex;align-items:flex-start;justify-content:space-between}
+.xbtn{color:#6b7280;font-size:14px;padding:2px 6px}
+.detail h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:10px 0 2px}
+.dmeta{color:#6b7280;font-size:12.5px;margin-bottom:14px}
+.dmeta i{font-style:normal;color:#9ca3af}
+.actions{display:flex;gap:8px;margin-bottom:22px}
+.btn{height:32px;padding:0 14px;border-radius:7px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px}
+.btn.pri{background:#2563eb;color:#fff}
+.btn.sec{border:1px solid #d1d5db;color:#374151}
+.sec{border-top:1px solid #f3f4f6;padding:16px 0}
+.sec h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;margin-bottom:10px}
+.sec p{color:#374151;font-size:13.5px;line-height:1.55}
+dl{display:grid;grid-template-columns:110px 1fr;row-gap:9px;font-size:13px}
+dt{color:#6b7280}
+dd{color:#111827;font-weight:500}
+dd .pill{margin-right:4px}
+.sim a{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;margin:0 -8px;border-radius:6px;text-decoration:none;color:#111827;font-weight:500}
+.sim a:hover{background:#f9fafb}
+.sim a em{font-style:normal;color:#6b7280;font-weight:400;font-variant-numeric:tabular-nums;font-size:12.5px}
+.sim a em i{font-style:normal;color:#9ca3af;margin-right:3px;font-size:10.5px}
+.morelink{display:inline-block;margin-top:10px;color:#2563eb;font-weight:600;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span>Factory Index</div>
+  <nav><a class="on" href="#">Products</a><a href="#">Compare</a><a href="#">About</a></nav>
+  <div class="hmeta">239 products indexed · Updated weekly</div>
+</header>
+<div class="mid">
+  <aside>
+    <h3>Categories</h3>
+    <a class="on" href="#">All products<span>239</span></a>
+    <a href="#">orchestration<span>74</span></a>
+    <a href="#">app builders<span>65</span></a>
+    <a href="#">engineering factories<span>56</span></a>
+    <a href="#">agent infrastructure<span>19</span></a>
+    <a href="#">code review<span>10</span></a>
+    <a href="#">workspaces<span>9</span></a>
+    <a href="#">ai labs<span>4</span></a>
+    <a href="#">dev platforms<span>2</span></a>
+    <h3>Topics</h3>
+    <a href="#">MCP</a>
+    <a href="#">CLI</a>
+    <a href="#">Enterprise</a>
+  </aside>
+  <main>
+    <div class="filters">
+      <div class="search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="text" placeholder="Search products…"></div>
+      <button class="chip">Category <b>All</b><span class="caret">▾</span></button>
+      <button class="chip">License <b>All</b><span class="caret">▾</span></button>
+      <button class="chip">Topics <b>All</b><span class="caret">▾</span></button>
+      <div class="count"><b>239</b> products</div>
+    </div>
+    <div class="twrap">
+      <table>
+        <thead><tr><th style="width:30%">Name<span class="caret">▾</span></th><th style="width:30%">Category</th><th style="width:22%">License</th><th class="stars sorted" style="width:18%">Stars<span class="caret">▾</span></th></tr></thead>
+        <tbody>
+          <tr><td class="name">Atomic</td><td><span class="pill">orchestration</span></td><td class="lic">MIT</td><td class="stars"><i>★</i>861</td></tr>
+          <tr><td class="name">Cyrus</td><td><span class="pill">orchestration</span></td><td class="lic">Apache-2.0</td><td class="stars"><i>★</i>857</td></tr>
+          <tr class="sel"><td class="name">Aeon</td><td><span class="pill">orchestration</span></td><td class="lic">MIT</td><td class="stars"><i>★</i>777</td></tr>
+          <tr><td class="name">Foreman</td><td><span class="pill">orchestration</span></td><td class="lic">MIT</td><td class="stars"><i>★</i>443</td></tr>
+          <tr><td class="name">Baz</td><td><span class="pill">code review</span></td><td class="lic">AGPL-3.0</td><td class="stars"><i>★</i>46</td></tr>
+          <tr><td class="name">8090</td><td><span class="pill">orchestration</span></td><td class="lic">Proprietary</td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Actual</td><td><span class="pill">code review</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Agentic Engineering OS</td><td><span class="na">—</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Agentic Software Factory</td><td><span class="pill">engineering factories</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">AIFactory</td><td><span class="na">—</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">AI-Ready Nx Workspace</td><td><span class="na">—</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Anything</td><td><span class="pill">app builders</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">AppFactor</td><td><span class="pill">engineering factories</span></td><td class="lic">Proprietary</td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">AppWizzy</td><td><span class="pill">app builders</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Cline</td><td><span class="pill">workspaces</span></td><td class="lic">Apache-2.0</td><td class="stars"><span class="na">—</span></td></tr>
+          <tr><td class="name">Conductor</td><td><span class="pill">workspaces</span></td><td class="lic"><span class="na">—</span></td><td class="stars"><span class="na">—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager">Showing 16 of 239 products
+      <div class="pages"><a class="dim" href="#">‹ Prev</a><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><a class="dim" href="#">…</a><a href="#">15</a><a class="dim" href="#">Next ›</a></div>
+    </div>
+  </main>
+  <section class="detail">
+    <div class="dtop"><span class="pill">orchestration</span><button class="xbtn">✕</button></div>
+    <h2>Aeon</h2>
+    <div class="dmeta"><i>★</i> 777 stars · MIT license</div>
+    <div class="actions"><button class="btn pri">Open repository ↗</button><button class="btn sec">+ Compare</button></div>
+    <div class="sec"><h4>Overview</h4><p>Open-source framework that runs unattended on GitHub Actions.</p></div>
+    <div class="sec"><h4>Details</h4>
+      <dl>
+        <dt>Category</dt><dd>orchestration · 74 products</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Stars</dt><dd>777</dd>
+      </dl>
+    </div>
+    <div class="sec sim"><h4>Similar in orchestration</h4>
+      <a href="#">Atomic<em><i>★</i>861</em></a>
+      <a href="#">Cyrus<em><i>★</i>857</em></a>
+      <a href="#">Foreman<em><i>★</i>443</em></a>
+      <a class="morelink" href="#">Browse all 74 orchestration products →</a>
+    </div>
+  </section>
+</div>
+</body>
+</html>

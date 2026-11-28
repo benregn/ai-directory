@@ -16,15 +16,23 @@ export function Masthead({
   query,
   productCount,
   categoryCount,
+  inert,
+  phone = false,
   onQueryChange,
 }: {
   query: string;
   productCount: number;
   categoryCount: number;
+  /** True while a full-screen phone view covers the list — covered chrome
+      must not be interactive. Never true on desktop. */
+  inert?: boolean;
+  /** Phones get the short placeholder: the count lives in the control bar,
+      and a 390px field can't carry the desktop's full invitation. */
+  phone?: boolean;
   onQueryChange: (query: string) => void;
 }) {
   return (
-    <header className="masthead">
+    <header className="masthead" inert={inert}>
       <div className="mark">
         <span className="tile">F</span>
         <b>Factory Index</b>
@@ -41,7 +49,11 @@ export function Masthead({
       <div className="mastsearch">
         <Input
           type="search"
-          placeholder={`Search ${productCount} products — name, topic, license…`}
+          placeholder={
+            phone
+              ? 'Search products'
+              : `Search ${productCount} products — name, topic, license…`
+          }
           aria-label="Search products"
           value={query}
           onValueChange={(value, details) => {

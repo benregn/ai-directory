@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Toggle } from '@ui-sdk/react/toggle';
 import type { Listing } from '../data/types.ts';
@@ -35,6 +35,9 @@ export function DetailDrawer({
   entry,
   total,
   shortlisted,
+  phone,
+  detailActive,
+  onBack,
   onToggleShortlist,
   onCompare,
   onSelect,
@@ -44,11 +47,31 @@ export function DetailDrawer({
   entry: number | null;
   total: number;
   shortlisted: boolean;
+  /** Phone form (docs/mobile-adaptation-plan.md §3.5): the drawer is a
+      full-screen pushed view with a back bar, and Compare — desktop-only
+      by owner decision — leaves the actions row. */
+  phone: boolean;
+  /** True while the pushed detail is the visible layer on phones. */
+  detailActive: boolean;
+  onBack: () => void;
   onToggleShortlist: (id: string, marked?: boolean) => void;
   onCompare: (categorySlug: string) => void;
   onSelect: (id: string) => void;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Route-change focus: when the pushed detail becomes the visible layer,
+  // the record heading takes focus so screen readers announce the new
+  // record — the same pattern same-class chaining already uses. Only the
+  // false→true transition fires; desktop never transitions at all.
+  const wasActiveRef = useRef(detailActive);
+  useEffect(() => {
+    const was = wasActiveRef.current;
+    wasActiveRef.current = detailActive;
+    if (detailActive && !was) {
+      headingRef.current?.focus();
+    }
+  }, [detailActive]);
 
   // Null is transient: the matrix auto-selects its first row in a layout
   // effect, before paint. The column frame stays so the shell never jumps.
@@ -76,6 +99,17 @@ export function DetailDrawer({
 
   return (
     <section className="drawer" aria-label="Selected product">
+      {phone && (
+        <div className="dbackbar">
+          <button type="button" className="dbk" onClick={onBack}>
+            <span className="arr" aria-hidden="true">
+              ‹
+            </span>{' '}
+            Index
+          </button>
+          <span className="dcrumb">ENTRY {entry ?? '—'} / {total}</span>
+        </div>
+      )}
       <div className="dtop">
         <div className="dmeta-row">
           <span className="dpill">{listing.category}</span>
@@ -100,9 +134,15 @@ export function DetailDrawer({
             Open listing
           </a>
         )}
-        <button type="button" onClick={() => onCompare(listing.categorySlug)}>
-          Compare
-        </button>
+        {/* Compare is desktop-only (owner decision): on phones its outcome —
+            one constrained category — remains reachable through the ordinary
+            category facet, and the shortcut stays behind with the shortcut's
+            platform. */}
+        {!phone && (
+          <button type="button" onClick={() => onCompare(listing.categorySlug)}>
+            Compare
+          </button>
+        )}
         <Toggle
           pressed={shortlisted}
           onPressedChange={(pressed, details) => {

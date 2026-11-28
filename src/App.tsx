@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ControlBar } from './components/ControlBar.tsx';
 import { DetailDrawer } from './components/DetailDrawer.tsx';
 import { FacetRail } from './components/FacetRail.tsx';
 import { Masthead } from './components/Masthead.tsx';
@@ -7,7 +8,8 @@ import { SpecMatrix } from './components/SpecMatrix.tsx';
 import { listings } from './data/listings.ts';
 import type { FilterState } from './filter-model.ts';
 import { deriveFacets, emptyFilters, filterRows } from './filter-model.ts';
-import { deriveRows } from './matrix-model.ts';
+import type { SortColumn, SortDirection } from './matrix-model.ts';
+import { deriveRows, initialDirection } from './matrix-model.ts';
 import type { ValidCatalog } from './share-state.ts';
 import {
   resolveInitialState,
@@ -32,6 +34,21 @@ import {
  * (share-state.ts pins the semantics). The catalog data is static, so the
  * rows, facets and the validation vocabularies compute once at module
  * scope rather than in hooks.
+ *
+ * The mobile pass (docs/mobile-adaptation-plan.md) adds two pieces of
+ * phone-only state on top — never parallel selection models:
+ *
+ * - `view: 'list' | 'detail'` — the phone navigation machine. On phones
+ *   master-detail can't be side-by-side, so tapping a row selects it AND
+ *   pushes detail full-screen; back returns to the list with scroll and
+ *   selection intact. At desktop widths the drawer is always visible and
+ *   this state is inert: it is only ever set on phones, and the CSS that
+ *   honors it exists only inside the phone media query.
+ * - `filterOpen` — the refine screen's visibility, same deal.
+ *
+ * Sort state lifted here from the matrix: the phone control bar renders a
+ * sort UI (column headers can't exist without columns), and two chrome
+ * regions can only share one sort model if it lives above both.
  */
 const rows = deriveRows(listings);
 const facets = deriveFacets(rows);
@@ -46,6 +63,25 @@ const validCatalog: ValidCatalog = {
 /** Stable catalog positions — the same numbering the matrix derives. */
 const entryById = new Map(listings.map((listing, index) => [listing.id, index + 1]));
 
+/** The phone breakpoint query — the one place the pixel value exists in JS. */
+export const PHONE_QUERY = '(max-width: 767px)';
+
+/**
+ * Live phone-viewport state. jsdom in tests stubs matchMedia to match
+ * nothing, so tests run the desktop path unless they install their own.
+ */
+function usePhoneViewport(): boolean {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const media = window.matchMedia(PHONE_QUERY);
+    const sync = () => setPhone(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+  return phone;
+}
+
 export default function App() {
   const [initial] = useState(() =>
     resolveInitialState(window.location.search, localStorage, validCatalog),
@@ -54,6 +90,11 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(initial.selectedId);
   const [shortlist, setShortlist] = useState<ReadonlySet<string>>(new Set(initial.shortlist));
   const [hiddenShortlisted, setHiddenShortlisted] = useState(initial.hiddenShortlisted);
+  const [sortColumn, setSortColumn] = useState<SortColumn>('star');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  const phone = usePhoneViewport();
+  const [view, setView] = useState<'list' | 'detail'>('list');
+  const [filterOpen, setFilterOpen] = useState(false);
   const filteredRows = useMemo(() => filterRows(rows, filters), [filters]);
   // Hiding is a row-set mutation exactly like filtering: the matrix never
   // knows why rows leave — its id-keyed focus contract is unchanged.
@@ -91,6 +132,38 @@ export default function App() {
   const handleSelect = useCallback((id: string) => {
     setSelectedId(id);
   }, []);
+
+  // Row activation is selection plus, on phones, navigation: the tap that
+  // picks a record also pushes its detail full-screen. Arrow-key scanning
+  // selects without activating, exactly as click-selection does on desktop.
+  const handleActivateRow = useCallback(
+    (id: string) => {
+      setSelectedId(id);
+      if (phone) {
+        setView('detail');
+      }
+    },
+    [phone],
+  );
+
+  const closeDetail = useCallback(() => setView('list'), []);
+  const openRefine = useCallback(() => setFilterOpen(true), []);
+  const closeRefine = useCallback(() => setFilterOpen(false), []);
+
+  // One sort model for both chrome regions. Same-column presses toggle the
+  // direction; a new column sorts in its documented initial direction —
+  // the matrix's header buttons and the phone sort sheet share this exactly.
+  const handleSort = useCallback(
+    (column: SortColumn) => {
+      if (column === sortColumn) {
+        setSortDirection((dir) => (dir === 'asc' ? 'desc' : 'asc'));
+      } else {
+        setSortColumn(column);
+        setSortDirection(initialDirection(column));
+      }
+    },
+    [sortColumn],
+  );
 
   // explicit target state when the caller knows it (the drawer's toggle
   // reports the pressed state it asked for), toggle semantics otherwise
@@ -140,12 +213,34 @@ export default function App() {
     document.getElementById('hide-shortlisted-control')?.focus();
   }, []);
 
+  // The refine screen's apply-button count: what the scan would show under
+  // these filters and hide mode. Phones only — desktop never calls it.
+  const countResults = useCallback(
+    (nextFilters: FilterState, hidden: boolean) => {
+      const matching = filterRows(rows, nextFilters).length;
+      if (!hidden) {
+        return matching;
+      }
+      return filterRows(rows, nextFilters).filter((row) => !shortlist.has(row.id)).length;
+    },
+    [shortlist],
+  );
+
+  // Covered layers must not be interactive: when a full-screen phone view
+  // is open, the list chrome underneath is inert. Desktop never covers, so
+  // nothing is ever inert there — the condition names the phone explicitly.
+  const listInert = phone && (view !== 'list' || filterOpen);
+
   return (
-    <div className="app">
+    <div
+      className={`app${view === 'detail' ? ' detail-open' : ''}${filterOpen ? ' filter-open' : ''}`}
+    >
       <Masthead
         query={filters.query}
         productCount={rows.length}
         categoryCount={facets.categories.length}
+        inert={listInert}
+        phone={phone}
         onQueryChange={(query) => setFilters((current) => ({ ...current, query }))}
       />
       <div className="shell">
@@ -157,23 +252,44 @@ export default function App() {
           shortlistCount={shortlist.size}
           shortlistMarkdown={markdown}
           hiddenShortlisted={hiddenShortlisted}
+          phone={phone}
+          countResults={countResults}
+          onCloseRefine={closeRefine}
           onHiddenShortlistedChange={setHiddenShortlisted}
           onFiltersChange={setFilters}
         />
-        <main>
-          <ParameterStrip
-            filters={filters}
-            categories={facets.categories}
-            resultCount={visibleRows.length}
-            onFiltersChange={setFilters}
-          />
+        <main inert={listInert}>
+          {phone ? (
+            <ControlBar
+              filters={filters}
+              categories={facets.categories}
+              resultCount={visibleRows.length}
+              sortColumn={sortColumn}
+              sortDirection={sortDirection}
+              onSort={handleSort}
+              onOpenRefine={openRefine}
+              onFiltersChange={setFilters}
+            />
+          ) : (
+            <ParameterStrip
+              filters={filters}
+              categories={facets.categories}
+              resultCount={visibleRows.length}
+              onFiltersChange={setFilters}
+            />
+          )}
           <SpecMatrix
             rows={visibleRows}
             selectedId={selectedId}
             shortlist={shortlist}
             hiddenShortlisted={hiddenShortlisted}
             preHideEmpty={filteredRows.length === 0}
+            sortColumn={sortColumn}
+            sortDirection={sortDirection}
+            listActive={view === 'list'}
+            onSort={handleSort}
             onSelect={handleSelect}
+            onActivateRow={handleActivateRow}
             onToggleShortlist={toggleShortlist}
             onScanEnd={focusHideControl}
             onClearFilters={clearFilters}
@@ -184,6 +300,9 @@ export default function App() {
           entry={selectedId === null ? null : (entryById.get(selectedId) ?? null)}
           total={listings.length}
           shortlisted={selectedId !== null && shortlist.has(selectedId)}
+          phone={phone}
+          detailActive={view === 'detail'}
+          onBack={closeDetail}
           onToggleShortlist={toggleShortlist}
           onCompare={handleCompare}
           onSelect={handleSelect}

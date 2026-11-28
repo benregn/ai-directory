@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Factory Index — Market Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#faf9f5}
+body{font-family:'Libre Franklin',Helvetica,sans-serif;color:#141210;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+.vp{width:1440px;height:900px;overflow:hidden;display:flex;flex-direction:column;margin:0 auto;background:#faf9f5}
+.mast{height:54px;flex:none;display:flex;align-items:center;gap:28px;padding:0 20px;border-bottom:1px solid rgba(20,18,16,.85)}
+.brand{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.brand em{font-weight:600}
+.mast nav{display:flex;gap:18px}
+.mast nav a{font-size:10.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#8f8a7d;text-decoration:none;white-space:nowrap}
+.mast nav a.on{color:#141210;font-weight:700}
+.mast nav a b{color:#1a4a8a;font-weight:700}
+.search{margin-left:auto}
+.search input{width:210px;height:26px;padding:0 9px;font:inherit;font-size:11.5px;color:#141210;background:transparent;border:1px solid rgba(20,18,16,.28);border-radius:2px;outline:none}
+.search input::placeholder{color:#8f8a7d}
+.strip{height:38px;flex:none;display:flex;border-bottom:1px solid rgba(20,18,16,.3)}
+.q{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-left:1px solid rgba(20,18,16,.16)}
+.q:first-child{border-left:0}
+.q em{font-style:normal;font-size:9px;font-weight:600;letter-spacing:.1em;color:#8f8a7d}
+.q b{font-size:12.5px;font-weight:500}
+.q.hot b{font-size:14.5px;font-weight:700}
+.tools{height:46px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px}
+.lab{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8f8a7d;margin-right:2px}
+select{height:24px;font:inherit;font-size:11px;color:#141210;background:transparent;border:1px solid rgba(20,18,16,.25);border-radius:2px;padding:0 4px;outline:none}
+.chip{height:24px;padding:0 10px;font:inherit;font-size:9.5px;font-weight:600;letter-spacing:.08em;color:#141210;background:transparent;border:1px solid rgba(20,18,16,.25);border-radius:2px;cursor:pointer}
+.sp{margin-left:auto;display:flex;align-items:center;gap:8px}
+.count{font-size:10.5px;color:#8f8a7d;white-space:nowrap}
+.twrap{flex:1;min-height:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th{height:28px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8f8a7d;text-align:left;border-top:1px solid rgba(20,18,16,.75);border-bottom:1px solid rgba(20,18,16,.4)}
+td{height:26px;font-size:12.5px;border-bottom:1px solid rgba(20,18,16,.1)}
+tbody tr:hover td{background:rgba(20,18,16,.035)}
+.r{text-align:right}
+.w0{width:38px}.w1{width:46px}.w3{width:180px}.w4{width:160px}.w5{width:120px}
+th.w5,td.w5{padding-right:20px}
+.mk{text-align:center}
+.dm{display:inline-block;width:7px;height:7px;background:#1a4a8a;transform:rotate(45deg)}
+.no{color:#8f8a7d;font-size:11px}
+.nm{font-weight:500}
+.cat{color:rgba(20,18,16,.75)}
+.lic{color:#8f8a7d}
+.st{font-weight:500}
+.d{color:#8f8a7d}
+.ar{font-size:7px;color:#141210}
+.status{flex:none;height:32px;display:flex;align-items:center;padding:0 20px;border-top:1px solid rgba(20,18,16,.4);font-size:10.5px;color:#8f8a7d}
+.pg{margin-left:auto;display:flex;gap:14px;align-items:center}
+.pg a{color:#1a4a8a;text-decoration:none;font-size:10.5px}
+.pg b{color:#141210;font-weight:600;font-size:10.5px}
+</style>
+</head>
+<body>
+<div class="vp">
+<header class="mast">
+<div class="brand">Factory <em>Index</em></div>
+<nav><a class="on" href="#">Register</a><a href="#">Compare</a><a href="#">Shortlist <b>2</b></a></nav>
+<div class="search"><input type="text" placeholder="Search 239 products…"></div>
+</header>
+<div class="strip">
+<span class="q hot"><em>ORCH</em><b>74</b></span><span class="q"><em>APP-B</em><b>65</b></span><span class="q"><em>ENG-F</em><b>56</b></span><span class="q"><em>INFRA</em><b>19</b></span><span class="q"><em>REVIEW</em><b>10</b></span><span class="q"><em>WKSPC</em><b>9</b></span><span class="q"><em>LABS</em><b>4</b></span><span class="q"><em>PLAT</em><b>2</b></span>
+</div>
+<div class="tools">
+<span class="lab">Filter</span>
+<select><option>All categories</option><option>Orchestration</option><option>App builders</option><option>Engineering factories</option><option>Agent infrastructure</option><option>Code review</option><option>Workspaces</option><option>AI labs</option><option>Dev platforms</option></select>
+<select><option>Any license</option><option>MIT</option><option>Apache-2.0</option><option>AGPL-3.0</option><option>Proprietary</option></select>
+<span class="lab">Topics</span>
+<button class="chip">MCP</button><button class="chip">CLI</button><button class="chip">Enterprise</button>
+<div class="sp"><span class="count">1–16 of 239</span><select><option>Name A–Z</option><option>Stars, high to low</option><option>Category</option></select></div>
+</div>
+<div class="twrap">
+<table>
+<thead><tr><th class="w0"></th><th class="w1 r">#</th><th>Name <span class="ar">▲</span></th><th class="w3">Category</th><th class="w4">License</th><th class="w5 r">Stars</th></tr></thead>
+<tbody>
+<tr><td class="mk"></td><td class="no r">1</td><td class="nm">8090</td><td class="cat">orchestration</td><td class="lic">Proprietary</td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">2</td><td class="nm">Actual</td><td class="cat">code review</td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"><i class="dm"></i></td><td class="no r">3</td><td class="nm">Aeon</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="st r">777</td></tr>
+<tr><td class="mk"></td><td class="no r">4</td><td class="nm">Agentic Engineering OS</td><td class="cat"><span class="d">–</span></td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">5</td><td class="nm">Agentic Software Factory</td><td class="cat">eng-factories</td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">6</td><td class="nm">AIFactory</td><td class="cat"><span class="d">–</span></td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">7</td><td class="nm">AI-Ready Nx Workspace</td><td class="cat"><span class="d">–</span></td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">8</td><td class="nm">Anything</td><td class="cat">app-builders</td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">9</td><td class="nm">AppFactor</td><td class="cat">eng-factories</td><td class="lic">Proprietary</td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">10</td><td class="nm">AppWizzy</td><td class="cat">app-builders</td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">11</td><td class="nm">Atomic</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="st r">861</td></tr>
+<tr><td class="mk"></td><td class="no r">12</td><td class="nm">Baz</td><td class="cat">code review</td><td class="lic">AGPL-3.0</td><td class="st r">46</td></tr>
+<tr><td class="mk"><i class="dm"></i></td><td class="no r">13</td><td class="nm">Cline</td><td class="cat">workspaces</td><td class="lic">Apache-2.0</td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">14</td><td class="nm">Conductor</td><td class="cat">workspaces</td><td class="lic"><span class="d">–</span></td><td class="st r"><span class="d">–</span></td></tr>
+<tr><td class="mk"></td><td class="no r">15</td><td class="nm">Cyrus</td><td class="cat">orchestration</td><td class="lic">Apache-2.0</td><td class="st r">857</td></tr>
+<tr><td class="mk"></td><td class="no r">16</td><td class="nm">Foreman</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="st r">443</td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+<tr class="e"><td colspan="6"></td></tr>
+</tbody>
+</table>
+</div>
+<div class="status">
+<span>1–16 of 239 products · 102 open source</span>
+<div class="pg"><a href="#">‹</a><b>1</b><a href="#">2</a><a href="#">3</a><span>…</span><a href="#">15</a><a href="#">›</a></div>
+</div>
+</div>
+</body>
+</html>

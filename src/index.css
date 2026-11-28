@@ -52,15 +52,19 @@ a {
   text-decoration: none;
 }
 
-/* ── frame: fixed-density desktop register, clipped like the mock ──
-   shortcut: viewport units stand in for the mock's fixed 1440×900 page — the
-   frame is exact at the target size but has no small-viewport policy yet,
-   upgrade when a responsive pass is scheduled, not before */
+/* ── frame: fixed-density register, clipped like the mock ──
+   The mobile pass landed (docs/mobile-adaptation-plan.md): 100dvh keeps the
+   frame exact under mobile browser chrome where vh overflows, and safe-area
+   insets keep phone chrome clear of the notch and home indicator. Desktop
+   rendering is unchanged — dvh equals vh when no dynamic chrome exists. */
 .app {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .shell {
@@ -75,3 +79,9 @@ a {
   display: flex;
   flex-direction: column;
 }
+
+/* ── phone breakpoint ──
+   Component stylesheets carry `@media (max-width: 767px)` blocks for the
+   phone pass (docs/mobile-adaptation-plan.md). Phones only — the tablet
+   question deliberately stays open. Everything inside those blocks is
+   additive: no phone rule may change a desktop pixel. */

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile detail — bottom sheet (option 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:"Barlow",system-ui,sans-serif;background:#fff;color:#14181d;-webkit-font-smoothing:antialiased}
+:root{--ink:#14181d;--gray:#6b7280;--blue:#0057b8;--line:#e2e4e7;--wash:#f4f5f6;--ink-soft:#2a3138;--dim:#b8bec5}
+.mono{font-family:"Red Hat Mono",monospace}
+
+header{height:52px;background:var(--ink);display:flex;align-items:center;padding:0 12px;gap:10px}
+.mark{display:flex;align-items:center;gap:7px;flex:none}
+.mark .tile{width:20px;height:20px;background:#fff;color:var(--ink);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.mark b{color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.mastsearch{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.mastsearch input{flex:1;min-width:0;height:32px;border:1px solid #3a4149;background:#1d232b;color:#c3c9d0;padding:0 10px;font-family:"Red Hat Mono",monospace;font-size:16px;outline:none;border-radius:0}
+.mastsearch input::placeholder{color:#6b7280;font-size:11px}
+.copylink{flex:none;appearance:none;border:0;background:none;color:#c3c9d0;font-family:"Red Hat Mono",monospace;font-size:10px;letter-spacing:.06em;cursor:pointer;padding:6px 2px;white-space:nowrap}
+.controlbar{height:44px;background:var(--wash);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;gap:8px;font-family:"Red Hat Mono",monospace;font-size:11px;color:var(--gray)}
+.cb-btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:500;height:30px;padding:0 10px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.cb-res{margin-left:auto;color:var(--ink);font-weight:500;white-space:nowrap}
+
+/* list underneath (register rows, dimmed) */
+.mrow{display:grid;grid-template-columns:30px 22px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;padding:7px 12px 7px 8px;border-bottom:1px solid var(--line)}
+.mrow .idx{grid-row:1;grid-column:1;font-family:"Red Hat Mono",monospace;font-size:9.5px;color:var(--gray);align-self:center;text-align:right}
+.mrow .mtile{grid-row:1;grid-column:2;width:20px;height:20px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-transform:uppercase;align-self:center}
+.mrow .nname{grid-row:1;grid-column:3;font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center;line-height:20px}
+.mrow .star{grid-row:1;grid-column:4;font-family:"Red Hat Mono",monospace;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);align-self:center;text-align:right}
+.mrow .facts{grid-row:2;grid-column:3 / 5;font-family:"Red Hat Mono",monospace;font-size:9.5px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;letter-spacing:.02em}
+
+.veil{position:absolute;inset:0;top:96px;background:rgba(20,24,29,.34)}
+
+/* ── the sheet: drawer canon in a bottom sheet, grab handle, partial reveal ── */
+.sheet{position:absolute;left:0;right:0;bottom:0;top:150px;background:#fff;border-top:1px solid var(--ink);box-shadow:0 -8px 30px rgba(20,24,29,.18);display:flex;flex-direction:column;overflow:hidden}
+.grab{padding:8px 0 4px;display:flex;justify-content:center;flex:none;cursor:grab}
+.grab span{width:36px;height:4px;background:var(--dim);border-radius:2px}
+.sheetscroll{flex:1;min-height:0;overflow-y:auto}
+.dtop{padding:6px 16px 12px;border-bottom:1px solid var(--line)}
+.dmeta-row{display:flex;align-items:center;justify-content:space-between}
+.dpill{display:inline-block;padding:2px 8px;background:var(--ink);color:#fff;font-family:"Red Hat Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.xbtn{color:var(--gray);font-size:14px;padding:4px 6px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:8px 0 2px}
+.dsub{color:var(--gray);font-size:11.5px;font-family:"Red Hat Mono",monospace}
+.dactions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dactions a,.dactions button{height:38px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit}
+.dactions .pri{background:var(--blue);color:#fff}
+.facts{border-bottom:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:110px 1fr;align-items:center;min-height:30px;padding:3px 16px;border-bottom:1px solid var(--line);font-family:"Red Hat Mono",monospace;font-size:10.5px}
+.fact:last-child{border-bottom:0}
+.fact span:first-child{color:var(--gray);letter-spacing:.06em}
+.fact span:last-child{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsec{padding:11px 16px 12px;border-bottom:1px solid var(--line)}
+.dsec h4{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.dsec p{font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.cmp button{appearance:none;background:none;border:0;padding:0;width:100%;display:flex;align-items:center;height:34px;border-bottom:1px solid var(--line);font-family:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;text-align:left}
+.cmp button em{font-style:normal;margin-left:auto;font-family:"Red Hat Mono",monospace;font-size:10px;color:var(--gray)}
+.cmp button em.dim{color:var(--dim)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark"><span class="tile">F</span><b>Factory Index</b></div>
+  <div class="mastsearch">
+    <input type="search" placeholder="Search products" aria-label="Search products">
+    <button class="copylink" type="button">Copy link</button>
+  </div>
+</header>
+<div class="controlbar">
+  <button class="cb-btn" type="button">Refine</button>
+  <button class="cb-btn" type="button">Sort&nbsp;·&nbsp;<b>Stars</b>&nbsp;↓</button>
+  <span class="cb-res">239 results</span>
+</div>
+
+<div class="mrow">
+  <span class="idx">114</span><span class="mtile">O</span><span class="nname">opencode</span><span class="star">~217,100</span>
+  <span class="facts">Engineering factories · MIT · Local · YES</span>
+</div>
+<div class="mrow">
+  <span class="idx">216</span><span class="mtile">C</span><span class="nname">Caveman</span><span class="star">~113,500</span>
+  <span class="facts">Agent infrastructure · Apache-2.0 · Local, Cloud · YES</span>
+</div>
+
+<div class="veil"></div>
+
+<div class="sheet">
+  <div class="grab"><span></span></div>
+  <div class="sheetscroll">
+    <div class="dtop">
+      <div class="dmeta-row"><span class="dpill">Engineering factories</span><span class="xbtn">✕</span></div>
+      <h2>opencode</h2>
+      <div class="dsub mono">★ ~217,100 · MIT · open source</div>
+    </div>
+    <div class="dactions">
+      <a class="pri" href="#">Open listing</a>
+          <button type="button">Shortlist</button>
+    </div>
+    <div class="facts">
+      <div class="fact"><span>CATEGORY</span><span>Engineering factories</span></div>
+      <div class="fact"><span>LICENSE</span><span>MIT</span></div>
+      <div class="fact"><span>STARS</span><span>~217,100</span></div>
+      <div class="fact"><span>OPEN SOURCE</span><span>yes</span></div>
+      <div class="fact"><span>TOPICS</span><span>CLI, Desktop app, IDE, Parallel a…</span></div>
+      <div class="fact"><span>DEPLOYMENT</span><span>Local</span></div>
+    </div>
+    <div class="dsec">
+      <h4>Overview</h4>
+      <p>opencode is an open-source coding agent that runs on your machine as a terminal app, desktop app or code editor extension, and can run several agents in parallel on one project…</p>
+    </div>
+    <div class="dsec cmp">
+      <h4>Same class · starred</h4>
+      <button type="button">Kiro<em class="dim">—</em></button>
+      <button type="button">TRAE<em class="dim">—</em></button>
+      <button type="button">Zencoder<em class="dim">—</em></button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

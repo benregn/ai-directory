@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Factory Index — The Inspector's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#f8f5ef;color:#1c1a16;font-family:'Alegreya',Georgia,serif;-webkit-font-smoothing:antialiased}
+.app{width:1440px;height:900px;padding:24px 44px 18px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:2.5px solid #1c1a16}
+.ov{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a746a;white-space:nowrap}
+h1{font-size:33px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1;margin-top:6px}
+h1 span{color:#7a746a;font-weight:500}
+.key{border:1px solid #c5bca6;padding:8px 11px;display:flex;align-items:center;gap:7px;background:#f4f0e5;white-space:nowrap}
+.kl{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a746a;border-right:1px solid #c5bca6;padding-right:10px;line-height:1.5;text-align:right}
+.ki{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:#4a443a;letter-spacing:.02em}
+.ki b{font-weight:500}
+.ksep{color:#b9b09c;margin:0 3px}
+.cats{display:flex;align-items:baseline;gap:0;padding:11px 0 9px;border-bottom:1px solid #ddd5c2;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.cats a{color:#7a746a;text-decoration:none;margin-right:6px}
+.cats a b{color:#1c1a16;font-weight:700}
+.cats a.on{color:#1c1a16;font-weight:700;border-bottom:1.5px solid #1c1a16;padding-bottom:2px}
+.cats .sep{color:#c5bca6;margin-right:6px}
+.cats .tp{margin-left:auto;font-size:9.5px;letter-spacing:.13em;color:#7a746a;text-transform:uppercase}
+.cats .tp b{color:#1c1a16;font-weight:700;letter-spacing:.08em}
+.toolbar{display:flex;align-items:center;gap:18px;padding:8px 0;border-bottom:1px solid #ddd5c2}
+.fi{border:none;border-bottom:1px solid #c5bca6;background:transparent;font-family:inherit;font-style:italic;font-size:12px;color:#1c1a16;padding:3px 2px;width:210px;outline:none}
+.fi::placeholder{color:#a39b89}
+.sel{border:1px solid #c5bca6;background:transparent;font-family:inherit;font-size:10px;letter-spacing:.06em;color:#4a443a;padding:2px 4px;outline:none}
+.tnote{margin-left:auto;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7a746a}
+.tnote b{color:#b3352c;font-weight:700}
+.rows{flex:1;display:flex;flex-direction:column;border-bottom:2px solid #1c1a16}
+.th,.row{display:flex;align-items:center;padding:0 6px 0 0}
+.th{border-bottom:1px solid #1c1a16;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a746a;padding-top:7px;padding-bottom:6px}
+.row{flex:1;border-bottom:1px solid #e4ddc9;min-height:0}
+.row:last-child{border-bottom:none}
+.ck{width:26px;flex:none}
+input.ck{width:11px;height:11px;margin:0 15px 0 0;display:block;appearance:none;-webkit-appearance:none;border:1px solid #b3aa94;background:transparent;position:relative;flex:none;cursor:pointer}
+input.ck:checked{background:#b3352c;border-color:#b3352c}
+input.ck:checked::after{content:"";position:absolute;left:2.6px;top:.6px;width:3.6px;height:6.4px;border:solid #f8f5ef;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.idx{width:30px;font-size:9.5px;color:#a39b89;letter-spacing:.05em}
+.nm{width:196px;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.sm{font-style:italic;font-size:12px;color:#5c564b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:fit-content}
+.ld{flex:1;border-bottom:1px dotted #c0b7a0;height:1px;margin:0 12px;min-width:16px;transform:translateY(-2px)}
+.ct{width:128px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#7a746a;white-space:nowrap}
+.mk{width:112px;display:flex;align-items:center;gap:7px}
+.sr{width:66px;text-align:right;font-size:12.5px;font-weight:500;letter-spacing:.02em}
+.sr b{color:#b3352c;font-weight:400;font-size:11.5px;margin-right:3px}
+.lic{width:14px;height:14px;border:1px solid #8a8272;border-radius:50%;font-size:7.5px;font-weight:700;font-style:normal;display:inline-flex;align-items:center;justify-content:center;color:#1c1a16;flex:none}
+.g{width:13px;height:13px;position:relative;display:inline-block;flex:none}
+.g::before,.g::after{content:"";position:absolute;background:#1c1a16}
+.cl::before{left:1px;bottom:3px;width:11px;height:5px;border-radius:2.5px}
+.cl::after{left:3.5px;bottom:4.5px;width:6px;height:6px;border-radius:50%}
+.hs::before{left:1.5px;top:1.5px;width:0;height:0;background:transparent;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:4.5px solid #1c1a16}
+.hs::after{left:3px;bottom:2px;width:7px;height:5.5px}
+.lp::before{left:2px;top:2.5px;width:9px;height:6px;background:transparent;border:1.3px solid #1c1a16}
+.lp::after{left:.5px;bottom:2.5px;width:12px;height:1.6px;border-radius:1px}
+.cm::before{left:3.5px;top:3.5px;width:6px;height:6px;transform:rotate(45deg)}
+.row.sh{box-shadow:inset 3.5px 0 0 #b3352c;background:rgba(179,53,44,.045)}
+.row.sh .idx{color:#b3352c;font-weight:700}
+.foot{display:flex;align-items:center;padding-top:9px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7a746a}
+.foot .pg{margin-left:auto;letter-spacing:.1em}
+.foot .pg b{color:#1c1a16;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">
+<div class="ov">The inspector's guide to AI-agent software</div>
+<h1>Factory Index <span>№&thinsp;1</span></h1>
+</div>
+<div class="key"><span class="kl">The<br>Key</span>
+<span class="ki"><i class="lic">M</i> MIT</span><span class="ki"><i class="lic">A</i> Apache</span><span class="ki"><i class="lic">G</i> AGPL</span><span class="ki"><i class="lic">P</i> proprietary</span><span class="ksep">·</span>
+<span class="ki"><i class="g cl"></i> cloud</span><span class="ki"><i class="g hs"></i> self-hosted</span><span class="ki"><i class="g lp"></i> local</span><span class="ksep">·</span>
+<span class="ki"><i class="g cm"></i> commercial</span><span class="ksep">·</span>
+<span class="ki"><b style="color:#b3352c">★</b> oss distinction</span><span class="ksep">—</span><span class="ki" style="font-style:italic">the marks of the guide</span>
+</div>
+</header>
+<nav class="cats">
+<a class="on" href="#">All <b>239</b></a><span class="sep">·</span><a href="#">Orchestration <b>74</b></a><span class="sep">·</span><a href="#">App builders <b>65</b></a><span class="sep">·</span><a href="#">Engineering factories <b>56</b></a><span class="sep">·</span><a href="#">Agent infrastructure <b>19</b></a><span class="sep">·</span><a href="#">Code review <b>10</b></a><span class="sep">·</span><a href="#">Workspaces <b>9</b></a><span class="sep">·</span><a href="#">AI labs <b>4</b></a><span class="sep">·</span><a href="#">Dev platforms <b>2</b></a>
+<span class="tp">Topics — <b>MCP</b> · <b>CLI</b> · <b>Enterprise</b></span>
+</nav>
+<div class="toolbar">
+<input class="fi" type="text" placeholder="Filter entries, licences, topics…">
+<select class="sel"><option>Sort — guide distinction</option></select>
+<select class="sel"><option>License — all classes</option></select>
+<span class="tnote"><b>2</b> entries shortlisted for inspection</span>
+</div>
+<div class="rows">
+<div class="th"><span class="ck"></span><span class="idx">№</span><span class="nm">Entry</span><span class="sm" style="font-style:normal">Summary</span><span class="ld" style="border:none"></span><span class="ct">Category</span><span class="mk">Marks</span><span class="sr">Stars</span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">01</span><span class="nm">Atomic</span><span class="sm">Verifiable coding-agent runtime — engineering as a graph of stages, checks and approval gates</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="lic">M</i><i class="g cl"></i><i class="g hs"></i><i class="g cm"></i></span><span class="sr"><b>★</b>861</span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">02</span><span class="nm">Cyrus</span><span class="sm">Claude Code background agent for Linear, Slack, GitHub and GitLab — cloud or self-hosted</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="lic">A</i><i class="g cl"></i><i class="g hs"></i><i class="g cm"></i></span><span class="sr"><b>★</b>857</span></div>
+<div class="row sh"><input type="checkbox" class="ck" checked><span class="idx">03</span><span class="nm">Aeon</span><span class="sm">Runs unattended on GitHub Actions, dispatching markdown-defined skills and repairing failing ones</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="lic">M</i><i class="g cl"></i></span><span class="sr"><b>★</b>777</span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">04</span><span class="nm">Foreman</span><span class="sm">Terminal-UI orchestrator supervising headless Claude Code agents through a gated pipeline</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="lic">M</i><i class="g lp"></i></span><span class="sr"><b>★</b>443</span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">05</span><span class="nm">Baz</span><span class="sm">Agentic review extended upstream into planning — coding plans reviewed before code is written</span><span class="ld"></span><span class="ct">Code review</span><span class="mk"><i class="lic">G</i><i class="g cl"></i><i class="g cm"></i></span><span class="sr"><b>★</b>46</span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">06</span><span class="nm">Actual</span><span class="sm">Turns code, docs and tickets into architecture decisions; every pull request reviewed against them</span><span class="ld"></span><span class="ct">Code review</span><span class="mk"><i class="g cl"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">07</span><span class="nm">Agentic Engineering OS</span><span class="sm">Runs and governs coding agents across delivery — Knowledge Core, Ledger and Mission Control</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="g cl"></i><i class="g hs"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">08</span><span class="nm">Agentic Software Factory</span><span class="sm">Open-source reference design for OpenShift AI — agents turn requirements into reviewed pull requests</span><span class="ld"></span><span class="ct">Eng. factories</span><span class="mk"><i class="g hs"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">09</span><span class="nm">AIFactory</span><span class="sm">Self-hosted, browser-based factory — planner, coder and QA agents take a spec to working code</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="g hs"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">10</span><span class="nm">AI-Ready Nx Workspace</span><span class="sm">Agent-agnostic governance layer — coding agents held to the repository's architecture and quality gates</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="g lp"></i><i class="g hs"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">11</span><span class="nm">Anything</span><span class="sm">Mobile and web apps built from a chat — database, login, backend and payments built in</span><span class="ld"></span><span class="ct">App builders</span><span class="mk"><i class="g cl"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">12</span><span class="nm">AppFactor</span><span class="sm">Persistent agents maintaining and modernizing a company's whole software estate — regulated enterprises</span><span class="ld"></span><span class="ct">Eng. factories</span><span class="mk"><i class="lic">P</i><i class="g cl"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">13</span><span class="nm">AppWizzy</span><span class="sm">Web apps and sites from plain English, each running on its own hosted virtual machine</span><span class="ld"></span><span class="ct">App builders</span><span class="mk"><i class="g cl"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row sh"><input type="checkbox" class="ck" checked><span class="idx">14</span><span class="nm">Cline</span><span class="sm">Open-source agentic coding assistant with Plan and Act modes and MCP tooling</span><span class="ld"></span><span class="ct">Workspaces</span><span class="mk"><i class="lic">A</i><i class="g lp"></i></span><span class="sr"><b>★</b></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">15</span><span class="nm">Conductor</span><span class="sm">Mac app running Claude Code, Codex, Cursor and OpenCode in parallel isolated workspaces</span><span class="ld"></span><span class="ct">Workspaces</span><span class="mk"><i class="lic">P</i><i class="g lp"></i><i class="g cm"></i></span><span class="sr"></span></div>
+<div class="row"><input type="checkbox" class="ck"><span class="idx">16</span><span class="nm">8090</span><span class="sm">AI-native software company — enterprise software built by agents under governance and audit controls</span><span class="ld"></span><span class="ct">Orchestration</span><span class="mk"><i class="lic">P</i><i class="g cl"></i><i class="g cm"></i></span><span class="sr"></span></div>
+</div>
+<div class="foot"><span>Factory Index — entries inspected &amp; marked at press time</span><span class="pg"><b>1–16</b> of 239 · ‹ &nbsp;1&nbsp; 2&nbsp; 3&nbsp; …&nbsp; 15&nbsp; ›</span></div>
+</div>
+</body>
+</html>

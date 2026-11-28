@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Index — The Factory Catalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#141412;--ink:#f4f2ec;--gray:#3a3a38;--blue:#2c4a9e;--yellow:#f5c400;--red:#e23c28}
+*{box-sizing:border-box}
+html,body{width:1440px;height:900px;margin:0;overflow:hidden;background:var(--black)}
+body{font-family:Archivo,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.app{width:1440px;height:900px;overflow:hidden;display:grid;grid-template-rows:42px 188px minmax(0,1fr) 30px;background:var(--black)}
+.toolbar{display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--gray);font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:9px;min-width:176px;font-weight:600;letter-spacing:.18em}
+.strip{display:inline-flex;align-items:center;gap:2px;flex:none}
+.strip i{display:block;width:7px;height:15px}
+.strip.small i{width:5px;height:9px}
+.cb{background:var(--blue)}.cy{background:var(--yellow)}.cr{background:var(--red)}.cw{background:var(--ink)}
+.search{display:flex;align-items:center;gap:8px;width:270px;color:rgba(244,242,236,.62)}
+.search input{width:100%;height:25px;border:1px solid var(--gray);background:transparent;padding:0 8px;outline:0;font-size:11px;letter-spacing:0;text-transform:none}
+select{height:25px;border:1px solid var(--gray);background:var(--black);padding:0 5px;font-size:10px}
+.topics{display:flex;align-items:center;gap:7px;margin-left:4px;color:rgba(244,242,236,.62)}
+.topics label{display:flex;align-items:center;gap:4px;color:var(--ink)}
+input[type=checkbox]{width:10px;height:10px;margin:0;accent-color:var(--yellow)}
+.shortcheck{display:flex;align-items:center;gap:6px;margin-left:auto}
+button{height:25px;border:1px solid var(--ink);background:transparent;padding:0 12px;letter-spacing:.13em;text-transform:uppercase;font-size:9px}
+.mast{position:relative;overflow:hidden;border-bottom:1px solid var(--gray)}
+.mastcopy{position:absolute;z-index:2;top:17px;left:22px}
+.kicker{margin:0;font-size:8px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,242,236,.58)}
+h1{margin:6px 0 0;font-size:22px;line-height:1;font-weight:300;letter-spacing:.19em;text-transform:uppercase}
+.mastmeta{position:absolute;z-index:2;top:23px;right:22px;display:flex;gap:19px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,236,.64)}
+.plot{position:absolute;left:0;bottom:26px;width:1440px;height:128px;display:block}
+.peaks{fill:none;stroke:var(--ink);stroke-width:1;opacity:.84;shape-rendering:crispEdges}
+.selectedpeak{fill:none;stroke:var(--ink);stroke-width:2.6;opacity:1;shape-rendering:crispEdges}
+.baseline{stroke:var(--ink);stroke-width:1;opacity:.48}
+.countindex{position:absolute;left:0;right:0;bottom:0;height:26px;display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid var(--gray);font-size:7px;letter-spacing:.07em;text-transform:uppercase;color:rgba(244,242,236,.7)}
+.countindex span{display:flex;align-items:center;gap:5px;padding:0 5px;border-right:1px solid var(--gray);overflow:hidden;white-space:nowrap}
+.countindex span:last-child{border-right:0}
+main{display:grid;grid-template-columns:1086px minmax(0,1fr);min-height:0}
+.tablepane{border-right:1px solid var(--gray);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{height:29px;padding:0 10px;border-bottom:1px solid var(--ink);text-align:left;font-size:8px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,236,.58)}
+td{height:35px;padding:0 10px;border-bottom:1px solid var(--gray);white-space:nowrap;vertical-align:middle}
+tbody tr:hover td{background:rgba(58,58,56,.28)}
+tr.selected td{background:rgba(58,58,56,.46)}
+.num{position:relative;width:56px;padding-right:13px;text-align:right;font-size:10px;color:rgba(244,242,236,.68)}
+.num span{position:relative;z-index:1}
+.ring{position:absolute;z-index:0;left:2px;top:5px;width:49px;height:25px;fill:none;stroke:var(--ink);stroke-width:1.35;opacity:.95}
+.ring2{transform:rotate(-3deg)}
+.entry{width:305px;font-weight:500;letter-spacing:.01em}
+.entry .strip{margin-right:12px;vertical-align:middle}
+.cat{width:170px;color:rgba(244,242,236,.78)}
+.lic{width:140px;color:rgba(244,242,236,.68)}
+.stars{width:92px;text-align:right;font-variant-numeric:tabular-nums;color:var(--yellow)}
+.spark{width:260px;padding-right:18px}
+.spark i{display:block;height:5px;background:var(--ink);opacity:.9}
+.spark em{display:block;height:5px;border-left:1px solid var(--gray);opacity:.35}
+.detail{position:relative;display:flex;flex-direction:column;min-width:0;padding:0 20px;overflow:hidden}
+.panelhead{display:flex;justify-content:space-between;height:29px;align-items:center;border-bottom:1px solid var(--ink);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,236,.62)}
+.recordno{margin:24px 0 0;font-size:54px;line-height:.9;font-weight:300;letter-spacing:.08em;color:rgba(244,242,236,.2)}
+.detail h2{margin:9px 0 12px;font-size:27px;line-height:1;font-weight:400;letter-spacing:.03em}
+.detail .strip i{width:12px;height:28px}
+.meta{margin:22px 0 0;border-top:1px solid var(--gray)}
+.meta div{display:grid;grid-template-columns:105px 1fr;border-bottom:1px solid var(--gray);min-height:31px;align-items:center}
+dt{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,242,236,.48)}
+dd{margin:0;font-size:11px}
+.provenance{margin-top:auto;margin-bottom:16px;padding:13px 0 0 17px;border-top:1px solid var(--ink);position:relative;font-size:8px;color:rgba(244,242,236,.66)}
+.provenance:before{content:"";position:absolute;left:6px;top:15px;bottom:5px;width:1px;background:var(--ink);opacity:.46}
+.provenance h3{margin:0 0 5px;font-size:7px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.provenance p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:5px 0;border-bottom:1px solid var(--gray);letter-spacing:.06em;text-transform:uppercase}
+.statusbar{display:flex;align-items:center;gap:22px;padding:0 13px;border-top:1px solid var(--gray);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:rgba(244,242,236,.58)}
+.statusbar b{font-weight:500;color:var(--ink)}
+.statusbar span:last-child{margin-left:auto}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="toolbar">
+<div class="brand"><span class="strip small"><i class="cb"></i><i class="cy"></i><i class="cr"></i><i class="cw"></i></span>Factory Index</div>
+<label class="search">Search<input aria-label="Search catalog"></label>
+<select aria-label="Category"><option>All categories · 239</option><option>Orchestration · 74</option><option>App builders · 65</option><option>Engineering factories · 56</option></select>
+<div class="topics">Topics <label><input type="checkbox" checked>MCP</label><label><input type="checkbox">CLI</label><label><input type="checkbox">Enterprise</label></div>
+<select aria-label="Sort"><option>Stars desc</option><option>Name asc</option><option>Catalog no.</option></select>
+<label class="shortcheck"><input type="checkbox" checked>Shortlist</label>
+<button>Export</button>
+</header>
+<section class="mast" aria-label="Catalog distribution">
+<div class="mastcopy"><p class="kicker">Factory records catalog</p><h1>The Factory Catalog</h1></div>
+<div class="mastmeta"><span>239 entries</span><span>8 classes</span><span>Snapshot 04</span></div>
+<svg class="plot" viewBox="0 0 1440 128" aria-hidden="true">
+<path class="peaks" d="M24 116V50 M38 116V58 M52 116V65 M66 116V95 M80 116V103 M94 116V104 M108 116V108 M122 116V109 M136 116V108 M150 116V104 M164 116V103 M178 116V95 M192 116V65 M206 116V58 M220 116V50 M234 116V58 M248 116V65 M262 116V95 M276 116V103 M290 116V104 M304 116V108 M318 116V109 M332 116V108 M346 116V104 M360 116V103 M374 116V95 M388 116V65 M402 116V58 M416 116V50 M430 116V58 M444 116V65 M458 116V95 M472 116V103 M486 116V104 M500 116V108 M514 116V109 M528 116V108 M542 116V104 M556 116V103 M570 116V95 M584 116V65 M598 116V58 M612 116V50 M626 116V58 M640 116V65 M654 116V95 M668 116V103 M682 116V104 M696 116V108 M710 116V109 M724 116V108 M738 116V104 M752 116V103 M766 116V95 M780 116V65 M794 116V58 M808 116V50 M822 116V58 M836 116V65 M850 116V95 M864 116V103 M878 116V104 M892 116V108 M906 116V109 M920 116V108 M934 116V104 M948 116V103 M962 116V95 M976 116V65 M990 116V58 M1004 116V50 M1018 116V58 M1032 116V65 M1046 116V95 M1060 116V103 M1074 116V104 M1088 116V108 M1102 116V109 M1116 116V108 M1130 116V104 M1144 116V103 M1158 116V95 M1172 116V65 M1186 116V58 M1200 116V50 M1214 116V58 M1228 116V65 M1242 116V95 M1256 116V103 M1270 116V104 M1284 116V108 M1298 116V109 M1312 116V108 M1326 116V104 M1340 116V103 M1354 116V95"/>
+<path class="selectedpeak" d="M612 116V50"/>
+<path class="baseline" d="M0 116H1440"/>
+</svg>
+<div class="countindex"><span><span class="strip small"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>orchestration 74</span><span><span class="strip small"><i class="cy"></i><i class="cw"></i><i class="cy"></i></span>app builders 65</span><span><span class="strip small"><i class="cr"></i><i class="cy"></i><i class="cw"></i></span>engineering factories 56</span><span><span class="strip small"><i class="cw"></i><i class="cb"></i><i class="cy"></i></span>agent infrastructure 19</span><span><span class="strip small"><i class="cr"></i><i class="cw"></i><i class="cb"></i></span>code review 10</span><span><span class="strip small"><i class="cw"></i><i class="cy"></i><i class="cb"></i></span>workspaces 9</span><span><span class="strip small"><i class="cb"></i><i class="cy"></i><i class="cr"></i></span>ai labs 4</span><span><span class="strip small"><i class="cw"></i><i class="cr"></i><i class="cy"></i></span>dev platforms 2</span></div>
+</section>
+<main>
+<section class="tablepane" aria-label="Product catalog">
+<table>
+<colgroup><col class="numcol"><col style="width:305px"><col style="width:170px"><col style="width:140px"><col style="width:92px"><col></colgroup>
+<thead><tr><th>No.</th><th>Entry</th><th>Category</th><th>License</th><th style="text-align:right">Stars</th><th>Index</th></tr></thead>
+<tbody>
+<tr><td class="num marked"><svg class="ring" viewBox="0 0 49 25"><path d="M22 2C33 1 45 5 46 12C47 20 34 24 22 23C10 22 2 17 4 10C6 4 13 3 22 2Z"/></svg><span>001</span></td><td class="entry"><span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>Aeon</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="stars">777★</td><td class="spark"><i style="width:90%"></i></td></tr>
+<tr class="selected"><td class="num"><span>002</span></td><td class="entry"><span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>Atomic</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="stars">861</td><td class="spark"><i style="width:100%"></i></td></tr>
+<tr><td class="num"><span>003</span></td><td class="entry"><span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>Cyrus</td><td class="cat">orchestration</td><td class="lic">Apache-2.0</td><td class="stars">857</td><td class="spark"><i style="width:99%"></i></td></tr>
+<tr><td class="num"><span>004</span></td><td class="entry"><span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>Foreman</td><td class="cat">orchestration</td><td class="lic">MIT</td><td class="stars">443</td><td class="spark"><i style="width:51%"></i></td></tr>
+<tr><td class="num"><span>005</span></td><td class="entry"><span class="strip"><i class="cr"></i><i class="cw"></i><i class="cb"></i></span>Baz</td><td class="cat">code review</td><td class="lic">AGPL-3.0</td><td class="stars">46</td><td class="spark"><i style="width:5%"></i></td></tr>
+<tr><td class="num"><span>006</span></td><td class="entry"><span class="strip"><i class="cw"></i><i class="cy"></i><i class="cb"></i></span>Cline</td><td class="cat">workspaces</td><td class="lic">Apache-2.0</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>007</span></td><td class="entry"><span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>8090</td><td class="cat">orchestration</td><td class="lic">Proprietary</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>008</span></td><td class="entry"><span class="strip"><i class="cw"></i><i class="cw"></i><i class="cw"></i></span>AIFactory</td><td class="cat">—</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>009</span></td><td class="entry"><span class="strip"><i class="cw"></i><i class="cw"></i><i class="cw"></i></span>AI-Ready Nx Workspace</td><td class="cat">—</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>010</span></td><td class="entry"><span class="strip"><i class="cw"></i><i class="cw"></i><i class="cw"></i></span>Agentic Engineering OS</td><td class="cat">—</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num marked"><svg class="ring ring2" viewBox="0 0 49 25"><path d="M20 2C31 1 43 4 45 11C47 18 38 24 25 23C13 22 3 19 4 11C5 4 11 3 20 2Z"/></svg><span>011</span></td><td class="entry"><span class="strip"><i class="cr"></i><i class="cy"></i><i class="cw"></i></span>Agentic Software Factory</td><td class="cat">eng-factories</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>012</span></td><td class="entry"><span class="strip"><i class="cr"></i><i class="cy"></i><i class="cw"></i></span>AppFactor</td><td class="cat">eng-factories</td><td class="lic">Proprietary</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>013</span></td><td class="entry"><span class="strip"><i class="cy"></i><i class="cw"></i><i class="cy"></i></span>Anything</td><td class="cat">app-builders</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>014</span></td><td class="entry"><span class="strip"><i class="cy"></i><i class="cw"></i><i class="cy"></i></span>AppWizzy</td><td class="cat">app-builders</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>015</span></td><td class="entry"><span class="strip"><i class="cw"></i><i class="cy"></i><i class="cb"></i></span>Conductor</td><td class="cat">workspaces</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+<tr><td class="num"><span>016</span></td><td class="entry"><span class="strip"><i class="cr"></i><i class="cw"></i><i class="cb"></i></span>Actual</td><td class="cat">code review</td><td class="lic">—</td><td class="stars">—</td><td class="spark"><em></em></td></tr>
+</tbody>
+</table>
+</section>
+<aside class="detail" aria-label="Selected record">
+<div class="panelhead"><span>Record 002</span><span>Selected</span></div>
+<div class="recordno">002</div>
+<h2>Atomic</h2>
+<span class="strip"><i class="cb"></i><i class="cw"></i><i class="cb"></i></span>
+<dl class="meta"><div><dt>Catalog no.</dt><dd>002</dd></div><div><dt>Category</dt><dd>orchestration</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Stars</dt><dd>861</dd></div></dl>
+<section class="provenance"><h3>Provenance</h3><p><span>snapshot hash</span><b>sha256:7f3a9c20d1</b></p><p><span>fetched</span><b>2025-01-18 04:12 UTC</b></p><p><span>parser version</span><b>factory-index 0.8.2</b></p></section>
+</aside>
+</main>
+<footer class="statusbar"><span><b>16</b> / 239 entries visible</span><span><b>2</b> shortlisted</span><span>Dense scan mode</span><span>Factory Index / 239</span></footer>
+</div>
+</body>
+</html>
