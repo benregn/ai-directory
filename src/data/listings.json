@@ -70,6 +70,7 @@
           "8090 is an AI-native software development company that builds enterprise software with AI agents. Its approach centers on keeping agent-generated work under governance and audit controls.",
           "The emphasis is on control and auditability of how enterprise software is produced, rather than on generation speed alone."
         ],
+        "audience": null,
         "features": [
           "Builds enterprise software with AI agents.",
           "Applies governance and audit controls to agent work."
@@ -233,6 +234,7 @@
           "Aeon is an open-source framework that runs unattended on GitHub Actions. It dispatches skills written in markdown and repairs the ones that fail, using your own agent keys.",
           "The framework, including its workflows, 86 skills and a dashboard, is MIT licensed. A hosted Aeon Connect dashboard and MCP endpoint are available for free, and all runs happen on the user’s own GitHub Actions."
         ],
+        "audience": null,
         "features": [
           "Runs unattended on your own GitHub Actions.",
           "Dispatches skills defined in markdown.",
@@ -428,6 +430,7 @@
           "Agentic Engineering OS is ModernPath’s platform for running and governing a customer’s coding agents across software delivery. It is made up of three parts: Knowledge Core, Ledger and Mission Control.",
           "ModernPath sells it as a SaaS subscription priced by users and lines of code. It also offers paid Kickstart projects lasting about four to eight weeks and a Managed AI Delivery service. No prices are published."
         ],
+        "audience": null,
         "features": [
           "Knowledge Core, Ledger and Mission Control components.",
           "Runs and governs your agents across delivery.",
@@ -601,6 +604,7 @@
           "The companion git-native-sdlc-controls project risk-tiers every change from T0 to T3, records AI provenance in git and enforces evidence in CI. A third repository, sdlc-control-plane, is also public.",
           "CodeAIForge’s own hosted product, StoryCraft, is an AI requirements copilot that turns rough requirements into INVEST-checked user stories, with a hosted MCP server that is free to try in alpha."
         ],
+        "audience": null,
         "features": [
           "Makes Claude, Codex, Gemini, Cursor and opencode follow the repository's architecture.",
           "Defines role-based SDLC phases and tiered quality gates.",
@@ -799,6 +803,7 @@
           "ai-software-factory is an open project that packages a 12-agent factory pattern as a single prompt library. From that library it generates configuration for Claude Code, Kiro, Cursor, Codex CLI and Windsurf.",
           "The prompt library, profiles and CLI are public on GitHub. There is no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Defines a 12-agent factory pattern.",
           "Generates configurations for Claude Code, Kiro, Cursor, Codex CLI and Windsurf from one prompt library.",
@@ -998,6 +1003,7 @@
           "AIFactory is a self-hosted, browser-based software factory. A planner writes a spec, a coder implements it in an isolated git worktree, and a QA agent checks the result against the spec. The interface includes a Kanban board, a terminal and an editor.",
           "Coding workers run across providers, including Claude, Gemini and local Ollama models, and AIFactory can delegate to GitHub Copilot or GitLab Duo. It requires Node 24 or later, Python 3.12 or later and Claude Code credentials. No pricing or hosted plan is offered."
         ],
+        "audience": null,
         "features": [
           "A planner agent writes a spec.",
           "A coder agent implements it in an isolated git worktree.",
@@ -1224,6 +1230,7 @@
           "Alfred is a local agent team that runs on a schedule. Work is driven by GitHub issue labels, and the agents are built on Claude Code, Codex and OpenCode. A desktop app is included.",
           "The project is fully open source under the MIT license. No pricing or hosted version is offered."
         ],
+        "audience": null,
         "features": [
           "Runs a scheduled fleet of coding agents.",
           "Picks up work from GitHub issue labels.",
@@ -1432,6 +1439,7 @@
           "Anneal runs unattended coding-agent chains on your own machine. A spec is planned, implemented and merged by agents, with two independent reviewers checking the work along the way.",
           "It runs on your own Codex and Claude subscriptions. The project is fully open source under the MIT license, with no pricing page or hosted version."
         ],
+        "audience": null,
         "features": [
           "Chains coding agents to plan, implement and merge a spec.",
           "Uses two independent reviewers on the work.",
@@ -1637,6 +1645,7 @@
           "another-orchestrator is a command-line orchestrator for coding agents. An LLM planner reads issues from Linear or GitHub, and a state machine dispatches headless agents through workflows defined in YAML.",
           "The whole CLI is public on GitHub, but the repository shows no license file, so reuse rights are unclear. There is no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Reads issues from Linear or GitHub.",
           "Uses an LLM planner to break down the work.",
@@ -1823,6 +1832,7 @@
           "Atelier is a small software factory that runs agents in bounded phases using a Python engine. A Next.js cockpit shows the work, and each run is traced in SQLite.",
           "It builds on the MIT-licensed Super-Simple Software Factory engine. Atelier is a solo open-source project by Duane Cilliers, released under the MIT license, with no hosted version or paid plan."
         ],
+        "audience": null,
         "features": [
           "Runs agents in bounded phases with a Python engine.",
           "Provides a Next.js cockpit for following agent work.",
@@ -2004,6 +2014,7 @@
           "Atomic is a verifiable coding agent runtime from Bastani. It models the engineering process as a graph of stages, checks and approval gates that coding agents move through.",
           "The runtime is open source under an MIT license with an added attribution clause for very large products. Bastani offers a paid API with prepaid credits and an SDK for custom agent products; no public price has been published."
         ],
+        "audience": null,
         "features": [
           "Models the engineering process as a graph of stages.",
           "Adds checks and approval gates between stages.",
@@ -2189,6 +2200,7 @@
           "The factory is organized into seats such as planner, dispatcher, developer, reviewer, merger, warden and control-plane roles, with issue tracking across many repositories. It drives your own Claude Code and OpenCode agents rather than running agents of its own, and humans hold the gates. An MCP server, bh-mcp, is included.",
           "Beadhive is fully open source under the MIT license, needs no signup or hosted service, and shows no pricing."
         ],
+        "audience": null,
         "features": [
           "Runs a software factory with seats such as planner, dispatcher, developer, reviewer and merger.",
           "Drives your own Claude Code and OpenCode agents.",
@@ -2407,6 +2419,7 @@
           "Brain, from Atlan, is a versioned skills registry and context workspace for the agents in a software factory. It acts as a context layer: it supplies skills and context to the agents a team already runs, and does not write code itself.",
           "Brain is a closed commercial product. Access is currently invite-only, and no public pricing is shown."
         ],
+        "audience": null,
         "features": [
           "Keeps agent skills in a versioned registry.",
           "Provides a context workspace that feeds your agents.",
@@ -2568,6 +2581,7 @@
           "claude-lane-stack is an open-source multi-agent coding factory designed for a single developer. A Claude Code agent acts as the project manager and hands individual tasks to cheaper writer agents, each working in its own Git worktree.",
           "The project is fully open source under the MIT license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Uses Claude Code as a project manager agent.",
           "Delegates tasks to cheaper writer agents.",
@@ -2767,6 +2781,7 @@
         "overview": [
           "CodeLayer, from HumanLayer, is a multiplayer control plane and IDE for orchestrating fleets of AI coding agents. HumanLayer describes it as a software factory control plane for coding agents, where a team can direct and coordinate many agents from a shared environment."
         ],
+        "audience": null,
         "features": [
           "Orchestrates fleets of AI coding agents.",
           "Combines a control plane with an IDE.",
@@ -2934,6 +2949,7 @@
           "Commons Systems is project management for long-horizon, multi-agent workflows. It combines an intention graph with an agent harness to organize work that spans many agent sessions.",
           "The project is fully open source under the CC-BY-SA-4.0 license, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Manages long-horizon, multi-agent workflows.",
           "Uses an intention graph to structure work.",
@@ -3118,6 +3134,7 @@
           "Contrabass is a reimplementation of OpenAI Symphony written in Go with the Charm libraries. It handles each issue in its own git worktree, keeping parallel pieces of work isolated from one another.",
           "It is a solo open-source project by Junho Yeo, released under the Apache-2.0 license. There is no hosted version or paid plan."
         ],
+        "audience": null,
         "features": [
           "Reimplements OpenAI Symphony in Go with Charm.",
           "Works on one git worktree per issue."
@@ -3315,6 +3332,7 @@
           "Corbits sells a platform for coding agents that includes a Router gateway, Triage, a Solution Builder and paid API proxies.",
           "It also gives away Corbits Code, an open terminal agent harness that runs on your own model. The Corbits platform, Router and control plane are closed, and no prices are shown."
         ],
+        "audience": null,
         "features": [
           "Router gateway for coding agents and models.",
           "Triage and Solution Builder tools.",
@@ -3498,6 +3516,7 @@
           "Cyrus is a background agent built on Claude Code. It picks up work from Linear, Slack, GitHub and GitLab and runs the customer’s agent on it.",
           "The agent and its self-host setup are open source under Apache-2.0, with a free self-hosted Community option. Cyrus Cloud is the hosted service with a managed Linear app, priced at $50 a month for Pro, $120 a month for Team and custom Enterprise plans."
         ],
+        "audience": null,
         "features": [
           "Runs Claude Code as a background agent.",
           "Works from Linear, Slack, GitHub and GitLab.",
@@ -3703,6 +3722,7 @@
           "Dark Factory is a Copilot CLI skill for running a “dark factory” with sealed-envelope testing. The agents doing the work cannot see the tests they must pass.",
           "The project is fully open source under the MIT license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Sealed-envelope testing hides tests from the agents.",
           "Agents must pass tests they cannot see.",
@@ -3898,6 +3918,7 @@
           "Donmai is self-hosted fleet management for coding agents, described by its maintainers as “the open-source software factory”. It dispatches and governs work across the coding agents a team already uses rather than providing its own.",
           "The Donmai runtime, dispatch loop and MCP tools are open source under the MIT license. Rensei sells a commercial governance control plane on top, which adds a policy engine, a signed audit chain and routing. The commercial offering is sold through pilots with quote-based pricing; there is no self-serve tier."
         ],
+        "audience": null,
         "features": [
           "Runs and manages fleets of your own coding agents.",
           "Includes an open runtime and dispatch loop.",
@@ -4103,6 +4124,7 @@
           "An automations builder defines what runs and when. Cortex uses it internally for dependency upgrades, CVE fixes and bug triage.",
           "The orchestrator is AGPL-3.0, with harness SDK crates under Apache-2.0. engrams is free, with no hosted service; Cortex separately sells an internal developer portal."
         ],
+        "audience": null,
         "features": [
           "Runs Claude Code, Codex or your own harness.",
           "Isolates each run in a Firecracker microVM in your cloud.",
@@ -4310,6 +4332,7 @@
           "ESF runs coding agents through Temporal workflows, isolating them in microVMs and passing their work through verification gates. It is a fork of Machinist by Owain Lewis.",
           "The project is self-hosted and fully open source under the MIT license, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Runs agents through Temporal workflows.",
           "Isolates agents in microVMs.",
@@ -4505,6 +4528,7 @@
           "Fabrika is a minimalist software factory that runs on your own computer.",
           "All of its source is available under the Functional Source License 1.1: free for any use except building a competing product, with each release turning MIT after two years. There is no pricing page or hosted version."
         ],
+        "audience": null,
         "features": [
           "Runs as a software factory on your own machine.",
           "Has no hosted version or signup.",
@@ -4672,6 +4696,7 @@
           "Factory is a runtime for self-improving agentic loops, published by Watt Mind. It treats the git repository as the source of truth for the work and uses continuous integration as the gate that changes must pass.",
           "The project is fully open source under the Apache-2.0 license, with a documentation site. No pricing or hosted version is offered."
         ],
+        "audience": null,
         "features": [
           "Runs a self-improving agentic loop.",
           "Uses git as the source of truth.",
@@ -4856,6 +4881,7 @@
           "Factory on Herdr is a small open-source software factory that splits work between existing coding agents. Claude Code plans and builds, Codex reviews the result, and Beads keeps memory.",
           "It runs on Herdr and is released under the MIT license. There is no hosted version or paid tier."
         ],
+        "audience": null,
         "features": [
           "Uses Claude Code to plan and build.",
           "Uses Codex to review the work.",
@@ -5056,6 +5082,7 @@
           "factory-agent is an open-source autonomous coding pipeline. A ticket from Linear goes in, a team of five agents works on it, and the output is a pull request.",
           "It is distributed as a Python package and installed with pip install factory-agent. The project is released under the Apache-2.0 license, with no hosted version or paid tier."
         ],
+        "audience": null,
         "features": [
           "Starts from a Linear ticket.",
           "Splits the work across five agents.",
@@ -5247,6 +5274,7 @@
           "factory-agent is a small open-source project that connects Linear, Claude Managed Agents and GitHub. A Linear issue goes in, Claude Managed Agents implement it, and the result comes out as a GitHub pull request.",
           "It is a compact demo of about 700 lines, released under the MIT license. There is no hosted version or pricing; you pay Anthropic directly, roughly $1 per feature."
         ],
+        "audience": null,
         "features": [
           "Turns Linear issues into GitHub pull requests.",
           "Uses Claude Managed Agents to do the coding work.",
@@ -5432,6 +5460,7 @@
           "Finn-loop is a set of three Claude Code skills that split agent work into spec, build and review steps. The agent handles each step, and a human makes the final merge.",
           "The project is fully open source under the MIT license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Spec skill for defining the work.",
           "Build skill for implementation.",
@@ -5631,6 +5660,7 @@
           "Fluent is an open-source, self-improving software factory. Vision documents, bug reports and logs go in, and software comes out, with feedback from bugs and logs driving further changes.",
           "The project is fully open source under the Apache-2.0 license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Takes vision documents as input.",
           "Feeds bug reports and logs back into the build loop.",
@@ -5814,6 +5844,7 @@
           "Foreman is an orchestrator with a terminal user interface for supervising headless Claude Code agents. Work passes through a gated pipeline, so each agent’s output is checked before it moves on.",
           "The project is maintained under the VisionForge OU organization on GitHub. It is fully open source under the MIT license, with no hosted version or paid offering."
         ],
+        "audience": null,
         "features": [
           "Supervises headless Claude Code agents.",
           "Moves agent work through a gated pipeline.",
@@ -6006,6 +6037,7 @@
           "Forge is an open-source plugin for Claude Code that runs a brainstorm-to-commit pipeline. Work moves from an initial brainstorm through implementation, testing and review, and ends as a tested, reviewed branch.",
           "The plugin is fully open source under the MIT license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Plugin for Claude Code.",
           "Takes work from brainstorm through to commit.",
@@ -6206,6 +6238,7 @@
           "Forgeo is a scheduled software factory. It works through a JSON backlog using your own coding agent and commits the results straight to the main branch, without a separate review step.",
           "It is a fully open-source project under the MIT license, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Works through a backlog stored as JSON.",
           "Runs on a schedule.",
@@ -6402,6 +6435,7 @@
           "Fusion is an open-source, multi-node orchestrator for coding agents. Work is organized on a kanban board and grouped into missions, and agents can keep working 24/7.",
           "Each task runs in its own Git worktree, and review gates control when work moves forward. Fusion is released under the MIT license as a free, self-hosted project."
         ],
+        "audience": null,
         "features": [
           "Runs work across multiple nodes.",
           "Tracks tasks on a kanban board.",
@@ -6616,6 +6650,7 @@
           "Gas City is a rewrite of Steve Yegge’s Gas Town as an open-source SDK of composable packs for building your own agent factory. It runs on Beads, a durable work graph and memory layer for coding agents, and steers the agents through workflows rather than writing code itself.",
           "Gas City and Beads are open source under the MIT license. Gas City, Inc. offers Beads Team Server, a commercial team product available as managed SaaS or self-hosted in a VPC, currently open to design partners. Gasworks managed hosting is listed as coming soon."
         ],
+        "audience": null,
         "features": [
           "Composable packs for assembling an agent factory.",
           "Runs on Beads, a durable work graph and memory for coding agents.",
@@ -6811,6 +6846,7 @@
           "Genie, from Automagik, follows a “wishes in, PRs out” approach. It interviews you about what you want, plans the work, runs coding agents in parallel git worktrees and reviews the output before presenting results as pull requests.",
           "The Genie CLI, skills and workflows are open source under the MIT license. It is a free research-preview CLI with no paid plan or hosted version."
         ],
+        "audience": null,
         "features": [
           "Interviews you to capture what you want built.",
           "Plans the work before coding starts.",
@@ -7021,6 +7057,7 @@
           "Great CTO runs Claude Code as a pipeline of 70 specialist agents, with an independent checker reviewing the output and spending caps to limit cost.",
           "The tool is free and open source under the MIT license. There is no pricing; users pay for their own model tokens."
         ],
+        "audience": null,
         "features": [
           "Runs Claude Code as a pipeline of 70 specialist agents.",
           "Adds an independent checker to the pipeline.",
@@ -7223,6 +7260,7 @@
           "HAR is an open agent harness from the OS Factory project. It provides a CLI and an MCP server, runs agent work in isolated git worktrees and checks the results with deterministic verification.",
           "It is released under the Apache-2.0 license and installs from npm, with documentation on harproject.dev. There is no pricing or hosted tier."
         ],
+        "audience": null,
         "features": [
           "Ships as a CLI and an MCP server.",
           "Runs agent work in isolated git worktrees.",
@@ -7432,6 +7470,7 @@
           "harness-kanban is a cloud kanban board for coding agents. Issues are assigned on the board, and containerized agents pick them up and work on them around the clock.",
           "The full source is public on GitHub, but the repository has no license, so all rights are reserved by default. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Kanban board for assigning issues to agents.",
           "Agents run in containers.",
@@ -7626,6 +7665,7 @@
           "Human describes itself as “The AI Software Factory”. It is an open-source development rig built around Claude Code: tickets, docs, designs and analytics go in, Claude drives the work, and a human reviews it before anything ships.",
           "The rig includes connectors, a sandbox and workflows, and is installed with a single command from gethuman.sh. It is released under the MIT license, with no hosted version or paid tier."
         ],
+        "audience": null,
         "features": [
           "Takes tickets, docs, designs and analytics as input.",
           "Uses Claude Code to do the work.",
@@ -7819,6 +7859,7 @@
           "issue-to-pr-agent is a small open-source project that turns issues into pull requests with a planner, executor and verifier loop running inside a Docker sandbox. It publishes traces from SWE-bench Lite runs and includes a demo dashboard.",
           "It is MIT licensed, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Runs a planner, executor and verifier loop.",
           "Executes inside a Docker sandbox.",
@@ -8018,6 +8059,7 @@
           "Lightspeed is a deterministic agent harness for Temporal, written in Rust. Its site offers a demo that needs no signup, or the option to self-host it.",
           "The project is fully open source under the Apache-2.0 license. No pricing has been published."
         ],
+        "audience": null,
         "features": [
           "Provides a deterministic harness for running agents.",
           "Builds on Temporal.",
@@ -8188,6 +8230,7 @@
           "Lit Factory, from PullFlow, is a hosted software factory platform that steers a team’s agents across the delivery flow. It is delivered as SaaS and is SOC 2 Type II.",
           "Pricing uses usage credits called Sparks: 1,000 free Sparks once, then about $20 a month (billed annually) per 1,000 Sparks, with custom enterprise plans."
         ],
+        "audience": null,
         "features": [
           "Steers your agents across the delivery flow.",
           "Delivered as a hosted SaaS platform.",
@@ -8356,6 +8399,7 @@
           "Loki Mode is a PRD-to-product system from Autonomi. It takes a product requirements document and builds the product with 41 agents, passing the work through nine quality gates and a blind review. It runs on your own Claude, Codex or OpenCode keys.",
           "Loki Mode is source-available under the Business Source License 1.1, which converts to Apache-2.0 in 2030; it is not OSI open source, and competing commercial use needs a separate license. The terms and docs say there are no paid tiers."
         ],
+        "audience": null,
         "features": [
           "Takes a PRD through to a working product.",
           "Coordinates 41 agents.",
@@ -8569,6 +8613,7 @@
           "Machinist is open-source software factory infrastructure that runs on your own machine or VM. A control plane queues coding tasks, and workers hand them to Codex, Claude Code or any other agent CLI, keeping repository access and credentials local.",
           "Every run is recorded with its time, tokens and outcome, and ends with a pull request for a human to approve. Machinist is in early access, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Control plane queues coding tasks.",
           "Workers hand tasks to Codex, Claude Code or any other agent CLI.",
@@ -8776,6 +8821,7 @@
           "MindFlock takes tickets from several issue trackers and turns each one into an agent session running in its own Git worktree. The developer stays in control of what lands by merging the results.",
           "The project is free and open source under the Apache-2.0 license, with no cloud service and no account required."
         ],
+        "audience": null,
         "features": [
           "Pulls tickets from several issue trackers.",
           "Starts an agent session for each ticket.",
@@ -8976,6 +9022,7 @@
           "Miniforge is an open-source autonomous software development system designed to behave like a factory. Its governance is expressed as policy-as-code, so the rules that control the factory are defined in code.",
           "The project is fully open source under the Apache-2.0 license and is developed on GitHub. No hosted version or pricing page is listed."
         ],
+        "audience": null,
         "features": [
           "Runs software development autonomously as a factory-style process.",
           "Applies governance rules written as policy-as-code.",
@@ -9155,6 +9202,7 @@
           "Minimum Viable Factory is a small reference implementation of a software factory: a ticket goes in and a deployed web app comes out. The whole factory is about 700 lines of Python.",
           "The source is public on GitHub. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Takes a ticket as input.",
           "Produces a deployed web app.",
@@ -9347,6 +9395,7 @@
           "Mission Control is a self-hosted control plane for coding agents from Builderz Labs. It dispatches tasks to agent runtimes and adds review and spend tracking on top of the work they do.",
           "The whole control plane is open source under the MIT license and is currently in alpha. The project is funded through GitHub Sponsors; no hosted version or paid plan is offered."
         ],
+        "audience": null,
         "features": [
           "Dispatches tasks to agent runtimes.",
           "Includes review of agent work.",
@@ -9537,6 +9586,7 @@
           "It provides a multi-tenant AI gateway that Claude Code, Codex and Gemini CLI are pinned to, a tenant-isolated agent runtime, a managed MCP server registry and a template builder, with metering per tenant.",
           "MSPilot was previously launched as OpenBuilder, an open-source app builder."
         ],
+        "audience": null,
         "features": [
           "Lets managed service providers author AI agents once and deploy them across all their clients.",
           "Multi-tenant AI gateway that Claude Code, Codex and Gemini CLI are pinned to.",
@@ -9724,6 +9774,7 @@
           "Multica is a Linear-style board where humans and coding agents work in the same space. You assign issues to agents such as Claude Code, Codex, Cursor or OpenClaw as if they were teammates, and they claim the work, do it and report on progress.",
           "The platform is source-available under Apache-2.0 with extra conditions: it may not be hosted for others or embedded in another product, and branding must be kept. Multica Cloud is the hosted version, with Free and Pro plans billed per human seat. A paid commercial license is required to host or embed it."
         ],
+        "audience": null,
         "features": [
           "Assigns issues to Claude Code, Codex, Cursor, OpenClaw and other agents as teammates.",
           "Lets agents claim issues, work on them and report back.",
@@ -9923,6 +9974,7 @@
           "NEEDLE is a headless orchestrator for coding agents. It works through a task queue, moving each task through a deterministic state machine so that agent runs follow a predictable sequence.",
           "NEEDLE is written in Rust and fully open source under the MIT license. Its source of record is a Forgejo instance mirrored to GitHub. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Runs headless, without a user interface.",
           "Processes work from a task queue.",
@@ -10109,6 +10161,7 @@
           "no_human takes a ticket to a reviewed pull request and runs locally on your machine. The local tool is free and open source under the MIT license.",
           "Hosted Pro, Max (with cloud execution) and Enterprise tiers have been announced. They are waitlist-only, with prices to be set at launch."
         ],
+        "audience": null,
         "features": [
           "Turns tickets into reviewed pull requests.",
           "Runs locally for free.",
@@ -10307,6 +10360,7 @@
           "oh-my-symphony is a community fork of OpenAI Symphony. It drives several command-line coding agents, including Codex, Claude Code, Gemini and Pi, and tracks their work on a kanban board in the terminal.",
           "The project is fully open source under the Apache-2.0 license. There is no hosted version and no paid offering."
         ],
+        "audience": null,
         "features": [
           "Drives Codex, Claude Code, Gemini and Pi command-line agents.",
           "Terminal-based kanban board.",
@@ -10507,6 +10561,7 @@
           "OpenCastle is a multi-agent orchestration setup that works with existing coding tools, including Copilot, Cursor, Claude Code, OpenCode, Windsurf, Codex and Antigravity.",
           "According to its site, it works without a server or an account. OpenCastle is maintained by Monki Labs and is fully open source under the MIT license, with no paid plan."
         ],
+        "audience": null,
         "features": [
           "Orchestrates multiple agents across Copilot, Cursor, Claude Code, OpenCode, Windsurf, Codex and Antigravity.",
           "Works without a server or account."
@@ -10699,6 +10754,7 @@
           "OpenFactory is a self-hosted autonomous software factory: tickets go in and reviewed pull requests come out, with no vendor lock-in. The whole factory is open source under the Apache-2.0 license and runs without a cloud account or telemetry.",
           "The software is free. Paid implementation, training and operation services are offered by partners, with no published prices."
         ],
+        "audience": null,
         "features": [
           "Takes tickets in and produces reviewed pull requests.",
           "Runs self-hosted with no cloud account or telemetry.",
@@ -10899,6 +10955,7 @@
           "Optio is a workflow orchestration system for swarms of AI coding agents. It takes tickets from several trackers and moves them through to merged pull requests using your own agents.",
           "Work is coordinated by a Kubernetes-style control plane. Optio is a solo open-source project under the MIT license and is self-hosted only, with no hosted version or paid plan."
         ],
+        "audience": null,
         "features": [
           "Pulls tickets from several issue trackers.",
           "Orchestrates swarms of AI agents through a Kubernetes-style control plane.",
@@ -11104,6 +11161,7 @@
           "The project pairs the pi-rukas orchestrator and its deterministic drivers with oo, a shell filter designed to save tokens during agent runs.",
           "The orchestrator and drivers are open source under Apache-2.0 and currently in alpha. Trail Openers also offers the harness to teams on request and runs a hosted software factory app called Tehas."
         ],
+        "audience": null,
         "features": [
           "Runs coding agents on open-weight models.",
           "Uses deterministic drivers to orchestrate agent work.",
@@ -11295,6 +11353,7 @@
           "Planwright is an autopilot for spec-driven development on Claude Code. It ships as a Claude Code plugin, so the work runs through the agent you already use.",
           "The project is fully open source under the MIT license, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Automates spec-driven development.",
           "Runs as a plugin for Claude Code.",
@@ -11488,6 +11547,7 @@
           "It plugs into Claude Code, Codex and OpenCode, gives those agents memory that persists across sessions, and orchestrates coordinated pull requests that span many repositories.",
           "Polygraph is a hosted product that is free during early access, with trials, demos and an Enterprise offering available through sales."
         ],
+        "audience": null,
         "features": [
           "Indexes a team's repositories into a cross-repo graph.",
           "Gives coding agents memory across sessions.",
@@ -11673,6 +11733,7 @@
           "The platform combines a Context Lake of services and owners, workflow orchestration for ticket-to-PR work, incident fixes and vulnerability fixes, a registry for agents, skills and MCP servers, and governance with human-in-the-loop approvals.",
           "Port is a paid SaaS platform: free for up to 15 seats, Basic from $30 per seat per month billed annually, with Standard and Enterprise tiers above that."
         ],
+        "audience": null,
         "features": [
           "Context Lake of services and owners for agents.",
           "Orchestrates workflows from ticket to pull request, incident fixes and vulnerability fixes.",
@@ -11859,6 +11920,7 @@
           "sgai is Sandgarden’s AI Software Factory. A single GOAL.md file drives a set of coordinated agents, and a dashboard shows their work.",
           "The source is free under an MIT-style license that does not allow offering it as a competing hosted service. No paid or hosted version of sgai is listed; Sandgarden sells other products separately."
         ],
+        "audience": null,
         "features": [
           "Uses a single GOAL.md file to drive the work.",
           "Coordinates multiple agents toward that goal.",
@@ -12045,6 +12107,7 @@
           "SMILE is a distributable, verified agent software factory. It takes tasks from a queue and carries them through to reviewed pull requests, using a graph, an execution loop, a watcher and a planning step.",
           "The whole project is public on GitHub as a solo effort by David Chen. The repository shows no license, so reuse rights are unclear. There is no hosted version or paid plan."
         ],
+        "audience": null,
         "features": [
           "Moves work from a task queue to reviewed pull requests.",
           "Combines a graph, a loop, a watcher and planning components.",
@@ -12233,6 +12296,7 @@
           "software-factory is an open-source command-line tool written in Rust. It turns a team’s coding rules into checks that fail when code written by an agent breaks them.",
           "It includes about 35 rules across seven layers, plus an evidence gate that re-checks test reports so an agent cannot simply claim its code works. The aim is to make approving agent-written pull requests safer. It is a personal open-source project with no commercial offering."
         ],
+        "audience": null,
         "features": [
           "Turns team coding rules into automated checks.",
           "Ships about 35 rules across seven layers.",
@@ -12440,6 +12504,7 @@
           "Sortie is a Go binary that turns tracker tickets into isolated coding-agent sessions, handling retries and cleanup along the way.",
           "The project is free and open source under the Apache-2.0 license. Its site states that it needs no registration and collects no telemetry, and there is no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Turns tracker tickets into isolated agent sessions.",
           "Retries agent sessions.",
@@ -12626,6 +12691,7 @@
           "software-factory from StratoNext is an open-source command-line tool for running coding pipelines on your own machine. Pipelines are defined in YAML as a series of agent and shell stages, and each stage runs in its own git worktree.",
           "It is released under the MIT license, with no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Defines pipelines of agent and shell stages in YAML.",
           "Runs each stage in a separate git worktree.",
@@ -12821,6 +12887,7 @@
           "Taskplane is an open-source project for orchestrating multiple coding agents. It describes its approach as more “light factory” than “dark factory”.",
           "The code is available on GitHub and released under the MIT license. There is no pricing or hosted version."
         ],
+        "audience": null,
         "features": [
           "Orchestrates multiple coding agents.",
           "Released under the MIT license."
@@ -13006,6 +13073,7 @@
           "TaskTrooper is a local-first, open-source agent platform. It combines a task board with role-based agents and runs Claude Code on your own Mac.",
           "It needs no account or cloud service and is released under the Apache-2.0 license. The site shows no pricing."
         ],
+        "audience": null,
         "features": [
           "Provides a task board for agent work.",
           "Uses role-based agents.",
@@ -13212,6 +13280,7 @@
           "Taskuary is a local-first AI task hub. It triages issues and turns them into agent runs that are gated by approval, so work only proceeds once it has been signed off.",
           "The project is free and open source under the MIT license. Its site states that there is no subscription, no account and no cloud component."
         ],
+        "audience": null,
         "features": [
           "Triages issues into agent runs.",
           "Requires approval before agent runs proceed.",
@@ -13399,6 +13468,7 @@
           "Tendril, from Ivy Interactive, is agent-agnostic coding orchestration. It runs agents in parallel worktrees, checks their output with verification gates and maintains a self-improving memory.",
           "The source is available under FSL-1.1-ALv2, while paid Pro and Enterprise features and a marketplace are closed. Plans are free for one user, $59 per user a month for Pro, and Enterprise on request with SSO, on-prem and multi-tenant options."
         ],
+        "audience": null,
         "features": [
           "Works with different coding agents.",
           "Runs work in parallel Git worktrees.",
@@ -13607,6 +13677,7 @@
           "Tessl is a spec-driven AI software development platform. Specs are the source of truth, implementations are regenerated from them, and tests are bound to spec assertions. Products include the Tessl Framework, the Spec Registry and the Skills Registry.",
           "The registries hold versioned skills, library docs and rules that install into Claude Code, Cursor, Codex, Copilot and Gemini, with evals, security scoring and governance. A registry MCP server and a workspace MCP gateway let teams add MCP servers. Tessl describes itself as a platform for building software factories."
         ],
+        "audience": null,
         "features": [
           "Treats specs as the source of truth and regenerates implementations from them.",
           "Binds tests to spec assertions.",
@@ -13792,6 +13863,7 @@
           "Tiden is intent verification for coding agents, built by the team behind the Qase test-management platform. It reads the codebase, writes each spec down and keeps those specs versioned in the repository next to the code, flagging any spec that no test proves.",
           "Each agent task becomes a list of promises, and the agent session cannot close until every promise has a passing test. Branches and releases get a verdict showing what was promised and what proves it, and production errors can be traced back to a release. Tiden runs beside existing coding agents such as Claude Code, Cursor, Copilot and Codex. It offers Starter and Team plans with a 14-day trial."
         ],
+        "audience": null,
         "features": [
           "Reads the codebase and writes specs, versioned in the repo beside the code.",
           "Flags specs that no test proves.",
@@ -13979,6 +14051,7 @@
           "TreeGates steers your own coding agents through gated workflows. The workflows run locally, while accounts, seats, billing and workflow templates live in the TreeGates cloud.",
           "The product is in founding beta, and no prices are shown."
         ],
+        "audience": null,
         "features": [
           "Runs coding workflows locally.",
           "Steers your own agents through gated workflows.",
@@ -14154,6 +14227,7 @@
           "Zeroshot drives the coding agents you already use, such as Claude Code and Codex. One agent writes the change, a separate agent that never saw the work checks it, and Zeroshot can then open and merge the pull request. Opcore is a local gate that runs after each agent edit and blocks type errors and bad imports.",
           "The Zeroshot CLI and workflow engine are free and MIT licensed. Zeroshot Cloud is the paid hosted version, priced by how many jobs run at once."
         ],
+        "audience": null,
         "features": [
           "Drives your own coding agents, such as Claude Code and Codex.",
           "Has one agent write a change and a separate agent, which never saw the work, check it.",
@@ -14376,6 +14450,7 @@
           "The agents also repair broken Tekton pipelines and open new issues from application error logs. It is a deployable reference design rather than a standalone product.",
           "The design is free to use but runs only on OpenShift AI, a paid Red Hat product. It requires OpenShift AI 3.4, an OpenAI-compatible or vLLM model endpoint and a GitHub token."
         ],
+        "audience": null,
         "features": [
           "Turns written requirements into GitHub issues.",
           "Implements issues and reviews the resulting pull requests.",
@@ -14580,6 +14655,7 @@
           "It is built for regulated enterprises such as banks, healthcare and government, and deploys in the customer’s private cloud account or on-premises, including air-gapped environments. It works with OpenAI, Anthropic, Google, open-source or local models.",
           "Its MCP Bridge tool turns existing APIs into tools agents can call. No prices are published."
         ],
+        "audience": "Regulated enterprises such as banks, healthcare and government.",
         "features": [
           "Maps what is running across the software estate.",
           "Fixes bugs, patches security holes and upgrades dependencies.",
@@ -14756,6 +14832,7 @@
           "Atlantic is an autonomous software factory. It investigates tickets and support reports, writes a patch, boots a preview, runs browser QA and opens a pull request with a QA verdict.",
           "New accounts get seven days of free credit before moving to a plan. Atlantic was founded in 2026 in San Francisco."
         ],
+        "audience": null,
         "features": [
           "Investigates tickets and support reports.",
           "Writes patches and boots a preview.",
@@ -14916,6 +14993,7 @@
         "overview": [
           "Atomically is an agentic AI software factory. Specialised agents plan, build, verify and optimise the work from roadmap to release, automating product management and scrum along the way."
         ],
+        "audience": null,
         "features": [
           "Agents plan, build, verify and optimise work from roadmap to release.",
           "Automates product management and scrum."
@@ -15069,6 +15147,7 @@
           "In the Software Factory, coding agents plan, build and test on their own branch, a second agent reviews the change, and a human merges it, with the rules enforced by the platform.",
           "It is sold to enterprises through a demo, a pilot and a deployment with a forward deployed engineer. There is no public price."
         ],
+        "audience": null,
         "features": [
           "Coding agents plan, build and test on their own branch.",
           "A second agent reviews the work.",
@@ -15242,6 +15321,7 @@
           "Background Agents (Open-Inspect) is an open-source project for running background coding agents on your own infrastructure. Agents are triggered from GitHub, Linear, Slack, webhooks or cron schedules and turn tickets into pull requests with attribution.",
           "It is self-hosted and single-tenant, released under the MIT license, with no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Triggers agents from GitHub, Linear, Slack, webhooks or cron.",
           "Turns tickets into attributed pull requests.",
@@ -15438,6 +15518,7 @@
           "API tasks run in an isolated cloud sandbox, edit a connected repository and open a pull request, while the command-line tool and extension run on the developer’s machine. Blackbox runs its own models alongside Claude, Codex and Gemini agents, and customers can connect their own provider accounts. Users can plug in outside tools through MCP.",
           "Enterprise contracts are a yearly per-token commitment rather than per seat."
         ],
+        "audience": "Enterprise engineering teams.",
         "features": [
           "Starts agents from a browser, command-line tool, VS Code extension or API.",
           "API tasks run in an isolated cloud sandbox and open a pull request.",
@@ -15645,6 +15726,7 @@
           "Customers bring requirements and approve the technical plan first; agents can then run for days or weeks. Blitzy says it delivers more than 80 percent of a project, with people reviewing the output and finishing the rest.",
           "It runs in Blitzy’s cloud or in the customer’s own cloud account or on-premises, and holds SOC 2 Type II and ISO 27001. Pricing is by contract, at $0.10 per line of code read and $0.20 per line written, with a free sandbox."
         ],
+        "audience": "Large enterprises.",
         "features": [
           "Reads and maps large existing codebases before planning work.",
           "Runs thousands of specialized agents across multiple foundation models.",
@@ -15835,6 +15917,7 @@
           "Bosun is an engineering factory for migrations and modernisation. Its own AI coding agents analyse, migrate and maintain large legacy codebases in sandboxes, then hand engineers a merge-ready pull request with an audit trail.",
           "It runs in the cloud, on-premises or air-gapped. Bosun was founded in 2024 in Amsterdam and also builds Swiftide, an open-source Rust library."
         ],
+        "audience": null,
         "features": [
           "Analyses, transforms, tests and iterates on large codebases with its own agents.",
           "Runs agents in sandboxes.",
@@ -16018,6 +16101,7 @@
           "It is built for product teams where designers, product managers and marketers work beside engineers, and targets React and component-driven JavaScript frameworks. Fusion runs in Builder’s cloud, on a local machine or in Docker containers, with a private link for systems behind a firewall.",
           "Pricing is per user, from $24 a month, plus usage credits. Outside tools connect through MCP."
         ],
+        "audience": "Product teams where designers, product managers and marketers work beside engineers.",
         "features": [
           "Works inside a team's existing codebase and design system.",
           "Hands work back as branches and pull requests.",
@@ -16189,6 +16273,7 @@
           "Tasks can also come in from Slack and Linear. Each task is routed to an open-weight model to keep costs low. Buildful was formerly called FactoryKit.",
           "New users get 3 free tasks. Pro costs $10 a month for 1,000 tasks, and Team costs $40 a month for 3,000 tasks."
         ],
+        "audience": "Students, freelancers, founders and small teams.",
         "features": [
           "Turns a plain-language request into a tested pull request.",
           "Tests UI changes in a real browser and records them.",
@@ -16363,6 +16448,7 @@
           "CodeAF and SWE-AF are AgentField’s open-source software factory, built around its own agent harness for open-weight models. Work runs on parallel branches, and verified results are merged back.",
           "CodeAF, SWE-AF and the AgentField control plane are all open source under Apache-2.0. The site lists everything at $0, with no paid or enterprise software tier."
         ],
+        "audience": null,
         "features": [
           "Agent harness built for open-weight models.",
           "Works on parallel branches.",
@@ -16556,6 +16642,7 @@
           "CORA is CodeMate’s own coding agent in the IDE. Build turns prompts and Figma designs into deployable apps, and the PR Review Agent does code review and security checks on GitHub, GitLab, Bitbucket and Azure DevOps.",
           "The suite also includes Work, a general agent, an AI Terminal, and Academy for classroom use."
         ],
+        "audience": null,
         "features": [
           "CORA, a coding agent that works in the IDE.",
           "Build turns prompts and Figma designs into deployable apps.",
@@ -16736,6 +16823,7 @@
           "codeplain turns structured plain-language specifications into tested, production-ready software. Coding agents write and evolve the specs, and codeplain’s engine regenerates the implementation from them.",
           "It adds skills to Claude Code, Codex and OpenCode, but the core product is the spec-to-code engine. codeplain was founded in 2025 in Ljubljana, Slovenia."
         ],
+        "audience": null,
         "features": [
           "Generates tested, production-ready code from structured plain-language specs.",
           "Regenerates the implementation whenever the spec changes.",
@@ -16900,6 +16988,7 @@
           "It includes taste-1, a model that learns each developer’s coding style. The agent can be extended with skills, MCP servers and plugins.",
           "Command Code is sold as a subscription, from a $1 Go plan through GOAT, Pro, Max and Teams tiers to Enterprise plans, plus a separate $15 API plan."
         ],
+        "audience": null,
         "features": [
           "Repairs tool calls and uses token-efficient tools for open models.",
           "Runs in headless and background sandbox modes.",
@@ -17090,6 +17179,7 @@
           "Condux is an engineering factory that turns an issue into a merge-ready pull request. It takes work from Linear, Slack or GitHub, runs specialist coding agents in isolated environments on Condux infrastructure, and tests the result in a real browser before opening the PR.",
           "Mason, its AI product manager, works with the team in Slack. Teams can bring their own model plans. Condux is in beta and is operated by Riley & Grey Inc."
         ],
+        "audience": null,
         "features": [
           "Picks up issues from Linear, Slack or GitHub.",
           "Runs six specialist coding agents in isolated environments.",
@@ -17269,6 +17359,7 @@
           "Cosmos is a software factory agent offered by Harness, the software delivery platform for CI/CD, security testing and cost management. Harness acquired Cosmos, the Auggie CLI and the Code Context Engine from Augment Code in October 2026.",
           "Given a ticket or a bug, Cosmos plans the work, writes the code and tests, opens a pull request and responds to review feedback. It is a paid product with a free start."
         ],
+        "audience": null,
         "features": [
           "Takes a ticket or bug report as input.",
           "Plans the change and writes code and tests.",
@@ -17455,6 +17546,7 @@
           "It offers its own models plus models from OpenAI, Anthropic, Google and SpaceXAI, and users can add MCP servers to connect outside tools.",
           "Plans are Free, $20 a month for individuals and $40 per user for teams, with extra usage billed on demand. Cursor is now part of SpaceX."
         ],
+        "audience": null,
         "features": [
           "Starts agents from the desktop app, a command line tool, Slack or GitHub.",
           "Runs cloud agents in isolated virtual machines managed by Cursor or by the customer.",
@@ -17647,6 +17739,7 @@
           "DANIC sets up and runs specialised coding agents on customers’ stacks. Its BeeKeep3r Harness orchestrates over 120 agents across the development lifecycle.",
           "Besides delivering software with its own agents, DANIC licenses the harness to customers, offers a free IDE and runs an incubator. It is based in Berlin."
         ],
+        "audience": null,
         "features": [
           "Runs specialised coding agents on the customer's stack.",
           "BeeKeep3r Harness orchestrates over 120 agents across the development lifecycle.",
@@ -17821,6 +17914,7 @@
           "Devin plans, writes, tests and ships code for engineering teams. Each Devin Cloud agent runs on its own cloud machine, large tasks can be split across parallel agents, and Enterprise customers can deploy in their own private cloud. Teams work with Devin through Slack, Teams, GitHub, Linear, Jira and MCP.",
           "Plans start free, then $20 or $200 a month, with per-seat team plans."
         ],
+        "audience": "Engineering teams.",
         "features": [
           "Manages local and cloud agents from an Agent Command Center.",
           "Runs Devin Cloud agents, each on its own cloud machine.",
@@ -18026,6 +18120,7 @@
           "Diffusion builds software factories for large enterprises through three offers. Factory Building is a hands-on service where customer operators work with Diffusion in Silicon Valley to build their factory and learn to run it. Diffusion Agent is its own large-scale coding agent, which hands implementation to frontier coding systems from Anthropic, OpenAI and Google. Diffusion Cloud is a hosted runtime for the resulting agent apps.",
           "Every agent change must pass a critic, a validator, a digital twin test environment and runtime rules, and failures go back to the last known-good state. Diffusion was founded by Justin McCarthy, previously co-founder and CTO of StrongDM."
         ],
+        "audience": "Large enterprises.",
         "features": [
           "Factory Building service that builds and trains teams to run a factory.",
           "Diffusion Agent hands implementation to frontier coding systems.",
@@ -18203,6 +18298,7 @@
           "Fabrik is a small workforce of coding agents that turn Jira, GitHub or GitLab tickets into pull requests. The agents work in a clean container against the customer’s real stack, and a human operator reviews every diff. Nothing is merged automatically.",
           "It is sold at a fixed monthly price with capped hours. Fabrik is run by Solytics GmbH in Germany."
         ],
+        "audience": null,
         "features": [
           "Turns Jira, GitHub or GitLab tickets into pull requests.",
           "Works in a clean container against the customer's stack.",
@@ -18367,6 +18463,7 @@
           "Instead of a plain pull request, it returns a review packet with evidence. New dependencies are screened with OSV. You supply the model key (OpenRouter by default) or a coding subscription, and OpenHands can be used as an optional harness.",
           "Fabrika is an MIT-licensed alpha (0.1.0) with no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Takes a feature in and returns code.",
           "Uses 16 agents, including a spec writer, architect, test oracle and reviewers.",
@@ -18576,6 +18673,7 @@
           "Fabro runs the steps, saves a Git checkpoint after each one and reports cost and time per run. Agents run in local, Docker or Daytona cloud sandboxes, and the server with its web UI runs on your laptop or your own host.",
           "You supply your own keys for Anthropic, OpenAI and Gemini models, and agents can use MCP tool servers. Fabro is free and MIT licensed."
         ],
+        "audience": "Engineers using AI coding agents.",
         "features": [
           "Defines the process as a graph file in Git with agent, shell and human-approval steps.",
           "Saves a Git checkpoint after each step.",
@@ -18789,6 +18887,7 @@
           "Droids run in a desktop app or command line on the user’s machine, on Factory-managed cloud computers, or on the customer’s own cloud, data center or air-gapped servers. Factory routes tasks across Anthropic, OpenAI, Google and open models, and users can add their own API keys. The docs say users can add MCP servers for extra tools.",
           "Plans start at $20 a month with usage limits; Business and Enterprise plans are custom."
         ],
+        "audience": null,
         "features": [
           "Droids plan, write, review and release code.",
           "Runs in a desktop app or on the command line.",
@@ -18985,6 +19084,7 @@
           "ForgeCode started as Forge, an open-source terminal coding harness, and now offers an always-on software factory. Slack mentions, bugs, alerts or prompts become missions that are split into issues, worked by agents in durable cloud or bring-your-own-cloud factories, and returned as tested pull requests.",
           "Forge is free for personal use with your own API keys. Enterprise is custom priced and adds codebase indexing, memory and priority support. No public price is listed for the always-on factory."
         ],
+        "audience": null,
         "features": [
           "Turns Slack mentions, bugs, alerts or prompts into missions.",
           "Splits missions into issues worked by agents.",
@@ -19160,6 +19260,7 @@
           "Guild’s Software Factory takes a labeled GitHub, GitLab or Jira issue and uses Guild’s own planning, coding and review agents to return a validated pull request. Guild pays for the AI, with 100M free tokens included.",
           "The Software Factory is a workflow on Guild’s hosted control plane, used through guild.ai and the Guild CLI. Guild also sells an agent control plane."
         ],
+        "audience": null,
         "features": [
           "Picks up labeled issues from GitHub, GitLab or Jira.",
           "Plans, builds, tests and reviews changes with Guild's own agents.",
@@ -19338,6 +19439,7 @@
           "It offers OpenAI, Anthropic and some open models, and accepts a ChatGPT subscription or the team’s own API keys. Users can add their own MCP servers.",
           "Billing uses prepaid credits, with a free tier and a Pro plan at $99 per seat a month."
         ],
+        "audience": null,
         "features": [
           "Runs each task in an isolated cloud sandbox with the GitHub repository.",
           "Edits code, runs tests and checks the app in a browser.",
@@ -19528,6 +19630,7 @@
           "InterCode is a software consultancy that builds AI agents for B2B SaaS companies. Its AI Software Factory service runs Claude agents that take tickets and open pull requests on client codebases.",
           "It is sold as services and consulting. InterCode was founded in 2019 in Tallinn and has offices in Kennesaw, Georgia."
         ],
+        "audience": null,
         "features": [
           "Runs an agent pipeline where Claude agents take tickets and open pull requests.",
           "Works on client codebases as a service.",
@@ -19689,6 +19792,7 @@
           "Jules writes a plan for you to approve, then clones the repository into a cloud virtual machine, edits the code, runs tests and opens a pull request. It runs on Google’s Gemini models and can use MCP servers from an approved list, such as Linear, Neon, Supabase and Context7.",
           "A free plan allows 15 tasks a day, with higher limits on Google AI Pro and Ultra."
         ],
+        "audience": null,
         "features": [
           "Takes tasks from the web app, a terminal tool or a GitHub issue label.",
           "Writes a plan for you to approve before coding.",
@@ -19875,6 +19979,7 @@
           "It runs in several places: inside JetBrains IDEs, in a terminal as Junie CLI, and headless in build pipelines through a GitHub Action and a GitLab integration. Junie left beta in June 2026.",
           "Model access is flexible. Developers can bring their own keys for 10 or more models, use a JetBrains AI subscription with monthly credits, or run a local model on Apple Silicon Macs. MCP servers can be added through an mcp.json file."
         ],
+        "audience": "Professional developers.",
         "features": [
           "Plans a task, edits code and runs tests.",
           "Asks for approval before sensitive actions.",
@@ -20056,6 +20161,7 @@
           "KAVIA AI is an enterprise software engineering platform for complex, multi-repo codebases. A knowledge graph of the system grounds each step, from understanding and planning to reviewable code generation, tests, pull request review and modernization, starting from tickets and specs.",
           "It works in VS Code, the CLI, Git, Jira, Confluence and GitHub Actions. Customers can use KAVIA Cloud with customer-controlled storage, bring their own LLM keys, or run it self-hosted or air-gapped. Pricing is enterprise-led."
         ],
+        "audience": null,
         "features": [
           "Builds a knowledge graph of complex, multi-repo codebases.",
           "Plans, generates reviewable code and writes tests from tickets and specs.",
@@ -20257,6 +20363,7 @@
           "It works with 500+ models through its own gateway at provider prices, with the user’s own API keys, or with local models. Users can add MCP servers to connect outside tools.",
           "The editor and CLI agent are MIT licensed. The platform is free for individuals and $15 per user a month for teams, with cloud compute billed by the hour and a custom Enterprise tier. Kilo is now part of Anaconda."
         ],
+        "audience": null,
         "features": [
           "Works inside VS Code and JetBrains editors and from the command line.",
           "Runs cloud agents in isolated containers that Kilo hosts.",
@@ -20474,6 +20581,7 @@
           "Its autonomous agent can clone repositories into cloud sandboxes, coordinate sub-agents and open pull requests. Agents run on the user’s machine or in the cloud. Kiro also writes property-based tests, which check a rule across many inputs rather than a few examples.",
           "Pricing is based on monthly credits, from a free tier up to $200 a month. Users can extend Kiro with MCP servers, skills and tool packs."
         ],
+        "audience": null,
         "features": [
           "Turns a prompt into requirements, a design and a task list before code is written.",
           "Hands tasks to parallel agents that write the code.",
@@ -20680,6 +20788,7 @@
           "LatentForce is an AI software factory for large enterprises. It started with migrating old enterprise codebases and now takes a requirement all the way to a reviewed code change, using its own agents, LatentCode and managed agents.",
           "LatentGraph maps the customer’s codebase so agents get the right context, and can also feed context to third-party agents. LatentForce runs hosted, on the customer’s servers or air-gapped. It is sold per seat, with proofs of concept scoped to one team and one repository."
         ],
+        "audience": "Large enterprises.",
         "features": [
           "Takes a requirement through to a reviewed code change.",
           "Migrates legacy enterprise codebases.",
@@ -20860,6 +20969,7 @@
           "Lightsprint lets product managers, designers and other non-engineers describe a change in plain English and have agents build it on the team’s existing codebase. Each task runs in its own cloud sandbox with a live preview, and the agent opens a pull request that an engineer reviews and approves.",
           "Agents use Claude or Codex models, either on Lightsprint credits or with the user’s own ChatGPT plan or API keys. A free plan covers 10 tasks, and Pro costs $40 per seat a month and lists 1,000 or more MCP integrations."
         ],
+        "audience": "Product managers, designers and engineers.",
         "features": [
           "Turns a plain-English change request into an agreed visual plan.",
           "Runs each task in its own cloud sandbox with a live preview.",
@@ -21039,6 +21149,7 @@
           "Agents run in sandboxes, on Mastra’s cloud by default or on your own server or E2B, and you connect your own model provider. Agents and tools can be changed in code, and the underlying framework supports MCP.",
           "Factory is free and lives in the main Mastra repository under Apache-2.0. Mastra separately sells its platform, starting with a free plan and then $250 a month plus usage."
         ],
+        "audience": null,
         "features": [
           "Takes issues from GitHub or Linear.",
           "Runs triage, planning, building and pull request review stages.",
@@ -21245,6 +21356,7 @@
           "Imogen works in three steps. It analyzes the legacy source and records how the system behaves on real data, then teams of AI agents rewrite it slice by slice and check that the new outputs match the old system’s. Legacy and modern systems run side by side until cutover.",
           "Its Summer 2026 release added an autonomous build and verification pipeline. A free proof of concept is available, and pricing is not published."
         ],
+        "audience": "Large enterprises and federal agencies.",
         "features": [
           "Rewrites mainframe applications in COBOL, PL/1, CICS, IMS, DB2 and more into cloud-ready code.",
           "Records how the legacy system behaves on real production data.",
@@ -21427,6 +21539,7 @@
           "Teams trigger it from GitHub, Slack or Linear, and each task runs in its own cloud sandbox.",
           "The code is MIT licensed and free. Team deployments run on LangChain’s paid LangSmith Deployment, and production standalone Agent Server deployments need a LangSmith license key."
         ],
+        "audience": null,
         "features": [
           "Investigates a codebase, implements a change and validates it.",
           "Opens a pull request and responds to reviewer feedback.",
@@ -21641,6 +21754,7 @@
           "opencode is an open-source coding agent that runs on your machine as a terminal app, desktop app or code editor extension, and can run several agents in parallel on one project. It connects to models from more than 75 providers, including local models, and lets users sign in with a GitHub Copilot or ChatGPT Plus or Pro account.",
           "Users can add local or remote MCP servers and plugins, and organizations can push default MCP servers to their teams. The agent is free and MIT-licensed. Free models are included, OpenCode Zen sells tested models with pay-per-request pricing and no markup, and OpenCode Go costs $10 a month."
         ],
+        "audience": null,
         "features": [
           "Runs as a terminal app, desktop app or code editor extension.",
           "Runs several agents in parallel on one project.",
@@ -21866,6 +21980,7 @@
           "Agents run on your machine, in OpenHands Cloud, or self-hosted in your own cloud network. It works with any model: bring your own key, or pay at cost for OpenHands’ model access. MCP servers can be added.",
           "The agent, GUI, CLI and SDK are MIT licensed and free. The cloud Individual plan is free with 10 conversations a day, and Enterprise is custom priced, with self-hosting, SSO and priority support."
         ],
+        "audience": null,
         "features": [
           "Comes as a browser interface, a command line tool and a Python SDK.",
           "Runs agents locally, in OpenHands Cloud, or self-hosted in your own cloud network.",
@@ -22075,6 +22190,7 @@
           "Orbi runs on your own machine for free under the AGPL-3.0 license, with any OpenAI-compatible or local model; a Sustainable Use License is offered for organizations that cannot use AGPL. It drives the open-source Pi agent harness.",
           "Orbi Cloud runs it on Orbi’s servers with tokens included, at $29 a month for one repository or $79 a month for five."
         ],
+        "audience": null,
         "features": [
           "Implements GitHub issues labeled for AI in an isolated worktree.",
           "A second session reviews and repairs the change and reruns the tests.",
@@ -22294,6 +22410,7 @@
           "Each run happens in an isolated container on Overcut’s cloud, the customer’s cloud or on premises. Overcut runs its own built-in agent types by default, with the Claude Agent SDK as an optional engine, and supports Anthropic, OpenAI, Azure OpenAI, AWS Bedrock or local models with your own keys.",
           "Pricing is per workflow execution: a free tier includes 10 executions a month, Team is $500 a month for 200, and Enterprise is custom. Overcut was previously known as Amplication."
         ],
+        "audience": null,
         "features": [
           "Starts agents from events in GitHub, GitLab, Jira, Azure DevOps or Slack.",
           "Reviews code changes, triages tickets, fixes failing builds and opens fixes.",
@@ -22481,6 +22598,7 @@
           "PlayerZero is an AI production engineering platform. It builds a living model of production software, then triages tickets, debugs and fixes issues, reviews pull requests and simulates changes before release with CodeSim.",
           "It is sold directly to enterprises; customers include Zuora, First Street, KeyData and Onboard."
         ],
+        "audience": null,
         "features": [
           "Builds a living model of production software.",
           "Triages tickets and debugs and fixes production issues.",
@@ -22665,6 +22783,7 @@
           "Plover Labs builds company-specific intelligence for software engineering agents. It learns a codebase’s conventions and failure modes and adds deterministic merge gates to agent pull requests, so the same mistakes cannot repeat.",
           "The company is based in San Francisco."
         ],
+        "audience": null,
         "features": [
           "Learns a codebase's conventions and failure modes.",
           "Adds deterministic merge gates to agent pull requests.",
@@ -22835,6 +22954,7 @@
           "Its Quest mode hands long tasks to agents that run on the user’s machine, in a separate Git copy of the repository, or on Qoder’s cloud machines. Models include Qoder’s own tiers, Qwen, DeepSeek and others, or the user’s own API key. Users can add MCP servers and plugins.",
           "Plans use monthly credits and range from free to $200 a month."
         ],
+        "audience": null,
         "features": [
           "Ships as a desktop editor, a terminal tool, a JetBrains plugin and a phone app for approving agent actions.",
           "Quest mode hands long tasks to agents.",
@@ -23025,6 +23145,7 @@
           "It also runs scheduled background agents and reviews every change for vulnerable dependencies and leaked secrets. Teams can control it from Slack or mobile, or call it through a public API and remote MCP server.",
           "The product was previously called Ara. Pricing starts at $20 a month plus usage."
         ],
+        "audience": "Engineering teams.",
         "features": [
           "Reproduces a bug, writes the fix, runs the tests and opens a pull request.",
           "Attaches screen recordings and logs to each pull request as proof.",
@@ -23215,6 +23336,7 @@
           "Models can come from stagewise’s hosted inference service, your own API keys or subscriptions, or local models. Users can add their own skills as instruction files.",
           "The editor and agent harness are AGPL-3.0. Plans are free, $20 a month for individuals, and custom for enterprises, which can self-host the stagewise cloud and get SSO and SCIM."
         ],
+        "audience": null,
         "features": [
           "Lets AI agents read, write and edit code.",
           "Runs several agents in parallel.",
@@ -23423,6 +23545,7 @@
           "Customers decide where a human stops to approve the work, and every step is meant to be controlled, traceable and auditable. Code stays in the customer’s GitHub, and the agents use Anthropic Claude through Amazon Bedrock in the EU.",
           "Customers pay a monthly fee with a usage pool."
         ],
+        "audience": "Regulated enterprises and the public sector.",
         "features": [
           "Interviews stakeholders before building starts.",
           "Writes the specification, then plans and builds one initiative at a time.",
@@ -23609,6 +23732,7 @@
           "TraeCode runs on the user’s machine, and plans also list concurrent cloud tasks. Models include the TRAE Auto picker, third-party models, or the user’s own API key, and users can add MCP servers and custom agents.",
           "Plans run from free to $100 a month and are billed by token usage."
         ],
+        "audience": null,
         "features": [
           "Breaks down a request, writes the code and previews the result.",
           "Runs TraeCode on your machine, with concurrent cloud tasks on some plans.",
@@ -23799,6 +23923,7 @@
           "The agent plans and builds a change, tests it in a browser, has a model from another lab review it, and opens a pull request with a video of it working. It uses Claude, GPT, Gemini and open models, or the customer’s own keys, and lists built-in integrations.",
           "Pricing is based on server hours plus model tokens."
         ],
+        "audience": null,
         "features": [
           "Runs each session on a dedicated AWS server set up with your repos, databases and CI.",
           "Plans and builds a change, then tests it in a browser.",
@@ -23991,6 +24116,7 @@
           "Cloud agents run on Warp’s servers or, on Enterprise, on the customer’s own infrastructure. Models come from OpenAI, Anthropic and others, and some plans accept your own keys. Users can add MCP servers.",
           "The client is AGPL-3.0 licensed. Pricing is credit-based, with a free tier, paid plans from $20 a month, Business per seat and custom Enterprise."
         ],
+        "audience": null,
         "features": [
           "Built-in Warp Agent in an open-source terminal app.",
           "Also runs third-party agents such as Claude Code and Codex.",
@@ -24210,6 +24336,7 @@
           "xSquad places a squad of AI agents, covering product owner, engineering, QA and design roles, into a customer’s Slack channel and Git repository. The squad works through the backlog and opens pull requests for review, with a human developer with ten or more years of experience overseeing the work.",
           "The agents are Claude Code, Codex and other coding agents run by xSquad’s own harness. It targets startups and product teams building web apps in TypeScript, React and Next.js. Subscriptions start at $4,999 a month."
         ],
+        "audience": "Startups and product teams building web apps in TypeScript, React and Next.js.",
         "features": [
           "Squad of product owner, engineer, QA and designer agents.",
           "Joins your Slack channel and Git repository.",
@@ -24376,6 +24503,7 @@
           "YAGNI runs managed agentic software teams. Six named agents plan, build, review and test tickets in the customer’s GitHub, Jira and Linear and open pull requests, while a human approves plans and merges.",
           "Each team is sold at a flat monthly price that includes model costs. YAGNI was founded in 2026 in Denver."
         ],
+        "audience": null,
         "features": [
           "Six named agents plan, build, review and test tickets.",
           "Works in the customer's GitHub, Jira and Linear.",
@@ -24560,6 +24688,7 @@
           "Zed is an open-source code editor written in Rust that runs on your computer and supports collaborative editing. Its built-in agent edits files, navigates code and runs tools, and users review its changes before committing. It also hosts outside agents such as Claude Agent and Codex through the open Agent Client Protocol.",
           "Models come from Zed’s hosted service, the user’s own API keys or local models, and users can connect MCP servers. The editor and agent are mainly GPL-3.0 licensed. Plans are free with your own keys, $10 a month with $5 of tokens included, or $30 per seat for teams."
         ],
+        "audience": null,
         "features": [
           "Built-in agent edits files, navigates code and runs tools.",
           "Review agent changes before committing.",
@@ -24772,6 +24901,7 @@
           "Agents run on the developer’s machine in Zenflow, in VS Code or JetBrains, or in automated build pipelines, and enterprises can deploy in a private cloud or on-premises. Zenflow can also drive Claude Code, Codex and Gemini CLI.",
           "It uses OpenAI, Anthropic and Google models or the customer’s own keys, and supports custom MCP servers. Pricing is per user per month with credits, from $40 billed yearly."
         ],
+        "audience": null,
         "features": [
           "Plans, builds, tests and reviews code in parallel across repositories.",
           "Has a different model review each change, with quality gates.",
@@ -24978,6 +25108,7 @@
           "The site names React, Next.js and Expo, and says users own the downloadable code. Anything hosts web apps, with custom domains available, and mobile apps can be published to the App Store and Google Play.",
           "Building requires a paid plan, starting with Pro at $19 a month for 20,000 credits."
         ],
+        "audience": null,
         "features": [
           "Builds mobile and web apps from a chat.",
           "Adds a built-in database, login and backend.",
@@ -25160,6 +25291,7 @@
           "Each app runs on its own hosted virtual machine with a stack such as Node, PHP or Python and Postgres or MySQL. An AI agent, Gemini CLI or Codex, edits a real repository, and changes land in Git with GitHub integration and source download.",
           "Costs split into AI usage, hosting and template licenses, paid in credits worth $1 each. Pro is $20 a month, and users can bring their own AI keys."
         ],
+        "audience": "Startups and small businesses.",
         "features": [
           "Builds web apps and websites from a plain English description.",
           "Runs each app on its own hosted virtual machine.",
@@ -25340,6 +25472,7 @@
           "Base44 is an AI platform for building apps, websites and AI agents from plain-language descriptions, aimed at non-programmers from solo builders to teams. Examples include dashboards, booking systems, CRMs and community sites. Base44 is owned by Wix.",
           "Its agents write React and Deno code, and apps come with a database, logins, hosting and payments built in. Two-way GitHub sync, available on Builder and higher plans, exports the full source code, and Builder users can add up to 20 custom MCP servers to the build chat. Pricing runs on monthly message credits: a free plan with 25, then paid plans from $16 a month billed yearly."
         ],
+        "audience": "Non-programmers, from solo builders to teams.",
         "features": [
           "Builds dashboards, booking systems, CRMs and community sites.",
           "Database, logins, hosting and payments built in.",
@@ -25526,6 +25659,7 @@
           "The source can be exported or synced to GitHub, and Bilt Cloud provides sign-in, a database and file storage. Finished apps can be published to the App Store, Google Play or the web. Bilt also runs its own MCP server so external agents can drive it.",
           "Pricing is token based, with 3 million free tokens a month and a Professional plan at €25 a month."
         ],
+        "audience": "Founders and makers who do not code.",
         "features": [
           "Generates React Native apps for iOS and Android from a description.",
           "Previews apps on a phone while they are being built.",
@@ -25699,6 +25833,7 @@
           "The web Creator is free to start. A paid Pro plan lets your own coding agent, such as Claude Code, work with the engine’s source. AI usage is paid in sparks, Bitmagic’s credit unit.",
           "Bitmagic is currently in limited beta."
         ],
+        "audience": null,
         "features": [
           "Generates playable 3D browser games, including multiplayer, from a text prompt.",
           "Runs on its own web engine written in TypeScript with Three.js.",
@@ -25865,6 +26000,7 @@
           "Bitrig is a Mac app that builds native apps for Apple devices from prompts, aimed at people who find traditional native development too hard. It writes Swift inside full Xcode projects, which can be opened and exported at any time.",
           "Bitrig runs Claude Code, Codex or any Agent Client Protocol agent, and users can connect their own Claude or ChatGPT subscription and reuse their MCP servers. Finished apps upload to TestFlight and the App Store. Pro costs $25 a month."
         ],
+        "audience": null,
         "features": [
           "Writes Swift inside full Xcode projects you can open and export.",
           "Uses Claude Code, Codex or any ACP agent.",
@@ -26061,6 +26197,7 @@
           "Blink turns a description into a full-stack web or mobile app with a database, authentication, hosting and payments built in. Code can be exported and synced to GitHub.",
           "Blink is sold on credit-based plans."
         ],
+        "audience": null,
         "features": [
           "Builds full-stack web and mobile apps from a description.",
           "Includes database, auth, hosting and payments.",
@@ -26231,6 +26368,7 @@
           "Bloom is a mobile app that builds mobile apps. Users describe an app and get a native cross-platform app with a deployed backend that can be shared by link.",
           "Bloom is based in Zurich."
         ],
+        "audience": null,
         "features": [
           "Builds native cross-platform apps from a description, on a phone.",
           "Deploys a backend for each app.",
@@ -26396,6 +26534,7 @@
           "Bolt Cloud provides hosting on a bolt.host address, plus databases and logins. Users can add remote MCP servers as custom connectors.",
           "Pricing is based on tokens: a free plan, Pro at $25 a month, Teams at $30 per member per month and custom Enterprise. The original bolt.new codebase is open source under the MIT license but is no longer updated."
         ],
+        "audience": "Product managers, entrepreneurs, marketers, agencies and students.",
         "features": [
           "Builds websites, web apps and mobile apps from a chat prompt.",
           "Lets users own the code, connect GitHub or download a zip.",
@@ -26612,6 +26751,7 @@
           "Supported stacks include TanStack Start, Next.js and React Native with Expo for phone apps. Users can download the source code and mirror it to their own GitHub repository, and free apps publish to a buildra.page address. Buildra also runs its own MCP server, so outside agents such as Claude or ChatGPT can create and publish projects.",
           "The free plan includes 30 AI builds a month, and Pro is $25 a month for 100."
         ],
+        "audience": null,
         "features": [
           "Builds web apps and phone apps from plain English prompts.",
           "Shows a live preview while the agent builds.",
@@ -26792,6 +26932,7 @@
           "Choicely is an app platform whose AI App Builder turns a prompt into native iOS and Android apps. The builder was relaunched in June 2026 on top of the visual app platform Choicely has run since 2014.",
           "Customers include Eurovision Song Contest, Love Island (ITV Studios) and Miss Universe. Choicely is based in Helsinki."
         ],
+        "audience": null,
         "features": [
           "Generates native iOS and Android apps from chat.",
           "Runs on Choicely's app platform with a visual editor."
@@ -26955,6 +27096,7 @@
           "Its agents then build production code into your own GitHub repository and deploy it. Codalio can also work in the other direction, reading an existing repository and turning it into an editable PRD.",
           "The platform is hosted and offers a self-serve signup as well as demo requests."
         ],
+        "audience": "Founders and product teams without senior engineers.",
         "features": [
           "Writes a living PRD and technical spec from a product description.",
           "Builds production code into your own GitHub repository.",
@@ -27129,6 +27271,7 @@
           "CodeDesign.ai is an AI website builder for small businesses and agencies. Users describe a site in plain English, then edit it by chat or with a drag-and-drop editor.",
           "Sites can be hosted on a free subdomain or a custom domain, published to WordPress, or exported as HTML or React code. A free plan covers up to 3 projects, and paid monthly plans start at $9."
         ],
+        "audience": "Small businesses and agencies.",
         "features": [
           "Generates a website from a plain-English description.",
           "Edits by chat or by dragging and clicking.",
@@ -27291,6 +27434,7 @@
           "CodeWisp lets anyone build and publish browser games from plain-English prompts. It generates the code, structure and assets for 2D, 3D and multiplayer games.",
           "It has a free plan, Creator and Pro plans at $19 and $29 a month, and custom Enterprise plans."
         ],
+        "audience": "Anyone, no coding needed.",
         "features": [
           "Builds 2D, 3D and multiplayer browser games from prompts.",
           "Generates the game code, structure and assets.",
@@ -27450,6 +27594,7 @@
           "Deep Interactions is a collaborative AI builder for teams. It turns messy ideas, data and tools into working AI products, working inside Slack, Figma and GitHub.",
           "It also powers a shared context layer for the team."
         ],
+        "audience": "Teams.",
         "features": [
           "Turns ideas, data and tools into working AI products.",
           "Works inside Slack, Figma and GitHub.",
@@ -27606,6 +27751,7 @@
           "Mobile apps are built with Expo React Native and web apps with Vite or Astro. Paid plans export the code as a ZIP, and the Pro plan adds GitHub export and custom MCP servers. Apps can be published to the web, the App Store and Google Play.",
           "You can bring your own Claude, OpenAI or OpenRouter account or buy Draftbit credits. There is a free plan, with paid plans from $12 a month."
         ],
+        "audience": "Non-technical builders.",
         "features": [
           "Generates Expo React Native mobile apps and Vite or Astro web apps.",
           "Combines AI agents with a drag-and-drop visual editor.",
@@ -27800,6 +27946,7 @@
           "The site says users own clean, exportable code and names Next.js. Dyad connects to Supabase or Neon hosted databases, deploys to GitHub and Vercel, and can use MCP servers.",
           "The desktop app is Apache-2.0, with a source-available Pro folder. Paid plans add AI credits: Pro is $20 a month and Max is $79."
         ],
+        "audience": null,
         "features": [
           "Builds web apps from chat prompts on your own computer.",
           "Works with your own AI keys or local models, with no sign-up.",
@@ -28018,6 +28165,7 @@
           "Emergent builds web and mobile apps from plain-language prompts, including dashboards, online stores and internal business tools. A team of AI agents designs, codes, tests and deploys full-stack apps for people who do not write code.",
           "It generates React, FastAPI and MongoDB code, with mobile apps in Expo, and says users own the code, which syncs to GitHub. Apps are hosted on Emergent, or in a customer’s own cloud on the Enterprise plan. An MCP connector lets assistants drive Emergent. Pricing uses monthly credits: free with 10, paid plans from $17 a month billed annually."
         ],
+        "audience": "Beginners and business teams.",
         "features": [
           "Generates React front ends, FastAPI back ends and MongoDB databases.",
           "Builds mobile apps with Expo.",
@@ -28222,6 +28370,7 @@
           "Fastshot is a multi-agent mobile app builder. Users chat to design, build and publish native iOS and Android apps built on Expo and React Native, with a Supabase backend and auth.",
           "Fastshot is sold on credit-based plans and is based in Thessaloniki, Greece."
         ],
+        "audience": null,
         "features": [
           "Designs, builds and publishes native iOS and Android apps from chat.",
           "Builds on Expo and React Native.",
@@ -28390,6 +28539,7 @@
         "overview": [
           "GrowApps is a prompt-to-app builder that generates Flutter apps on Firebase. Builders can connect their own Stripe and PostHog accounts."
         ],
+        "audience": null,
         "features": [
           "Generates Flutter apps from prompts.",
           "Uses Firebase and connects to your own Stripe and PostHog accounts."
@@ -28543,6 +28693,7 @@
           "The site says it is powered by Claude Code. Users can attach MCP servers and CLI tools themselves.",
           "Plans give monthly credits, from free to $200 a month, with no API keys needed."
         ],
+        "audience": null,
         "features": [
           "Gives each user a private cloud computer where agents work.",
           "Handles research, documents, images, video, slides and automations.",
@@ -28721,6 +28872,7 @@
           "Henosia is a platform where non-coders describe a need and Henosia builds a production-ready internal business app with AI. It is positioned as a governance layer for the apps a company builds with AI.",
           "Data is hosted in Germany and AI processing happens in the EU. Henosia was founded in 2021 in Aalborg, Denmark."
         ],
+        "audience": "Non-coders in business teams.",
         "features": [
           "Builds internal business apps from a described need.",
           "Hosts data in Germany and processes AI in the EU.",
@@ -28889,6 +29041,7 @@
           "Imagine.bo turns a plain-English idea into a deployed full-stack web app. Engineers can review the generated app on demand when a project needs a human check.",
           "Pricing is outcome-based, with paid plans starting at $5 a month. Imagine.bo is operated by SynergyLabs in Gurugram, India."
         ],
+        "audience": null,
         "features": [
           "Builds and deploys full-stack web apps from a plain-English description.",
           "Adds human engineering review on demand.",
@@ -29051,6 +29204,7 @@
           "Ipsion runs crews of its own AI agents that take a plain-language brief from a founder and turn it into a live, deployed product, such as a website, voice agent, CRM or scheduler, then keep running and improving it.",
           "The agents learn from every correction, and a separate verify step tests each build before it ships. Ipsion is built for solo founders and one-person companies with no engineering team, and is currently in alpha."
         ],
+        "audience": "Solo founders and one-person companies with no engineering team.",
         "features": [
           "Turns a plain-language brief into a live, deployed product.",
           "Builds websites, voice agents, CRMs and schedulers.",
@@ -29234,6 +29388,7 @@
           "IQX Studio is a browser-based AI development workspace. An agent builds full-stack web and Expo mobile apps, with editable code, a visual canvas and publishing in the same place.",
           "It is in beta, with free credits and paid plans. IQX Studio is run from Karlstad, Sweden."
         ],
+        "audience": null,
         "features": [
           "Builds full-stack web and Expo mobile apps with an agent.",
           "Gives access to editable code and a visual canvas.",
@@ -29404,6 +29559,7 @@
           "Jenz is an AI back office for online stores and retailers on Shopify or WooCommerce. Its agent connects to the store and its ads, email, support and finance tools, answers questions across them and does recurring back-office work, asking for approval before anything spends money or reaches a customer.",
           "It also builds dashboards and small apps on the store’s live data from a plain-language description. Each task runs in a sandbox, and teams reach Jenz in Slack, Teams, email, iMessage or WhatsApp. Jenz launched publicly in October 2026."
         ],
+        "audience": "Online stores and retailers.",
         "features": [
           "Connects to Shopify or WooCommerce stores and their ads, email, support and finance tools.",
           "Does recurring back-office work and asks for approval before spending money or contacting customers.",
@@ -29566,6 +29722,7 @@
           "It produces real code that syncs both ways with GitHub or GitLab, and paid plans can download it. Older projects use React and Vite, newer ones TanStack Start. Lovable hosts the apps and provides the backend, and users can add custom remote MCP servers on every plan.",
           "One credit balance pays for building, hosting and AI features, with no per-seat fees."
         ],
+        "audience": "Founders, product teams, agencies and enterprises.",
         "features": [
           "Builds business tools, dashboards, online stores, marketplaces, landing pages and games from chat.",
           "Syncs code both ways with GitHub or GitLab.",
@@ -29754,6 +29911,7 @@
           "Luo hosts everything it builds and does not expose a code view or export. Alongside the builder, it includes a knowledge base and an assistant with a browser agent.",
           "Paid plans range from €20 to €450 a month for five users, and Luo covers AI usage during its beta."
         ],
+        "audience": "Business teams.",
         "features": [
           "Builds pages, data tables, dashboards and forms from a chat description.",
           "Runs scheduled and triggered tasks.",
@@ -29925,6 +30083,7 @@
           "Designs are hosted by Magic Patterns and can be published to a URL or custom domain. Code can be downloaded, synced with GitHub, or pulled into Cursor and Claude Code through the Magic Patterns MCP server on paid plans. Users can also add their own MCP servers as connectors.",
           "Plans are sold per seat with monthly credits."
         ],
+        "audience": "Product managers, designers and founders.",
         "features": [
           "Generates multi-screen web prototypes in React and Tailwind CSS.",
           "Publishes designs to a URL or custom domain.",
@@ -30106,6 +30265,7 @@
           "It also includes a web app builder for full-stack apps with a backend, database and logins. The code can be downloaded or synced to GitHub, and apps run on Google Cloud Run. Users can add custom MCP servers.",
           "Building uses credits, while hosting is billed by usage. Plans are available for individuals and teams."
         ],
+        "audience": null,
         "features": [
           "Plans and works toward a plain-language goal on its own cloud computer with web access.",
           "Produces research, slides, files and more.",
@@ -30285,6 +30445,7 @@
           "Meku builds full-stack web apps and websites from chat prompts, aimed at developers and indie hackers. Projects are React and Tailwind code that can be exported to GitHub or downloaded as a ZIP, and apps connect to Supabase for their database.",
           "Apps are hosted on meku.app addresses or custom domains, or deployed to Vercel or Netlify. Users choose among Gemini, Claude, GPT and GLM models. AI use is metered in credits, where one credit equals 1,000 AI tokens, and paid plans start at $12 a month."
         ],
+        "audience": "Developers and indie hackers.",
         "features": [
           "Generates React and Tailwind projects.",
           "Exports code to GitHub or as a ZIP.",
@@ -30451,6 +30612,7 @@
           "MetaGPT is DeepWisdom’s open-source framework, released under the MIT license, in which AI agents take on roles such as engineer and product manager. The company’s commercial product built on that work is Atoms, formerly called MGX or MetaGPT X.",
           "Atoms is a chat-based builder where a team of AI agents plans and builds websites and web apps, such as SaaS tools, internal tools and e-commerce sites. Users can export the code or sync it to GitHub, and Atoms Cloud adds login, a database, payments and hosting. Plans use credits: Free, Pro from $20 a month and Max from $100 a month."
         ],
+        "audience": null,
         "features": [
           "Team of AI agents including product manager, architect and engineer roles.",
           "Builds websites, SaaS tools, internal tools and e-commerce sites from chat.",
@@ -30660,6 +30822,7 @@
           "Apps are built on the open-source Modelence framework (Apache-2.0), and users can inspect and edit the TypeScript, React and MongoDB code. The AI app builder itself is closed, and apps deploy to Modelence Cloud.",
           "Plans include Free, Starter at $20 a month and Pro at $100, each with AI usage included; extra use is billed at Anthropic’s rates."
         ],
+        "audience": null,
         "features": [
           "Generates full-stack web apps from a plain-English description.",
           "Includes login, database and monitoring.",
@@ -30854,6 +31017,7 @@
         "overview": [
           "Newly is an app builder that turns prompts into native apps built on React Native and Expo."
         ],
+        "audience": null,
         "features": [
           "Generates native apps from prompts.",
           "Builds on React Native and Expo."
@@ -31007,6 +31171,7 @@
           "Onlook is an open-source visual design tool that edits a real React and Next.js codebase. Users change layouts on a canvas or ask an AI chat to change the code, and edits are written back to the codebase. It is aimed at product and design teams building prototypes and websites.",
           "Code can be exported, pushed to GitHub or hosted at a link. The editor and AI chat are open source under Apache-2.0 and free to self-host, with self-hosters supplying their own OpenRouter key. The hosted cloud version, with SSO, audit logs, branching and templates, is in closed beta with custom team pricing."
         ],
+        "audience": "Product and design teams.",
         "features": [
           "Edit layouts on a canvas, with changes written back to the code.",
           "AI chat builds from a prompt or an imported Next.js app.",
@@ -31214,6 +31379,7 @@
           "You give it a company idea, and a fleet of agents (a CEO/planner, an engineer, a researcher and a chat cofounder) plans a backlog, then builds and deploys web apps for that company on a daily loop, using GitHub, Render and Neon.",
           "The project is free and available on GitHub; there is no paid version of the platform itself."
         ],
+        "audience": null,
         "features": [
           "Takes a company idea as input.",
           "Uses CEO/planner, engineer, researcher and chat cofounder agents.",
@@ -31410,6 +31576,7 @@
           "The generated code can be downloaded or synced to GitHub, and the docs say Polymet can also add a database and server functions. Published prototypes get shareable links and can use custom domains. An MCP server lets outside agents drive the product.",
           "Usage runs on credits, with plan prices shown inside the app."
         ],
+        "audience": null,
         "features": [
           "Generates page designs and clickable prototypes from plain-English descriptions.",
           "Imports Figma files and screenshots as a starting point.",
@@ -31584,6 +31751,7 @@
           "Primio builds native iOS, Android and web apps from a prompt. It produces a full Flutter and Dart project, runs cloud builds with a live preview and handles store submission.",
           "Primio is sold as a paid subscription and is based in Warsaw."
         ],
+        "audience": null,
         "features": [
           "Generates a full Flutter and Dart project from a prompt.",
           "Targets iOS, Android and the web.",
@@ -31761,6 +31929,7 @@
           "Generated projects can be edited, connected to Git or downloaded, and users can add MCP servers to the builder agent. Apps deploy to Reflex Cloud, a company’s own AWS, Google Cloud or Azure account, or its own servers.",
           "The free plan includes 150 AI credits a month and one hosted app. Pro plans range from $25 to $200 a month by usage, and Enterprise is on request."
         ],
+        "audience": null,
         "features": [
           "Builds full-stack web apps in Python without writing JavaScript.",
           "Turns a prompt into a standard Reflex project with Reflex Build.",
@@ -31977,6 +32146,7 @@
           "The agent writes code inside a Replit project, which can be pushed to GitHub or downloaded as a zip. Apps are published on Replit’s cloud, hosted in the United States by default, with a single-tenant option for enterprises. Users can add custom MCP servers by URL.",
           "Paid plans include monthly credits that cover the agent, hosting and databases."
         ],
+        "audience": "People who do not code and developers.",
         "features": [
           "Builds web apps, mobile apps, data dashboards, AI tools, games and online shops from plain language.",
           "Writes code inside a Replit project that can be pushed to GitHub or downloaded.",
@@ -32166,6 +32336,7 @@
           "Retool is a platform for internal tools, and its AI app builder creates them from a prompt. The builder writes React and TypeScript, can use npm packages, and works against a company’s own databases. Users can view and edit the code, clone apps locally and push changes back with the Retool CLI and Git source control.",
           "Apps run on Retool’s cloud or on the customer’s own servers. Plans are priced per user per month and include AI credits, and enterprise customers can use their own AI keys. Retool’s AI agents are billed by hours worked and can be connected to MCP servers."
         ],
+        "audience": null,
         "features": [
           "Generates internal tools from a prompt.",
           "Writes React and TypeScript against a company's own databases.",
@@ -32354,6 +32525,7 @@
           "The Riff agent plans tasks, edits code, runs tests and deploys from a single workspace. Apps have a React frontend and a Python backend, and the workspace includes a code editor, npm and pip packages and a live preview.",
           "An IT Control Plane governs everything built on Riff, with SSO, named actions per agent, per-system switches and EU inference."
         ],
+        "audience": "Procurement and operations teams at companies running ERP systems.",
         "features": [
           "Agent plans tasks, edits code, runs tests and deploys from one workspace.",
           "Generates a React frontend with a Python backend.",
@@ -32535,6 +32707,7 @@
           "Rocket, formerly DhiWise, builds web apps, websites, landing pages and online stores from prompts, plus Flutter mobile apps for iOS and Android. It also runs market research and competitor tracking.",
           "Web apps use Next.js. Code can be downloaded or synced two ways with GitHub, and any REST API can be imported. Apps launch on Rocket’s hosting or a custom domain. Pricing is credit-based: 20 free credits once, then plans from $25 to $250 a month, with no per-seat fees."
         ],
+        "audience": "Solo founders, product and engineering teams, and consultants.",
         "features": [
           "Builds web apps with Next.js.",
           "Builds Flutter mobile apps for iOS and Android.",
@@ -32713,6 +32886,7 @@
           "Rork turns chat prompts into iPhone, Android and web apps, aimed at people who do not write code. iPhone apps are written in Swift, Android apps in Kotlin and web apps in React, and the code can be exported to GitHub.",
           "Rork handles App Store and Google Play submission and hosts web apps on rork.app addresses. The free plan only designs apps; building starts at $20 a month, paid through monthly credits."
         ],
+        "audience": null,
         "features": [
           "Writes iPhone apps in Swift and Android apps in Kotlin.",
           "Builds web apps in React.",
@@ -32886,6 +33060,7 @@
           "Games run on Three.js, in 3D, 2D or voxel styles, and the code is plain JavaScript you can edit. Rosebud hosts published games at a shareable link, and downloading the code requires a higher paid plan.",
           "It is free to start, and paid plans give monthly credits."
         ],
+        "audience": null,
         "features": [
           "Turns a text prompt into a playable game.",
           "Builds games on Three.js in 3D, 2D or voxel styles.",
@@ -33049,6 +33224,7 @@
           "Sfactory turns a plain-language description into finished work: blog posts, social media posts, essays and articles, as well as websites and web apps ready to deploy.",
           "Each project runs through the same draft-to-final workflow, with chats, files and workflows kept together. The current focus is on high-quality AI writing, with websites and web apps generated from the same description. Sfactory is a solo project and is looking for beta testers."
         ],
+        "audience": null,
         "features": [
           "Produces blog posts, social media posts, essays and articles from a description.",
           "Builds websites and web apps ready to deploy.",
@@ -33211,6 +33387,7 @@
           "Apps use Next.js and a hosted Supabase database, and you can choose from 12 or more AI models. Every project lives in a GitHub repository you own and deploys to Vercel in one click.",
           "Pricing combines a membership with pay-as-you-go AI credits."
         ],
+        "audience": null,
         "features": [
           "Asks follow-up questions and writes a build plan before coding.",
           "Builds apps with Next.js and a hosted Supabase database.",
@@ -33373,6 +33550,7 @@
           "The Vibe Coding block writes React code that users can edit. Softr’s MCP server lets a customer’s own Claude build apps without using Softr’s AI credits.",
           "Plans run from free to $329 a month, with monthly AI credits."
         ],
+        "audience": "Business teams without developers.",
         "features": [
           "Sets up the database, pages, permissions and logic from a description.",
           "Builds client portals, CRMs and intranets.",
@@ -33560,6 +33738,7 @@
           "Its main use is building and running full-stack web apps on Node.js, React and PostgreSQL; the user owns the code and can export it. The agents also run workflows such as lead research, sales demos, product evals and production bug fixes, and can call in Codex or Claude Code as helpers.",
           "Plans cost $40, $160 and $640 a month, and the full payment becomes a balance for AI usage, machines and purchases. Solid was formerly known as Codapt."
         ],
+        "audience": null,
         "features": [
           "Builds and runs full-stack web apps with Node.js, React and PostgreSQL.",
           "Lets users own and export the generated code.",
@@ -33732,6 +33911,7 @@
           "You own your games, with no royalties. Hosted Summer AI has a free tier and a $20 a month Pro plan.",
           "Its AI connection tools (an MCP server, CLI and skills) are open source and let agents such as Claude Code, Cursor and Codex operate the engine."
         ],
+        "audience": null,
         "features": [
           "Drafts 2D and 3D scenes and GDScript from plain-English descriptions.",
           "Runs on macOS and Windows.",
@@ -33905,6 +34085,7 @@
         "overview": [
           "Superapp is a prompt-to-app builder for native iOS apps. It generates Swift and SwiftUI code and publishes the result to the App Store."
         ],
+        "audience": null,
         "features": [
           "Generates native iOS apps in Swift and SwiftUI from prompts.",
           "Publishes apps to the App Store."
@@ -34065,6 +34246,7 @@
           "Apps are React and TypeScript code that can be edited in an IDE and connected to Git for pull request workflows, and the site says customers own the code. Existing apps can be imported from Lovable, Replit and v0. Apps run in Superblocks’ cloud or in the customer’s own cloud.",
           "The Teams plan starts at $100 a month with 100 AI usage units, and Enterprise pricing is custom."
         ],
+        "audience": null,
         "features": [
           "Builds internal apps from prompts with an AI agent called Clark.",
           "Connects to data from Postgres, Salesforce and similar systems.",
@@ -34249,6 +34431,7 @@
           "Temper’s AI agents build software integrations for supply chain companies, connecting ERP, warehouse, transport and EDI systems. A non-technical user describes the integration in plain English, and the agents write the code, test it, deploy it and keep it running in production, fixing it when something breaks.",
           "Integrations run on Temper’s own hosted runtime. Customers include freight brokers, forwarders, shippers, carriers, 3PLs and logistics software vendors. The company was formerly known as Unnbound."
         ],
+        "audience": "Freight brokers, forwarders, shippers, carriers, 3PLs and logistics software vendors.",
         "features": [
           "Builds integrations from a plain-English description.",
           "Writes, tests and deploys the integration code.",
@@ -34407,6 +34590,7 @@
           "Thunkable is an AI and no-code builder for native iOS and Android apps. A prompt generates screens, layout and logic, and users keep refining the app with AI, a visual editor or a code editor before publishing to the app stores.",
           "It grew out of MIT App Inventor. Plans start free with 2,000 AI tokens, then Accelerator at $19 and Builder at $59, with Advanced, Enterprise and Education plans above that."
         ],
+        "audience": "Non-coders, educators and consumer creators.",
         "features": [
           "Generates screens, layout and logic from a prompt.",
           "Lets users refine apps with AI, a visual editor or a code editor.",
@@ -34577,6 +34761,7 @@
           "The same builder is available through an API and an MCP server, so other AI agents and white-label builders can build apps with it. The client app is open source under the MIT license, while the coding agent, sandboxes, hosting and database run through Totalum’s paid API.",
           "There is a free plan, with paid plans from €29 to €299 or more a month. API usage is billed at $0.07 per credit."
         ],
+        "audience": null,
         "features": [
           "Turns a prompt into a full-stack Next.js app.",
           "Includes a database, authentication, hosting and an admin panel.",
@@ -34786,6 +34971,7 @@
           "UI Bakery is a platform for internal tools such as admin panels and dashboards, connected to a company’s databases and APIs. Its AI agent turns a text description into a working web app, and users can export the React code and edit it.",
           "Apps deploy in UI Bakery’s cloud or run self-hosted on the customer’s own servers, where customers can use their own AI keys. UI Bakery works with MCP in both directions. Pricing is per developer per month, with AI usage credits included on paid plans."
         ],
+        "audience": null,
         "features": [
           "Builds admin panels, dashboards and other internal tools.",
           "Turns a text description into a working web app.",
@@ -34974,6 +35160,7 @@
           "v0 is Vercel’s AI app builder. You describe what you want and its agent builds web apps, dashboards, online stores and AI apps, planning tasks and connecting to databases along the way.",
           "It writes code in Next.js, React and Tailwind, can sync that code to GitHub, and puts apps live on Vercel’s hosting. Users can add MCP servers in v0 chats. Pricing runs on monthly credits: a free plan with $5 of monthly credit, then paid plans at $30 or $100 per user per month."
         ],
+        "audience": "Product managers, designers, engineers and founders.",
         "features": [
           "Generates Next.js, React and Tailwind code.",
           "Syncs generated code to GitHub.",
@@ -35153,6 +35340,7 @@
           "Apps are built with Next.js and Postgres, and the site says users own the full code, which syncs to GitHub. AI use is included, so no keys are needed, and apps publish to a Velra address or a custom domain.",
           "Starter is $25 a month for one app, Pro is $79 for up to 5 apps, and a $399 one-time deal covers 15."
         ],
+        "audience": "Non-technical founders who want to charge customers.",
         "features": [
           "Generates a web app with login, a database and Stripe payments.",
           "Produces Next.js and Postgres code that syncs to GitHub.",
@@ -35315,6 +35503,7 @@
           "Vibecode builds mobile and web apps from prompts, either on an iPhone or in a browser, for people who do not code. Its default agent is Claude Code, and apps use React Native and Expo for iOS and Android.",
           "Apps can be shared by link, hosted on vibecode.run, or sent to the App Store. Source code download starts on the $50 a month plan, and AI is billed at wholesale, with $1 in credits buying $1 of AI usage."
         ],
+        "audience": null,
         "features": [
           "Builds apps from prompts on an iPhone or in a browser.",
           "Uses Claude Code as its default agent.",
@@ -35489,6 +35678,7 @@
           "Vibely is an AI app builder for full-stack React and TypeScript web apps and native iOS and Android apps built with Expo. It integrates Supabase, syncs code to GitHub so customers own it, and offers an MCP server with 52 tools.",
           "It has Free, Lite, Pro and Business plans. Vibely is operated by Mana Intelligence Private Limited in India."
         ],
+        "audience": null,
         "features": [
           "Builds full-stack React and TypeScript web apps.",
           "Builds native iOS and Android apps with Expo.",
@@ -35670,6 +35860,7 @@
           "Apps are full-stack Next.js 15 projects with their own Postgres database and Git sync, aimed at dashboards and admin panels. They deploy in one click to a vybe.build address that only the company’s team can open.",
           "Pricing is credit-based and starts at $50 a month, and customers can bring their own AI keys."
         ],
+        "audience": null,
         "features": [
           "Builds internal tools such as dashboards and admin panels from a text description.",
           "Generates full-stack Next.js 15 apps with their own Postgres database.",
@@ -35845,6 +36036,7 @@
           "It runs in the cloud or on Workshop Desktop, which also supports custom MCP servers and local open-source models with no API cost. Plans include AI credits through managed model connectors, and customers can bring their own Anthropic or OpenAI keys.",
           "Workshop has a free tier, a Build plan at $20 a month, a Max plan at $200 a month and custom Enterprise plans. Its maker, Rayline, also offers ARC, a usage-priced model router for other coding agents."
         ],
+        "audience": "Builders who don't code.",
         "features": [
           "Builds websites, full-stack apps, dashboards, internal tools and mobile apps from a prompt.",
           "Writes real source code, including React, Streamlit, Expo, Swift and Kotlin.",
@@ -36053,6 +36245,7 @@
           "x1 is a guided app studio that turns an idea into an iPhone app without coding. It plans and designs the app, builds it in milestones with QA checks, then helps prepare the App Store listing and submission.",
           "Apps are built in React Native and can be previewed in Expo Go or shared through TestFlight. Paid plans export the source as a ZIP. Usage runs on credits, with 100 free credits to start."
         ],
+        "audience": null,
         "features": [
           "Plans and designs the app before building it.",
           "Builds in milestones with QA checks.",
@@ -36225,6 +36418,7 @@
           "The output runs on enterprise data in place, across engines such as Spark, Trino, Kafka, Snowflake and Databricks.",
           "xFactory is a commercial enterprise product that runs only on the paid xLake platform; no price is published."
         ],
+        "audience": null,
         "features": [
           "Builds, tests and deploys AI agents, apps and analytics from plain business requests.",
           "Produces governed output that runs on enterprise data in place.",
@@ -36399,6 +36593,7 @@
           "Generated projects are HTML, CSS and JavaScript. Anyone can view the code, while editing and downloading it require a paid plan. One click publishes a project to a youware.app address, and paid plans add a built-in database. Tools come from a curated MCP Market plus GitHub and Notion connections.",
           "AI use runs on credits, with a free plan and a Pro plan at $20 a month."
         ],
+        "audience": "People who do not code.",
         "features": [
           "Builds web apps, websites, dashboards, internal tools and games from chat.",
           "Generates HTML, CSS and JavaScript files.",
@@ -36587,6 +36782,7 @@
           "Cline is an open-source agentic coding assistant. It edits files, runs commands and works in the user’s own repository, with Plan and Act modes and MCP tooling. It is available for VS Code and JetBrains, as a CLI, as an SDK and as a desktop app in beta.",
           "The CLI, VS Code extension, desktop app and SDK are open source under the Apache-2.0 license. The client is free, with pay-per-use inference through the Cline provider, or users can bring their own keys. An Enterprise tier adds SSO, SCIM, audit logs, RBAC, an SLA and dedicated support."
         ],
+        "audience": null,
         "features": [
           "Edits files, runs commands and works in the user's own repository.",
           "Offers Plan and Act modes.",
@@ -36808,6 +37004,7 @@
           "Conductor is a Mac app for running a team of coding agents in parallel. It runs Claude Code, Codex, Cursor and OpenCode agents side by side, each in its own isolated git workspace, with diff review and pull request creation built in.",
           "Conductor also offers cloud workspaces in isolated microVMs with multiplayer review, a Conductor API and a hosted MCP server. It has no agent of its own; users bring their own subscriptions and keys."
         ],
+        "audience": null,
         "features": [
           "Runs Claude Code, Codex, Cursor and OpenCode agents in parallel.",
           "Gives each agent an isolated git workspace.",
@@ -36998,6 +37195,7 @@
           "Factory Factory is a workspace environment for running many Claude Code and Codex sessions in parallel, closer to a session manager than a full factory.",
           "The project is fully open source under the MIT license. The site shows no pricing, and a standalone app is listed as coming soon."
         ],
+        "audience": null,
         "features": [
           "Runs many Claude Code and Codex sessions in parallel.",
           "Provides a workspace environment for managing those sessions."
@@ -37184,6 +37382,7 @@
           "Agents run on the AI plan you already pay for, such as Claude or Codex, and Fredrin keeps repository memory files that agents read before starting work.",
           "Fredrin has a free tier, a Pro plan at $20 a month, a Team plan at $29 per seat a month and custom Enterprise pricing."
         ],
+        "audience": null,
         "features": [
           "Gives each Kanban ticket its own branch, git worktree and agent session.",
           "Runs many coding agents in parallel and lets you review their diffs.",
@@ -37372,6 +37571,7 @@
           "Helmor is an open-source local workbench for working with coding agents. Each agent runs in its own Git worktree and moves through plan, run, review, test, merge and ship steps.",
           "The app is free and fully open source under the Apache-2.0 license. Users pay their own model providers directly; there is no hosted version or pricing page."
         ],
+        "audience": null,
         "features": [
           "Each agent runs in its own Git worktree.",
           "Covers plan, run, review, test, merge and ship steps.",
@@ -37563,6 +37763,7 @@
           "Moi is a local workspace where agents build user interfaces, with several agents running side by side.",
           "It is source-available under the Elastic License 2.0, which restricts offering it as a managed service. There is no pricing or hosted plan."
         ],
+        "audience": null,
         "features": [
           "Runs several agents side by side.",
           "Agents build user interfaces in the workspace.",
@@ -37750,6 +37951,7 @@
           "Superset is an IDE for running many CLI coding agents at once. It can launch and manage more than 100 agents in parallel, giving each one its own isolated worktree so their changes do not collide.",
           "All of its code is public under the Elastic License 2.0, a source-available license rather than an open-source one. The company describes its direction as building a self-driving software factory."
         ],
+        "audience": null,
         "features": [
           "Launches and manages 100+ CLI coding agents in parallel.",
           "Runs each agent in an isolated git worktree."
@@ -37932,6 +38134,7 @@
           "Around the agents, Tempo adds issues, product requirement documents and a design canvas, all of which write to the real codebase. Background agents can also be started from Slack, GitHub or on a schedule.",
           "Tempo began as a web-based prompt-to-React builder before moving to this desktop workspace in 2026. Tempo Inference credits are available as an optional alternative to bringing your own subscription."
         ],
+        "audience": "Product teams.",
         "features": [
           "Runs Claude Code, Codex or opencode in isolated git worktrees.",
           "Provides issues, PRDs and a design canvas that write to the real codebase.",
@@ -38117,6 +38320,7 @@
           "Xirp is a macOS desktop app built inside Spotify that runs Claude Code, Codex, Gemini CLI, Pi and Cursor sessions in parallel, each in its own git worktree, with context carried across harnesses. It includes a marketplace for skills, rules, plugins and MCP configs.",
           "Spotify now offers Xirp as a free beta. It works best with Spotify Portal, the paid hosted Backstage product, which gives agents organization context through MCP."
         ],
+        "audience": null,
         "features": [
           "Runs Claude Code, Codex, Gemini CLI, Pi and Cursor sessions in parallel.",
           "Gives each session its own git worktree.",
@@ -38304,6 +38508,7 @@
           "Actual offers an Architecture Agent and a Management Agent. The Architecture Agent mines a team’s code, docs and tickets into architecture decision records (ADRs), syncs them into AGENTS.md and CLAUDE.md, serves them to coding agents through an Advisor MCP, and reviews every pull request against them. The Management Agent handles engineering progress reporting.",
           "Pricing is per developer per month: Starter at $5, Teams at $15 and a custom Enterprise tier, with free use for open-source repositories. Actual also sells a six-week Software Factory Pilot for $60,000."
         ],
+        "audience": null,
         "features": [
           "Mines code, docs and tickets into architecture decision records.",
           "Syncs decisions into AGENTS.md and CLAUDE.md.",
@@ -38480,6 +38685,7 @@
           "Baz Planner sits in front of Claude Code, Codex and Cursor and reviews and rewrites coding plans before code is written. Baz also serves its own MCP server and ships plugins for those agents. The open-source baz-cli (AGPL-3.0) can run AI code reviews on its own.",
           "The platform costs $30 per active developer a month plus usage credits at $0.01 each, with a 14-day trial; Enterprise adds VPC deployment and SSO."
         ],
+        "audience": null,
         "features": [
           "AI review agents for code, security and specs.",
           "AI SRE agent that opens fix pull requests.",
@@ -38698,6 +38904,7 @@
           "ByteBell provides cross-repository code review built on a code graph, running inside the customer’s own network.",
           "Plans are priced by the number of repositories: Growth at $1,200 a month for 25 repositories, Scale at $5,000 a month for 200, and Enterprise at $10,000 a month for 1,000, with bring-your-own-key and air-gapped options."
         ],
+        "audience": null,
         "features": [
           "Reviews code across repositories.",
           "Builds reviews on a code graph.",
@@ -38869,6 +39076,7 @@
           "CodeBoarding turns codebases and pull requests into interactive architecture maps, combining static analysis with LLM agents, so people can review what agent-written changes do to the system.",
           "The analysis engine and CLI are open source under the MIT license. A GitHub Action, a VS Code extension and a web platform with pull request review are available alongside them."
         ],
+        "audience": null,
         "features": [
           "Generates interactive architecture maps from static analysis and LLM agents.",
           "Shows the system-level impact of pull requests.",
@@ -39052,6 +39260,7 @@
           "CodeRabbit is an AI code review agent for pull requests. It works with the context of the repository a change belongs to, so reviews take the surrounding codebase into account rather than only the lines in the diff.",
           "It is built to fit into existing pull request and development workflows as an automated reviewer."
         ],
+        "audience": null,
         "features": [
           "Reviews pull requests with an AI agent.",
           "Works with repository context in development workflows."
@@ -39208,6 +39417,7 @@
           "cubic is an AI code review agent for complex codebases. It reviews GitHub pull requests with the whole repository in view, posting inline comments and summaries and offering one-click fix commits.",
           "Background agents also scan entire repositories overnight and open fixes. cubic provides its own MCP server for other coding agents and is priced per seat."
         ],
+        "audience": null,
         "features": [
           "Reviews GitHub pull requests with context from the whole repository.",
           "Posts inline comments and summaries.",
@@ -39379,6 +39589,7 @@
           "Graphite Agent, formerly called Diamond, is the AI code reviewer in Graphite’s pull request platform. It leaves inline feedback and suggested fixes on pull requests, on top of Graphite’s stacked PRs, merge queue and PR inbox.",
           "Graphite now sells this as Graphite Chat and AI Reviews, with AI reviews included in the per-seat plan. Graphite is owned by Cursor and says it continues as an independent product."
         ],
+        "audience": null,
         "features": [
           "Leaves inline feedback on pull requests.",
           "Suggests fixes alongside its review comments.",
@@ -39541,6 +39752,7 @@
           "Greptile is an AI code review and codebase intelligence platform. It builds a graph index of a repository and uses a swarm of review agents to review pull requests, leaving comments and suggested fixes. It can also answer questions about the codebase, and a test-writing agent called TREX is in early access.",
           "Organization admins can connect context sources such as Jira, Notion and Google Docs. Greptile also offers its own MCP server and plugins for Claude Code, Cursor and Codex. The cloud plan is $30 per seat with credits, and self-hosted and air-gapped installs can use the customer’s own LLM providers."
         ],
+        "audience": null,
         "features": [
           "Reviews pull requests with a graph index of the repository.",
           "Uses a swarm of review agents.",
@@ -39731,6 +39943,7 @@
           "LinearB is an engineering productivity platform that helps engineering leaders measure delivery and see whether AI coding tools improve throughput. It runs its own AI code reviewer on every pull request, whether the code was written by people or agents.",
           "gitStream, its rules engine, routes reviews and auto-approves low-risk changes, including Dependabot minor and patch version bumps. LinearB works with GitHub, GitLab, Bitbucket and Azure DevOps and has an MCP server for engineering data. It is a SaaS product, with on-prem agents on the Enterprise tier, priced at $29 or $59 per contributor per month."
         ],
+        "audience": "Engineering leaders and developer experience teams.",
         "features": [
           "Measures delivery and whether AI coding tools improve throughput.",
           "AI code reviewer runs on every pull request.",
@@ -39917,6 +40130,7 @@
           "Qodo Gen is an AI coding and testing agent platform from Qodo. Rather than only generating code, it centers on code quality: tests, code reviews and the developer workflows around them.",
           "It brings coding and testing agents together in one platform for teams that want quality checks alongside AI-assisted development."
         ],
+        "audience": null,
         "features": [
           "Combines AI coding and testing agents.",
           "Focuses on code quality, tests and code reviews.",
@@ -40076,6 +40290,7 @@
           "Aiven is a managed data platform for open-source technologies such as PostgreSQL and Kafka. It also hosts AI agents through Aiven Managed Agents and Aiven Runtime.",
           "Managed data services start at $5 a month for PostgreSQL. Aiven is a data platform with agent hosting rather than a software factory."
         ],
+        "audience": null,
         "features": [
           "Offers managed open-source data services such as PostgreSQL and Kafka.",
           "Hosts AI agents through Aiven Managed Agents.",
@@ -40219,6 +40434,7 @@
           "Caveman sits in the request path of coding agents such as Claude Code, Codex, OpenCode and more than 30 others, and reduces token use by shortening replies, compressing context and choosing the model per turn.",
           "The skill, local proxy and the trim-1 context-trimming model are open source under Apache-2.0, and the local CLI and proxy are free. Caveman Cloud is a hosted paid layer that prices every agent run and tests cheaper models, with a free plan for one person, a Team plan at $300 a month and custom Enterprise plans in your VPC."
         ],
+        "audience": null,
         "features": [
           "Works with Claude Code, Codex, OpenCode and 30+ other agents.",
           "Shortens replies and compresses context.",
@@ -40416,6 +40632,7 @@
           "Crafting provides production-like environments where AI coding agents test and validate generated code against real dependencies before it ships. Agents run in isolated environments with scoped credentials and access to real data and services.",
           "The environments run inside the customer’s own cloud, and Crafting works with the customer’s agents rather than running its own. The company describes the product as secure agent infrastructure and an AI control plane for enterprises, and it is SOC 2 Type II certified."
         ],
+        "audience": null,
         "features": [
           "Gives agents isolated, production-like environments.",
           "Validates generated code against real data and services.",
@@ -40593,6 +40810,7 @@
         "overview": [
           "Daytona provides secure, elastic development environment infrastructure. The environments are used to run AI coding agents and to execute agent-generated code safely in sandboxes, and they scale elastically with the workload."
         ],
+        "audience": null,
         "features": [
           "Provides secure, elastic development environments.",
           "Runs AI coding agents in isolated environments.",
@@ -40751,6 +40969,7 @@
           "E2B is sandbox infrastructure for AI agents. It provides isolated cloud sandboxes, built on microVMs, where agents run code, browse and use tools. Teams bring their own model, prompts and agent logic. Every sandbox includes an MCP gateway with 200+ servers from Docker’s MCP Catalog. Fragments is a separate open-source prompt-to-app demo built on E2B.",
           "The sandbox infrastructure and SDKs are open source under Apache-2.0 and can be self-hosted. E2B Cloud runs in the US, EU and APAC, and bring-your-own-cloud is available on AWS and GCP. Plans include Hobby with a one-time $100 usage credit, Pro at $150 a month plus per-second usage, and custom Enterprise with a $3,000 monthly minimum."
         ],
+        "audience": null,
         "features": [
           "Isolated cloud sandboxes (microVMs) for agents.",
           "Agents run code, browse and use tools inside sandboxes.",
@@ -40957,6 +41176,7 @@
           "e2e is an open source end-to-end testing framework for web and mobile apps. An agent drives the app toward goals written in natural language.",
           "It ships with an agent skill and an MCP server, so coding agents can run it to check what they built. It is licensed under Apache-2.0."
         ],
+        "audience": null,
         "features": [
           "Tests web and mobile apps end to end.",
           "An agent drives the app toward goals written in natural language.",
@@ -41166,6 +41386,7 @@
           "Teams define agents as YAML files in their repository. Each agent runs in an isolated cloud sandbox with a scoped GitHub token, spend caps and full logs, using Claude Code or Codex as the harness. Remote HTTP or stdio MCP servers can be added in the environment configuration.",
           "Billing is usage-based for tokens and compute, or teams can use their own Claude or Codex subscription."
         ],
+        "audience": null,
         "features": [
           "Defines agents as YAML in your repository.",
           "Runs agents in isolated cloud sandboxes with scoped GitHub tokens.",
@@ -41362,6 +41583,7 @@
           "Encore is an open-source backend framework and CLI, paired with a managed Encore Cloud that provisions infrastructure. It is positioned as infrastructure that coding agents build and deploy on, rather than as a software factory itself.",
           "The framework, SDKs and CLI are open source under the MPL-2.0 license; Encore Cloud is closed source. Encore Cloud is free to start, Pro costs $49 per member per month plus $99 per cloud environment per month, and Enterprise is custom priced."
         ],
+        "audience": null,
         "features": [
           "Open-source backend framework, SDKs and CLI.",
           "Managed Encore Cloud provisions infrastructure.",
@@ -41550,6 +41772,7 @@
           "Floot is a platform for building web apps with a purpose-built framework and a built-in backend, database and hosting on AWS. It started as a browser-based, AI-first app builder for people who do not code.",
           "Today Floot also works as a connector: agents such as Claude, ChatGPT or Cursor drive it over MCP, writing the code on the user’s own subscription. Its own builder agent is optional. Output is TypeScript and React, and the platform includes autonomous error fixing."
         ],
+        "audience": null,
         "features": [
           "Provides a built-in backend, database and hosting on AWS.",
           "Lets Claude, ChatGPT or Cursor build apps over MCP.",
@@ -41738,6 +41961,7 @@
           "InsForge is an open-source, agent-native backend. It bundles Postgres, auth, storage, edge functions, a model gateway and hosting, and the customer’s coding agents, such as Cursor, Claude Code, Codex or Windsurf, drive it through a CLI, skills and MCP.",
           "The backend is open source under Apache-2.0. The hosted cloud has a free tier, a Pro plan at $20 a month billed yearly with usage-billed compute and model gateway, and custom Enterprise plans. InsForge also markets InstaBox, cloud Linux VMs for long-running agents."
         ],
+        "audience": null,
         "features": [
           "Postgres, auth, storage, edge functions, a model gateway and hosting in one backend.",
           "Driven by coding agents such as Cursor, Claude Code, Codex and Windsurf.",
@@ -41935,6 +42159,7 @@
           "Membrane, formerly Integration App, is agentic integration infrastructure. One layer of API, CLI, skills, MCP and SDK connects products, internal tools and the customer’s AI agents, such as ChatGPT, Claude, Cursor or a custom agent, to over 100,000 apps.",
           "Integrations are version-controlled packages that the customer owns, and Membrane can be self-hosted with Docker and Helm. It is based in Boston."
         ],
+        "audience": null,
         "features": [
           "Connects products, internal tools and AI agents to over 100,000 apps.",
           "Provides an API, CLI, agent skills, MCP server and SDK.",
@@ -42115,6 +42340,7 @@
           "Mo is Momentic’s AI QA engineer. Tests are written in plain-English YAML and run end to end, both in CI and through MCP so coding agents can use them.",
           "Pricing is based on usage credits: a free plan with 2,000 credits a month, pay-as-you-go at $125 a month for 10,000 credits, and custom Enterprise plans."
         ],
+        "audience": null,
         "features": [
           "Defines end-to-end tests in plain-English YAML.",
           "Runs tests in CI pipelines.",
@@ -42282,6 +42508,7 @@
           "Morph Labs builds infrastructure for AI software engineering. Morph Cloud provides virtual machines that can be snapshotted, branched and restored, a capability it calls Infinibranch, along with devboxes where agents such as Claude Code and Codex run.",
           "Morph Actions brings the same infrastructure to GitHub CI. Morph does not ship a coding agent of its own: customers bring their own agents and model keys and pay Morph only for compute."
         ],
+        "audience": null,
         "features": [
           "Provides VMs that can be snapshotted, branched and restored with Infinibranch.",
           "Offers devboxes where agents such as Claude Code and Codex run.",
@@ -42451,6 +42678,7 @@
           "Agent Runners is a Netlify feature that runs coding agents inside Netlify’s own sandboxes. A user writes a prompt in the Netlify dashboard, picks Claude Code, Codex, Gemini or OpenCode, and gets a Deploy Preview and a pull request back.",
           "Agents run with the project’s build settings, environment and deploy pipeline, and Netlify supplies the models, so no API keys are needed. Usage is paid through Netlify plan credits. Agent Runners is pitched at both developers and non-developers building dashboards, admin panels and prototypes."
         ],
+        "audience": "Developers and non-developers.",
         "features": [
           "Starts agent work from a prompt in the Netlify dashboard.",
           "Runs Claude Code, Codex, Gemini or OpenCode.",
@@ -42632,6 +42860,7 @@
           "Agents open pull requests that include test and browser evidence. MCP servers can be added per repository or per person from a catalog or by URL, and model usage comes from the customer’s own keys or subscriptions.",
           "Niteshift is cloud only and bills by active agent minute."
         ],
+        "audience": null,
         "features": [
           "Lets teams define a full development environment once.",
           "Runs Claude Code, Codex, OpenCode or Pi inside that environment.",
@@ -42812,6 +43041,7 @@
           "Open Session is a self-hosted server for running coding agents. Agents work in Git worktrees or sandboxes, tasks can come in from several tools, and the results go through pull request review.",
           "The project is built by Tella and released under the MIT license. It is self-hosted only, with no hosted version or pricing."
         ],
+        "audience": null,
         "features": [
           "Runs agents in Git worktrees or sandboxes.",
           "Takes in work from several tools.",
@@ -43014,6 +43244,7 @@
           "Prized offers persistent cloud development boxes for coding agents, designed to feel like a local machine. Claude Code and Codex come preinstalled and run on the user’s own plans.",
           "Users can add their own MCP servers to a box. Prized bills for box time rather than model usage. The product previously focused on building internal tools with AI on governed company data."
         ],
+        "audience": null,
         "features": [
           "Provides persistent cloud dev boxes for coding agents.",
           "Comes with Claude Code and Codex preinstalled.",
@@ -43192,6 +43423,7 @@
           "Shipfloor is a software factory from Shipfox, packaged as a Claude Code plugin with a kanban board for organizing agent work. The agent workflow code is open source under the MIT license.",
           "Shipfox’s main commercial product is hosted CI runners, priced from $0.008 per minute with 3,000 free minutes a month, plus an Enterprise plan from $1,000 a month."
         ],
+        "audience": null,
         "features": [
           "Runs as a Claude Code plugin.",
           "Organizes agent work on a kanban board.",
@@ -43381,6 +43613,7 @@
           "TrueFoundry AI Gateway is an enterprise checkpoint that every AI call passes through, whether to a model, an agent or an MCP tool. It controls who can use what, holds credentials, logs and traces every call and enforces spend limits. Its MCP gateway includes a catalog of approved MCP servers that a company can switch on for all its agents.",
           "A second product lets companies run their own models, agents and MCP servers on their own infrastructure. TrueFoundry supports on-premises deployment and lists SOC 2, HIPAA and ITAR compliance."
         ],
+        "audience": null,
         "features": [
           "Routes every AI call to a model, an agent or an MCP tool through one checkpoint.",
           "Controls who can use which models, agents and tools.",
@@ -43570,6 +43803,7 @@
           "Entire is a platform for managing, versioning and reviewing the code that fleets of AI coding agents produce. It was founded by former GitHub CEO Thomas Dohmke.",
           "The Entire CLI and its local semantic graph are open source under the MIT license. The hosted platform, which covers Git hosting, agent session storage and search, along with the web app, is closed source and sold directly."
         ],
+        "audience": null,
         "features": [
           "Manages, versions and reviews code produced by coding agents.",
           "Provides an open-source CLI with a local semantic graph.",
@@ -43765,6 +43999,7 @@
           "The Duo Agent Platform runs agent flows driven by a /goal command. Artifact Central manages artifacts, a Dependency Firewall blocks malicious or vulnerable packages, and security remediation flows are powered by Claude Mythos.",
           "These capabilities are built on paid GitLab tiers, Premium at $29 per user per month and Ultimate at custom pricing, with Duo Agent Platform features sold through GitLab Credits add-ons."
         ],
+        "audience": null,
         "features": [
           "Hosts source code, CI/CD, security and artifacts in one platform.",
           "Runs Duo Agent Platform flows driven by /goal.",
@@ -43935,6 +44170,7 @@
           "Mistral Code is Mistral AI’s enterprise coding assistant, bundling its Codestral coding models, IDE plugins and agentic workflows. Its current form is the Vibe product: an Apache-2.0 command-line coding agent, a VS Code extension, web sessions and Agent Client Protocol support in JetBrains. The older Mistral Code JetBrains plugin is deprecated in favor of Vibe.",
           "Users add MCP servers in a config.toml file, and model usage is paid through a Mistral plan or API key, with other providers configurable. Mistral sells Pro ($14.99 per month) and Team ($24.99 per user per month) plans, API access, and a custom Enterprise tier with on-prem deployment and model fine-tuning. The hosted web, IDE and async agent surfaces are closed source."
         ],
+        "audience": null,
         "features": [
           "Open-source Vibe CLI coding agent under Apache-2.0.",
           "VS Code extension, web sessions and ACP support in JetBrains.",
@@ -44160,6 +44396,7 @@
           "Ona, formerly Gitpod, describes itself as “The Enterprise software factory”. Background coding agents run in governed cloud environments deployed in the customer’s VPC, with kernel-level security, audit trails and scoped credentials.",
           "Automations trigger fleets of agents on pull requests, schedules or webhooks across a codebase, for work such as CVE remediation, code review, language migration and bug triage. Developers and admins can add MCP servers. Ona is now part of OpenAI, and new sessions on Ona Cloud use Codex Agent."
         ],
+        "audience": null,
         "features": [
           "Runs background coding agents in cloud environments inside your VPC.",
           "Adds kernel-level security, audit trails and scoped credentials.",
@@ -44350,6 +44587,7 @@
           "The Poolside Platform runs self-managed agents inside the customer’s own security boundary, including on-premises and air-gapped environments. Developers work through the pool CLI or the Poolside Assistant for VS Code, Visual Studio and macOS, and can add MCP servers.",
           "Poolside sells mainly to large enterprises and government on a subscription basis without per-token fees, with free developer previews also available. Its models are also offered on Amazon Bedrock, OpenRouter and Vercel AI Gateway."
         ],
+        "audience": "Large enterprises and government organizations.",
         "features": [
           "Trains open-weight coding models, Laguna XS 2.1 and S 2.1.",
           "Runs self-managed agents inside the customer's security boundary with the Poolside Platform.",
@@ -44546,6 +44784,7 @@
           "Its open-source Grok Build is a terminal coding agent released under Apache-2.0 and synced from an internal monorepo; it does not accept outside contributions. The Grok models, Cursor and the hosted cloud agents are closed.",
           "SpaceXAI sells SuperGrok plans from $10 to $300 a month and API access."
         ],
+        "audience": null,
         "features": [
           "Trains the Grok models.",
           "Publishes Grok Build, an open-source terminal coding agent under Apache-2.0.",

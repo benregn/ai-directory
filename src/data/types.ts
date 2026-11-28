@@ -102,6 +102,12 @@ export interface SourceSnapshot {
 export interface ListingDetail {
   /** Overview paragraph texts in source order. */
   overview: Array<string>;
+  /**
+   * The source page's "Who it is for:" audience line, label excluded —
+   * e.g. "Product managers, entrepreneurs, marketers, agencies and
+   * students.". Null on the 192/239 records whose source carries none.
+   */
+  audience: string | null;
   /** Feature bullet texts in source order. */
   features: Array<string>;
   /** Details entries mirrored in source order. */
