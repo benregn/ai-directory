@@ -176,3 +176,29 @@ def test_verify_detects_missing_detail_record(tmp_path):
     one_per_item = [c for c in report["checks"] if c["name"] == "exactly one detail record per discovered unique item"][0]
     assert not one_per_item["ok"]
     assert one_per_item["detail"]["missing_records"] == [doc["unique_item_urls"][1]]
+
+
+def test_category_card_names_extracted():
+    # the regression that slipped through round 2: category pages use
+    # h2.listing-card-name where detail/index cards use h3 — counts and URLs
+    # never caught it because nothing asserted names. hand-checked against
+    # the fixture: the first agent-orchestration card is 8090.
+    from githits_directory.parse import parse_cards, soup
+
+    cards = parse_cards(soup((FIXTURES / "category" / "agent-orchestration.html").read_bytes()))
+    assert len(cards) == 74
+    assert cards[0]["name"] == "8090"
+    null_names = [c for c in cards if c["name"] is None]
+    assert null_names == []
+    assert cards[1]["name"] == "Aeon"
+
+
+def test_index_card_names_extracted():
+    # the index uses h3 names — pinned so the two templates can't drift
+    # apart unnoticed again
+    from githits_directory.parse import parse_cards, soup
+
+    cards = parse_cards(soup((FIXTURES / "index.html").read_bytes()))
+    assert len(cards) == 293
+    assert cards[0]["name"] == "opencode"
+    assert [c for c in cards if c["name"] is None] == []
