@@ -22,7 +22,7 @@ from .parse import (
     soup,
 )
 
-PARSER_VERSION = "0.1.0"
+PARSER_VERSION = "0.2.0"
 
 
 def utcnow() -> str:

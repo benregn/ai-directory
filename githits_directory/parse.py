@@ -291,7 +291,7 @@ def parse_listing(html: bytes | str, page_url: str) -> dict:
             elif sid == "details":
                 sections["details"] = parse_details(element, fallback)
             elif sid == "similar":
-                sections["similar"] = parse_similar(element)
+                sections["similar"] = parse_similar(element, fallback)
             else:
                 fallback.append(fallback_entry("unknown-section", element))
         elif element.name in ("nav", "header"):
@@ -320,64 +320,113 @@ def parse_byline(byline: Tag) -> dict:
     }
 
 
+def expect_only_consumed_children(section: Tag, consumed: list[Tag], fallback: list) -> None:
+    """Close the section-level blind spot: every direct child of a parsed
+    section must either be an element the section's parser consumed (by
+    identity) or the section's first h2 heading — anything else is retained
+    verbatim in the fallback list, so unknown structure can never drop
+    silently even when it sits beside a known container rather than inside
+    it."""
+    heading_seen = False
+    for child in section.find_all(recursive=False):
+        if any(child is node for node in consumed):
+            continue
+        if child.name == "h2" and not heading_seen:
+            heading_seen = True
+            continue
+        fallback.append(fallback_entry(f"unexpected-{section.get('id') or 'section'}-element", child))
+
+
+def parse_audience(p: Tag) -> dict:
+    """The audience line without its label: a leading <strong> ('Who it is
+    for:') is the label element, never content. Links survive verbatim."""
+    first_tag = next((c for c in p.children if isinstance(c, Tag)), None)
+    if first_tag is not None and first_tag.name == "strong":
+        first_tag.extract()
+    return rich_text(p)
+
+
 def parse_overview(section: Tag, fallback: list) -> dict:
-    prose = section.select_one(".listing-prose")
-    if prose is None:
-        return {"paragraphs": []}
+    consumed: list[Tag] = []
     paragraphs = []
-    for child in prose.find_all(recursive=False):
-        if child.name == "p":
-            paragraphs.append(rich_text(child))
-        else:
-            fallback.append(fallback_entry("unexpected-overview-element", child))
-    return {"paragraphs": paragraphs}
+    audience = None
+    prose = section.select_one(".listing-prose")
+    if prose is not None:
+        consumed.append(prose)
+        for child in prose.find_all(recursive=False):
+            if child.name == "p":
+                paragraphs.append(rich_text(child))
+            else:
+                fallback.append(fallback_entry("unexpected-overview-element", child))
+    audience_el = section.select_one("p.listing-audience")
+    if audience_el is not None:
+        consumed.append(audience_el)
+        audience = parse_audience(audience_el)
+    expect_only_consumed_children(section, consumed, fallback)
+    return {"paragraphs": paragraphs, "audience": audience}
 
 
 def parse_features(section: Tag, fallback: list) -> dict:
-    ul = section.select_one("ul.listing-features")
-    if ul is None:
-        return {"items": []}
+    consumed: list[Tag] = []
     items = []
-    for li in ul.find_all("li", recursive=False):
-        items.append(rich_text(li))
+    ul = section.select_one("ul.listing-features")
+    if ul is not None:
+        consumed.append(ul)
+        for child in ul.find_all(recursive=False):
+            if child.name == "li":
+                items.append(rich_text(child))
+            else:
+                fallback.append(fallback_entry("unexpected-features-element", child))
+    expect_only_consumed_children(section, consumed, fallback)
     return {"items": items}
 
 
 def parse_details(section: Tag, fallback: list) -> dict:
-    dl = section.select_one("dl.listing-details")
-    if dl is None:
-        return {"entries": []}
+    consumed: list[Tag] = []
     entries = []
-    for div in dl.find_all("div", recursive=False):
-        dt = div.select_one("dt")
-        dd = div.select_one("dd")
-        if dt is None or dd is None:
-            fallback.append(fallback_entry("malformed-detail-row", div))
-            continue
-        label = text_of(dt)
-        entry = {
-            "label": label,
-            "text": text_of(dd),
-            "links": rich_text(dd)["links"],
-        }
-        if label not in KNOWN_DETAIL_LABELS:
-            entry["unrecognized_label"] = True
-        repos = dd.select_one("ul.listing-repositories")
-        if repos is not None:
-            entry["repositories"] = [parse_repo(li) for li in repos.find_all("li", recursive=False)]
-        tags = dd.select_one("ul.listing-tags")
-        if tags is not None:
-            entry["topics"] = [
-                {"text": text_of(a), "url": absolute(a["href"])}
-                for a in tags.select("a[href]")
-            ]
-        time_el = dd.select_one("time")
-        if time_el is not None:
-            entry["time"] = {
-                "text": text_of(time_el),
-                "datetime": time_el.get("datetime"),
+    dl = section.select_one("dl.listing-details")
+    if dl is not None:
+        consumed.append(dl)
+        for div in dl.find_all(recursive=False):
+            if div.name != "div":
+                fallback.append(fallback_entry("unexpected-details-element", div))
+                continue
+            dt = div.select_one("dt")
+            dd = div.select_one("dd")
+            if dt is None or dd is None:
+                fallback.append(fallback_entry("malformed-detail-row", div))
+                continue
+            # the row is exactly its dt+dd pair: any further child is
+            # structure the extraction would drop without a trace
+            for row_child in div.find_all(recursive=False):
+                if row_child is dt or row_child is dd:
+                    continue
+                fallback.append(fallback_entry("unexpected-details-element", row_child))
+            label = text_of(dt)
+            entry = {
+                "label": label,
+                "text": text_of(dd),
+                "links": rich_text(dd)["links"],
             }
-        entries.append(entry)
+            if label not in KNOWN_DETAIL_LABELS:
+                entry["unrecognized_label"] = True
+            repos = dd.select_one("ul.listing-repositories")
+            if repos is not None:
+                entry["repositories"] = [parse_repo(li) for li in repos.find_all("li", recursive=False)]
+            tags = dd.select_one("ul.listing-tags")
+            if tags is not None:
+                entry["topics"] = [
+                    {"text": text_of(a), "url": absolute(a["href"])}
+                    for a in tags.select("a[href]")
+                ]
+            time_el = dd.select_one("time")
+            if time_el is not None:
+                entry["time"] = {
+                    "text": text_of(time_el),
+                    "datetime": time_el.get("datetime"),
+                }
+            entries.append(entry)
+    expect_only_consumed_children(section, consumed, fallback)
     return {"entries": entries}
 
 
@@ -394,15 +443,23 @@ def parse_repo(li: Tag) -> dict:
     }
 
 
-def parse_similar(section: Tag) -> dict:
+def parse_similar(section: Tag, fallback: list) -> dict:
+    consumed: list[Tag] = []
     grid = section.select_one("ul.listing-grid")
     cards = []
     if grid is not None:
-        for li in grid.select("li.listing-card-item"):
-            card = parse_card(li)
+        consumed.append(grid)
+        for child in grid.find_all(recursive=False):
+            card = parse_card(child) if child.name == "li" else None
             if card is not None:
                 cards.append(card)
-    more = section.select_one("p.listing-more a[href]")
+            else:
+                fallback.append(fallback_entry("unexpected-similar-element", child))
+    more_p = section.select_one("p.listing-more")
+    more = more_p.select_one("a[href]") if more_p is not None else None
+    if more_p is not None:
+        consumed.append(more_p)
+    expect_only_consumed_children(section, consumed, fallback)
     return {
         "cards": cards,
         "more_link": {"text": text_of(more), "url": absolute(more["href"])} if more else None,

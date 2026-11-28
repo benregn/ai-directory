@@ -198,6 +198,21 @@ for (const [index, record] of records.entries()) {
   const features = record.sections?.features?.items;
   check(Array.isArray(features), `${at}: features items missing`);
 
+  // the audience line: null when the source carries none — never invented.
+  // the key itself is mandatory: the parser writes it on every record, so a
+  // missing key means the jsonl predates audience extraction
+  const audience = record.sections?.overview?.audience;
+  check(audience !== undefined, `${at}: overview.audience key missing — re-run the parser`);
+  let audienceText = null;
+  if (audience !== null) {
+    checkType(audience.text, 'string', `${at} audience`);
+    check(
+      !Array.isArray(audience.links) || audience.links.length === 0,
+      `${at}: audience links would be dropped — extend the bundle to carry them`,
+    );
+    audienceText = audience.text;
+  }
+
   const mirroredEntries = entries.map((entry) => {
     const context = `${at} entry ${JSON.stringify(entry.label)}`;
     checkType(entry.label, 'string', `${at} entry label`);
@@ -271,6 +286,7 @@ for (const [index, record] of records.entries()) {
     topics,
     detail: {
       overview: textList(overview, `${at} overview`),
+      audience: audienceText,
       features: textList(features, `${at} features`),
       entries: mirroredEntries,
       similar: {
