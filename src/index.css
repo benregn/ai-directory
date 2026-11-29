@@ -7,22 +7,33 @@
  */
 
 :root {
-  --white: #ffffff;
-  --ink: #14181d;
-  --gray: #6b7280;
+  /* ── theme tokens: the page's ink and paper. These flip with data-theme —
+     dark values land under [data-theme='dark'] below. Type on accent fills
+     (blue, or the foreground-colored tiles and pills) is var(--canvas) in
+     every theme: fill and page invert together, so the glyph on the fill
+     always takes the page's own color. ── */
+  --canvas: #ffffff;
+  --text: #14181d;
+  --text-soft: #2a3138;
+  --secondary: #6b7280;
+  --dim: #b8bec5;
   --blue: #0057b8;
   --line: #e2e4e7;
   --wash: #f4f5f6;
+  --row-hover: #fafafb;
+  --row-selected: #eaf2fc;
+  --veil: rgba(20, 24, 29, 0.34);
 
-  /* subsidiary shades the mock uses on the dark masthead and in dense copy */
-  --ink-soft: #2a3138;
-  --dim: #b8bec5;
+  /* ── constant chrome: the pinned dark masthead and its phone back-bar
+     echoes. These never flip — the masthead is the darkest element in both
+     themes and the world inverts around it. ── */
+  --chrome-bg: #14181d;
+  --chrome-fg: #ffffff;
   --masthead-muted: #8a919a;
   --masthead-text: #c3c9d0;
   --field-bg: #1d232b;
   --field-border: #3a4149;
-  --row-hover: #fafafb;
-  --row-selected: #eaf2fc;
+  --field-placeholder: #6b7280;
 }
 
 * {
@@ -38,8 +49,8 @@ body {
 
 body {
   font-family: 'Barlow', system-ui, sans-serif;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--canvas);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
