@@ -1,0 +1,19 @@
+docs/mobile-adaptation-plan.md
+  s_a936bb961c9ca8::t_268123cac2fd47 206-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b108bd7744240cb820a33b66ae95eb8f67a04100",
+  "prompts": {},
+  "sessions": {
+    "s_a936bb961c9ca8": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a223da-3068-72bb-b3b0-0b9392db5a85",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
