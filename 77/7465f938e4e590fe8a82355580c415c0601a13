@@ -1,0 +1,31 @@
+src/index.css
+  s_9c998912c159b0::t_76085698bacd33 10-19,23-25,27-31,36,52-53
+src/components/ControlBar.css
+  s_9c998912c159b0::t_73c3c94e4b0228 15,21-22,35,55,71,85,94,136,146-147,163
+src/components/FacetRail.css
+  s_9c998912c159b0::t_73c3c94e4b0228 16,28,41,54,62,73,75-76,103,130,162,183,191,203,261,268,279
+src/components/SpecMatrix.css
+  s_9c998912c159b0::t_94cf44da40f2b7 34-35,61,70,74,128,150,163-164,180,189,195,206,214,250,314,379,401,443
+src/components/ParameterStrip.css
+  s_9c998912c159b0::t_73c3c94e4b0228 12,45,69
+src/components/DetailDrawer.css
+  s_9c998912c159b0::t_73c3c94e4b0228 25-26,34,47,64,82,89,119,124,139,146,161,187,206,220,237,254,265
+src/components/Masthead.css
+  s_9c998912c159b0::t_75429303037563 5,21-22,31,62-63,87,113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "777465f938e4e590fe8a82355580c415c0601a13",
+  "prompts": {},
+  "sessions": {
+    "s_9c998912c159b0": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "issue-17-impl",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
