@@ -123,8 +123,8 @@ export default function App() {
   const [sortColumn, setSortColumn] = useState<SortColumn>('star');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
   // Theme is personal device state, deliberately outside the #6 write-through:
-  // one fi-theme key in localStorage, never the share URL. Applied imperatively
-  // to <html>; the system listener lives only while the preference is system.
+  // one namespaced key in localStorage, never the share URL. Applied
+  // imperatively to <html>; the system listener lives only in system mode.
   const [theme, setTheme] = useState<ThemePreference>(() => readThemePreference());
   const phone = usePhoneViewport();
   const [view, setView] = useState<'list' | 'detail'>('list');

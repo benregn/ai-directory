@@ -1,6 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'vitest';
 import App from './App.tsx';
+import { THEME_STORAGE_KEY } from './theme.ts';
 
 /**
  * Theme switcher integration tests (issue #17): the control lives in the
@@ -94,7 +95,7 @@ describe('theme switcher', () => {
     });
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.documentElement.style.colorScheme).toBe('dark');
-    expect(localStorage.getItem('fi-theme')).toBe('dark');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
     expect(checkedLabel()).toBe('Dark theme');
     // the deliberate break from the #6 pattern: the share URL carries no theme
     expect(window.location.search).not.toContain('theme');
@@ -142,7 +143,7 @@ describe('theme switcher', () => {
   });
 
   test('a stored explicit preference restores on mount', () => {
-    localStorage.setItem('fi-theme', 'dark');
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
     render(<App />);
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(checkedLabel()).toBe('Dark theme');
