@@ -1,0 +1,32 @@
+src/components/SpecMatrix.css
+  s_a936bb961c9ca8::t_12db2d60aa91ba 446-448
+  s_a936bb961c9ca8::t_5f13521fb83b77 294-306,312-326,329
+  s_a936bb961c9ca8::t_3bc4f234245088 94,103-109,117-119,121
+src/components/SpecMatrix.tsx
+  s_a936bb961c9ca8::t_171defd9137aa3 148,182-183,187,189,200-203,232,235-254,256-257
+src/mobile.test.tsx
+  s_a936bb961c9ca8::t_99932d68c5868d 328-354,356-386,388-404,406-414,416-417
+  s_a936bb961c9ca8::t_67b485c2762940 55-57,59-63,355,387,405,415
+  s_a936bb961c9ca8::t_d6ba9bcb936dbe 58
+src/App.tsx
+  s_a936bb961c9ca8::t_da20f0ec20751f 69-74,76-80,204
+  s_a936bb961c9ca8::t_f637d177f4f2ac 143-145,147,168-180,184,187-203,205-210
+  s_a936bb961c9ca8::t_f1286448910f5b 81-91
+  s_a936bb961c9ca8::t_8fbf19268196ba 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "16478e731ab9a7b3c3cd788747297ea940eeb42d",
+  "prompts": {},
+  "sessions": {
+    "s_a936bb961c9ca8": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a223da-3068-72bb-b3b0-0b9392db5a85",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
