@@ -34,6 +34,12 @@
      themes and the world inverts around it. ── */
   --chrome-bg: #14181d;
   --chrome-fg: #ffffff;
+  /* focus rings on the pinned chrome: the body's --blue flips with the theme
+     and its light value fails the 3:1 ring bar against these dark surfaces
+     (2.3:1 on field-bg). The ring must not flip — constant #6aa4f8 reads
+     correctly on every chrome adjacency in both themes and is hue-consistent
+     with the body's focus language. */
+  --chrome-ring: #6aa4f8;
   --masthead-muted: #8a919a;
   --masthead-text: #c3c9d0;
   --field-bg: #1d232b;

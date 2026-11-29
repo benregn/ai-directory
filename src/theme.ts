@@ -1,9 +1,11 @@
 /**
  * Theme preference — light/dark/system — a personal device setting, not
  * viewer state: it deliberately does not join the #6 share URL. Storage is
- * the one `fi-theme` localStorage key; absence or an invalid value means
- * system. The inline boot script in index.html duplicates the read+resolve
- * so first paint never flashes the wrong theme — keep the two in sync.
+ * the one `factory-index:theme:v1` localStorage key — namespaced like the
+ * viewer key because GitHub Pages storage is per-origin and sibling projects
+ * share it; absence or an invalid value means system. The inline boot script
+ * in index.html duplicates the read+resolve so first paint never flashes the
+ * wrong theme — keep the two in sync.
  *
  * The module is framework-free; the composition root holds the preference
  * as plain React state and wires the system listener through useEffect.
@@ -11,7 +13,7 @@
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 'fi-theme';
+export const THEME_STORAGE_KEY = 'factory-index:theme:v1';
 
 const MEDIA = '(prefers-color-scheme: dark)';
 
