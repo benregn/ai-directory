@@ -203,3 +203,16 @@ Deviations from the plan text, all small:
 - **Pre-existing, out of scope, noted for a future pass:** the drawer's heading order skips a level (`h2` → `h4`); the catalog's muted gray on wash sits at 4.4:1 against the 4.5 advisory. Both are desktop-inherited and unchanged by this pass.
 
 Known limits carried forward as planned: real-device gestures verified synthetically (one physical iPhone pass still advised); landscape phones unoptimized; tablet deliberately untouched.
+
+---
+
+## First physical-device pass (owner feedback, shipped)
+
+The owner's thumb-test on real hardware surfaced two defects the synthetic pass could not; both fixed in `16478e7`:
+
+- **"Not able to use the back action from detail back to list."** The pushed views were pure in-app state, outside the browser history — so the phone's own exits (edge-swipe back gesture, browser back button) did nothing useful or walked the user off the site. The layers now join history: opening pushes a `{layer}` token, popstate syncs the views to the landed entry, in-app closes (`‹ Index`, Apply) back the entry out so no ghost entries strand, and the URL write-through carries `history.state` across its replaceStates so chaining never wipes the token. Correct mobile-web architecture regardless of which exact control the owner meant — the system gesture and the back bar are now two independent exits through one mechanism.
+- **"The row being swiped should move with the swipe."** The panel sliding in over a stationary row read as detached. A new `.mbody` wrapper — `display: contents` on desktop, invisible — is the opaque moving surface on phones, traveling with the finger and revealing the static panel beneath (iOS-Mail-style). Selection and press-feedback paint moved onto the moving surface.
+
+"Rubber band not really noticeable" read as informational; no elasticity engineering added.
+
+Five new tests pin the history loop (open pushes, system back closes, chaining stacks nothing, the back bar leaves no ghost) and the traveling surface: 157 total. Real-browser verification of both gestures end-to-end at 390×844; desktop pixel-unchanged at 1440×900.
