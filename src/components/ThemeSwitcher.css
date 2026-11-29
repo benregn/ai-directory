@@ -1,0 +1,70 @@
+/* ── theme switcher: masthead chrome, constant across themes ──
+   The control lives inside the pinned dark masthead, so every color here
+   comes from the constant chrome tokens — it must not flip with the page.
+   Grammar: the search field's sibling — same hairline field border, same
+   quiet register; the checked segment takes the masthead's active grammar
+   (chrome-fg glyph, like the active nav link) over a sliding field-toned
+   indicator. */
+.themeswitch {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  flex: none;
+  height: 28px;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  padding: 1px;
+}
+
+.themeswitch [data-slot='segmented-control-item'] {
+  appearance: none;
+  border: 0;
+  background: none;
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--masthead-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.themeswitch [data-slot='segmented-control-item']:hover {
+  color: var(--masthead-text);
+}
+
+.themeswitch [data-slot='segmented-control-item'][data-checked] {
+  color: var(--chrome-fg);
+}
+
+.themeswitch [data-slot='segmented-control-item']:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.themeswitch [data-slot='segmented-control-indicator'] {
+  position: absolute;
+  z-index: -1;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  background: var(--field-border);
+  transition-property: top, left, width, height;
+  transition-duration: 200ms;
+}
+
+.themeswitch [data-slot='segmented-control-indicator'][data-activation-direction='none'] {
+  transition: none;
+}
+
+/* ── phone pass: the switcher keeps its place at the masthead's right end.
+   Segments compress 26→24px — additive phone-only geometry, desktop pixels
+   unchanged. ── */
+@media (max-width: 767px) {
+  .themeswitch [data-slot='segmented-control-item'] {
+    width: 24px;
+  }
+}

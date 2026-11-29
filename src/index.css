@@ -16,7 +16,12 @@
   --text: #14181d;
   --text-soft: #2a3138;
   --secondary: #6b7280;
-  --dim: #b8bec5;
+  /* dim carries the — absence glyphs and separators: #b8bec5 sat at 1.87:1
+     on canvas. #7d858e clears the 3:1 floor on every surface it touches
+     (3.74 canvas / 3.42 wash / 3.31 row-selected) while staying visibly
+     below secondary's 4.83 — 4.5:1 would collapse it into secondary and
+     flatten the ramp the glyphs' quietness depends on. */
+  --dim: #7d858e;
   --blue: #0057b8;
   --line: #e2e4e7;
   --wash: #f4f5f6;
@@ -34,6 +39,40 @@
   --field-bg: #1d232b;
   --field-border: #3a4149;
   --field-placeholder: #6b7280;
+}
+
+/* ── dark theme: darkroom-paper, not gamer-black. The canvas stays slightly
+   lighter than the constant masthead, so the masthead remains the darkest
+   element in both themes. The type ramp derives from the masthead's proven
+   light-on-dark scale (#c3c9d0/#8a919a family); every text/surface pair is
+   contrast-documented in the issue #17 implementation report. The chrome
+   tokens are absent here deliberately — they never flip. ── */
+[data-theme='dark'] {
+  --canvas: #181d23;
+  --text: #e4e8ec;
+  --text-soft: #c3c9d0;
+  /* secondary is the masthead's own muted value: the issue's #99a3ad
+     candidate measured fine (6.6:1) but flattened the scan hierarchy at
+     density — light mode holds name-copy a full contrast class above the
+     quiet text. #8a919a restores that step (5.3:1 on canvas, 4.5 on
+     row-selected — still above light's own 4.3 there) and is the proven
+     light-on-dark register the masthead already ships. */
+  --secondary: #8a919a;
+  --dim: #727b85;
+  --blue: #6aa4f8;
+  --line: #2a313a;
+  --wash: #1e252d;
+  --row-hover: #20272f;
+  --row-selected: #1b2a40;
+  --veil: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 * {
