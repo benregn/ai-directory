@@ -66,6 +66,29 @@ const entryById = new Map(listings.map((listing, index) => [listing.id, index + 
 /** The phone breakpoint query — the one place the pixel value exists in JS. */
 export const PHONE_QUERY = '(max-width: 767px)';
 
+/** The layer token a pushed phone view leaves on its history entry —
+    null/absent means the base list. history.state is `any` in the dom
+    types, so the read goes through this one guard. */
+function historyLayer(): string | undefined {
+  const state: unknown = window.history.state;
+  if (typeof state === 'object' && state !== null && 'layer' in state) {
+    const layer = (state as { layer?: unknown }).layer;
+    return typeof layer === 'string' ? layer : undefined;
+  }
+  return undefined;
+}
+
+/** Closing through a layer's own chrome (the ‹ Index bars, Apply) closes
+    immediately AND backs out of the layer's history entry when it is the
+    topmost — a close that skipped it would strand a ghost entry and cost
+    the user a back press that visibly does nothing. */
+function closeLayer(layer: 'detail' | 'refine', close: () => void) {
+  close();
+  if (historyLayer() === layer) {
+    window.history.back();
+  }
+}
+
 /**
  * Live phone-viewport state. jsdom in tests stubs matchMedia to match
  * nothing, so tests run the desktop path unless they install their own.
@@ -117,8 +140,11 @@ export default function App() {
     };
     const serialized = serializeViewerState(state);
     try {
+      // history.state is carried through: the phone navigation machine
+      // pushes a layer token when detail or refine opens, and a bare null
+      // here would wipe it off the entry the token belongs to.
       window.history.replaceState(
-        null,
+        window.history.state,
         '',
         serialized === '' ? window.location.pathname : `${window.location.pathname}?${serialized}`,
       );
@@ -139,16 +165,49 @@ export default function App() {
   const handleActivateRow = useCallback(
     (id: string) => {
       setSelectedId(id);
-      if (phone) {
+      // A pushed view joins the browser history: the phone's back gesture
+      // and the browser back button are how phone users leave a pushed
+      // screen, and a state-only push makes both exit the whole site
+      // (owner feedback). Chaining inside detail pushes nothing — the
+      // layer is already open, its entry already on the stack.
+      if (phone && view !== 'detail') {
+        try {
+          window.history.pushState({ layer: 'detail' }, '');
+        } catch {
+          // sandboxed embeddings: the layer still opens, only its history
+          // participation is missing — closeDetail falls back to a direct
+          // close because the token was never pushed
+        }
         setView('detail');
       }
     },
-    [phone],
+    [phone, view],
   );
 
-  const closeDetail = useCallback(() => setView('list'), []);
-  const openRefine = useCallback(() => setFilterOpen(true), []);
-  const closeRefine = useCallback(() => setFilterOpen(false), []);
+  const openRefine = useCallback(() => {
+    try {
+      window.history.pushState({ layer: 'refine' }, '');
+    } catch {
+      // same sandbox story as the detail push above
+    }
+    setFilterOpen(true);
+  }, []);
+
+  const closeDetail = useCallback(() => closeLayer('detail', () => setView('list')), []);
+  const closeRefine = useCallback(() => closeLayer('refine', () => setFilterOpen(false)), []);
+
+  // System back (and forward): the layers mirror whatever entry the
+  // navigation lands on. The token survives write-through replaceStates
+  // because the write-through carries history.state across.
+  useEffect(() => {
+    function onPopState() {
+      const layer = historyLayer();
+      setView(layer === 'detail' ? 'detail' : 'list');
+      setFilterOpen(layer === 'refine');
+    }
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // One sort model for both chrome regions. Same-column presses toggle the
   // direction; a new column sorts in its documented initial direction —

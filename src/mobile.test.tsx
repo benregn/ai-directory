@@ -52,6 +52,15 @@ function refineButton(): HTMLElement {
   return button;
 }
 
+function layerOf(): string | undefined {
+  const state: unknown = window.history.state;
+  if (typeof state === 'object' && state !== null && 'layer' in state) {
+    const layer = (state as { layer?: unknown }).layer;
+    return typeof layer === 'string' ? layer : undefined;
+  }
+  return undefined;
+}
+
 function rowsOf(container: HTMLElement): Array<HTMLElement> {
   return [...container.querySelectorAll<HTMLElement>('.mrow')];
 }
@@ -314,5 +323,95 @@ describe('swipe marking', () => {
     fireEvent.keyDown(row, { key: 's' });
     await settle();
     expect(row.classList.contains('marked')).toBe(true);
+  });
+});
+
+describe('the moving row content', () => {
+  test('the row surface travels with the finger, panel static beneath', async () => {
+    const { container } = render(<App />);
+    await settle();
+    const row = rowsOf(container)[1];
+    const body = row.querySelector<HTMLElement>('.mbody');
+    expect(body).not.toBeNull();
+    fireEvent(row, touchEvent('touchstart', 300, 100));
+    fireEvent(row, touchEvent('touchmove', 250, 100));
+    // mid-drag: the content itself has moved left by the drag distance —
+    // owner feedback: the row must travel, not just the action sliding in
+    expect(body?.style.transform).toBe('translateX(-50px)');
+    fireEvent(row, touchEvent('touchend', 250, 100));
+    await settle();
+    // release below the commit distance snaps the surface back clean
+    expect(body?.style.transform).toBe('');
+  });
+});
+
+describe('phone navigation in the browser history', () => {
+  test('opening detail pushes a layer entry; system back closes the view', async () => {
+    const { container } = render(<App />);
+    await settle();
+    fireEvent.click(rowsOf(container)[1]);
+    await settle();
+    expect(document.querySelector('.app')?.className).toContain('detail-open');
+    expect(layerOf()).toBe('detail');
+    // the phone back gesture / browser back button: the entry pops and the
+    // popstate sync closes the pushed view
+    await act(async () => {
+      window.history.back();
+      await new Promise((r) => {
+        setTimeout(r, 20);
+      });
+    });
+    expect(document.querySelector('.app')?.className).not.toContain('detail-open');
+  });
+
+  test('chaining inside detail does not stack more entries', async () => {
+    const { container } = render(<App />);
+    await settle();
+    fireEvent.click(rowsOf(container)[1]);
+    await settle();
+    const depthWithDetail = window.history.length;
+    const compareButton = document.querySelector<HTMLElement>('.dsim button');
+    if (compareButton) {
+      fireEvent.click(compareButton);
+      await settle();
+    }
+    expect(window.history.length).toBe(depthWithDetail);
+  });
+
+  test('the refine screen joins history the same way', async () => {
+    render(<App />);
+    await settle();
+    fireEvent.click(refineButton());
+    await settle();
+    expect(document.querySelector('.app')?.className).toContain('filter-open');
+    expect(layerOf()).toBe('refine');
+    await act(async () => {
+      window.history.back();
+      await new Promise((r) => {
+        setTimeout(r, 20);
+      });
+    });
+    expect(document.querySelector('.app')?.className).not.toContain('filter-open');
+  });
+
+  test('the ‹ Index bar closes detail and backs the layer entry out', async () => {
+    const { container } = render(<App />);
+    await settle();
+    fireEvent.click(rowsOf(container)[1]);
+    await settle();
+    expect(document.querySelector('.app')?.className).toContain('detail-open');
+    const backButton = document.querySelector<HTMLElement>('.dbk');
+    expect(backButton).not.toBeNull();
+    fireEvent.click(backButton ?? document.body);
+    await settle();
+    expect(document.querySelector('.app')?.className).not.toContain('detail-open');
+    // no ghost entry: the close consumed the push, so the topmost state
+    // no longer names the detail layer
+    await act(async () => {
+      await new Promise((r) => {
+        setTimeout(r, 20);
+      });
+    });
+    expect(layerOf()).not.toBe('detail');
   });
 });

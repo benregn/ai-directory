@@ -145,7 +145,7 @@ function Row({
   onSwipeMark: (index: number) => void;
   rowRef: (id: string, el: HTMLElement | null) => void;
 }) {
-  const panelRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const gesture = useRef<{
     x0: number;
     y0: number;
@@ -179,14 +179,14 @@ function Row({
       }
       if (Math.abs(dx) > 8) {
         state.mode = 'swipe';
-        if (panelRef.current) {
-          panelRef.current.style.transition = 'none';
+        if (bodyRef.current) {
+          bodyRef.current.style.transition = 'none';
         }
       }
     }
-    if (state.mode === 'swipe' && panelRef.current) {
+    if (state.mode === 'swipe' && bodyRef.current) {
       state.reveal = Math.max(0, Math.min(SWIPE_W, -dx));
-      panelRef.current.style.transform = `translateX(${SWIPE_W - state.reveal}px)`;
+      bodyRef.current.style.transform = `translateX(${-state.reveal}px)`;
     }
   }
 
@@ -197,10 +197,10 @@ function Row({
       return;
     }
     suppressClick.current = true;
-    const panel = panelRef.current;
-    if (panel) {
-      panel.style.transition = '';
-      panel.style.transform = '';
+    const body = bodyRef.current;
+    if (body) {
+      body.style.transition = '';
+      body.style.transform = '';
     }
     if (state.reveal >= SWIPE_COMMIT) {
       onSwipeMark(index);
@@ -229,26 +229,33 @@ function Row({
       onTouchMove={touchMove}
       onTouchEnd={touchEnd}
     >
-      <div className="mswipe" aria-hidden="true" ref={panelRef}>
+      <div className="mswipe" aria-hidden="true">
         {marked ? 'Unmark' : 'Shortlist'}
       </div>
-      <div className="idx" role="gridcell">
-        {row.entryLabel}
-      </div>
-      <div className="ncell" role="gridcell">
-        <span className="mtile">{marked ? '✓' : row.initial}</span>
-        <span className="nname">{row.name}</span>
-        <span className="nsum">{row.summary}</span>
-      </div>
-      <div className="mfacts">
-        <div className="cat" role="gridcell">
-          {row.category}
+      {/* the moving layer: `display: contents` on desktop — invisible, the
+          grid sees the cells exactly as before — and the opaque surface
+          that travels with the finger on phones, revealing the static
+          swipe panel beneath it (owner feedback: the row itself must
+          move, not just the action sliding in) */}
+      <div className="mbody" ref={bodyRef}>
+        <div className="idx" role="gridcell">
+          {row.entryLabel}
         </div>
-        <LicenseFact row={row} />
-        <Fact className="dep" value={row.deploymentLabel} />
+        <div className="ncell" role="gridcell">
+          <span className="mtile">{marked ? '✓' : row.initial}</span>
+          <span className="nname">{row.name}</span>
+          <span className="nsum">{row.summary}</span>
+        </div>
+        <div className="mfacts">
+          <div className="cat" role="gridcell">
+            {row.category}
+          </div>
+          <LicenseFact row={row} />
+          <Fact className="dep" value={row.deploymentLabel} />
+        </div>
+        <Fact className="oss" value={row.ossYes ? 'YES' : null} />
+        <Fact className="star" value={row.starsLabel} />
       </div>
-      <Fact className="oss" value={row.ossYes ? 'YES' : null} />
-      <Fact className="star" value={row.starsLabel} />
     </div>
   );
 }

@@ -91,13 +91,20 @@
   scroll-margin-top: 30px;
 }
 
-.mrow > div,
+.mbody > div,
 .mfacts > div {
   padding: 0 10px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   min-width: 0;
+}
+
+/* The row-content wrapper: transparent on desktop — the cells hoisting
+   into the row grid exactly as if it didn't exist — and the opaque moving
+   surface of the swipe gesture on phones. */
+.mbody {
+  display: contents;
 }
 
 /* The fact-line wrapper: transparent on desktop — its cat/lic/dep children
@@ -107,18 +114,18 @@
   display: contents;
 }
 
-/* Swipe-to-mark panel (phone gesture, owner decision): pure feedback,
-   translated offscreen by default; the drag itself is the control. */
+/* Swipe-to-mark panel (phone gesture, owner decision): pure feedback
+   beneath the moving row content — static, revealed as the content
+   travels with the finger. Phones only; desktop never renders it. */
 .mswipe {
+  display: none;
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: 96px;
-  transform: translateX(96px);
   background: var(--blue);
   color: var(--white);
-  display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Red Hat Mono', monospace;
@@ -128,7 +135,6 @@
   text-transform: uppercase;
   pointer-events: none;
   z-index: 1;
-  transition: transform 160ms ease-out;
 }
 
 /* The literal-OSS licensing token: desktop never renders it (the license
@@ -285,18 +291,42 @@
   }
 
   .mrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 8px;
+    display: block;
     height: auto;
-    padding: 11px 12px 10px;
     scroll-margin-top: 0;
+    /* the shell clips what the sliding content vacates and covers */
+    overflow: hidden;
     /* vertical scrolling always wins; horizontal belongs to the swipe */
     touch-action: pan-y;
   }
 
-  .mrow > div,
+  /* the moving surface: the row's content travels with the finger,
+     revealing the static swipe panel beneath — owner feedback, the
+     action sliding in alone read as detached from the gesture */
+  .mbody {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    padding: 11px 12px 10px;
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    transition: transform 160ms ease-out;
+  }
+
+  /* selection paints on the moving surface — the shell's own tint would
+     hide beneath it */
+  .mrow.sel .mbody {
+    background: var(--row-selected);
+    box-shadow: inset 2px 0 0 var(--blue);
+  }
+
+  .mswipe {
+    display: flex;
+  }
+
+  .mbody > div,
   .mfacts > div {
     padding: 0;
   }
@@ -413,8 +443,9 @@
     color: var(--gray);
   }
 
-  /* touch press feedback stands in for hover */
-  .mrow:active {
+  /* touch press feedback stands in for hover — on the moving surface,
+     the shell's own paint hides beneath it */
+  .mrow:active .mbody {
     background: var(--row-hover);
   }
 
