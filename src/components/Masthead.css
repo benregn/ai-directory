@@ -127,7 +127,7 @@
     padding: 0 12px;
     padding-top: env(safe-area-inset-top);
     height: calc(52px + env(safe-area-inset-top));
-    gap: 10px;
+    gap: 8px;
   }
 
   .mastnav,
@@ -147,15 +147,15 @@
   }
 
   .mark b {
-    font-size: 12px;
-    letter-spacing: 0.12em;
+    font-size: 11px;
+    letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
   .mastsearch {
     flex: 1;
     min-width: 0;
-    gap: 8px;
+    gap: 6px;
     margin-left: 0;
   }
 
@@ -168,6 +168,7 @@
     min-width: 0;
     width: auto;
     height: 32px;
+    padding: 0 8px;
     /* 16px minimum — the one non-negotiable mobile type size: anything
        smaller triggers the iOS focus auto-zoom */
     font-size: 16px;

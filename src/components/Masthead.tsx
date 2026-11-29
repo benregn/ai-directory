@@ -1,6 +1,8 @@
 import { flushSync } from 'react-dom';
 import { Input } from '@ui-sdk/react/input';
+import type { ThemePreference } from '../theme.ts';
 import { CopyAction } from './CopyAction.tsx';
+import { ThemeSwitcher } from './ThemeSwitcher.tsx';
 import './Masthead.css';
 
 /**
@@ -18,7 +20,9 @@ export function Masthead({
   categoryCount,
   inert,
   phone = false,
+  theme,
   onQueryChange,
+  onThemeChange,
 }: {
   query: string;
   productCount: number;
@@ -29,7 +33,9 @@ export function Masthead({
   /** Phones get the short placeholder: the count lives in the control bar,
       and a 390px field can't carry the desktop's full invitation. */
   phone?: boolean;
+  theme: ThemePreference;
   onQueryChange: (query: string) => void;
+  onThemeChange: (theme: ThemePreference) => void;
 }) {
   return (
     <header className="masthead" inert={inert}>
@@ -73,6 +79,7 @@ export function Masthead({
         <span className="count mono">
           {productCount} PRODUCTS / {categoryCount} CATEGORIES
         </span>
+        <ThemeSwitcher theme={theme} onThemeChange={onThemeChange} />
       </div>
     </header>
   );

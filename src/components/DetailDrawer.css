@@ -31,6 +31,9 @@
 }
 
 .xbtn {
+  appearance: none;
+  border: 0;
+  background: none;
   color: var(--secondary);
   font-size: 13px;
   padding: 2px 5px;

@@ -17,6 +17,13 @@ import {
   shortlistMarkdown,
   storeViewerState,
 } from './share-state.ts';
+import type { ThemePreference } from './theme.ts';
+import {
+  applyTheme,
+  readThemePreference,
+  storeThemePreference,
+  subscribeSystemTheme,
+} from './theme.ts';
 
 /**
  * Composition root: the shared viewer state is plain React state.
@@ -115,6 +122,10 @@ export default function App() {
   const [hiddenShortlisted, setHiddenShortlisted] = useState(initial.hiddenShortlisted);
   const [sortColumn, setSortColumn] = useState<SortColumn>('star');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  // Theme is personal device state, deliberately outside the #6 write-through:
+  // one fi-theme key in localStorage, never the share URL. Applied imperatively
+  // to <html>; the system listener lives only while the preference is system.
+  const [theme, setTheme] = useState<ThemePreference>(() => readThemePreference());
   const phone = usePhoneViewport();
   const [view, setView] = useState<'list' | 'detail'>('list');
   const [filterOpen, setFilterOpen] = useState(false);
@@ -127,6 +138,15 @@ export default function App() {
     [filteredRows, hiddenShortlisted, shortlist],
   );
   const clearFilters = () => setFilters(emptyFilters());
+
+  useEffect(() => {
+    applyTheme(theme);
+    storeThemePreference(theme);
+    if (theme !== 'system') {
+      return;
+    }
+    return subscribeSystemTheme(() => applyTheme('system'));
+  }, [theme]);
 
   // Write-through: every state change mirrors into the URL and storage.
   // The serialized form is canonical enough that a no-op change writes the
@@ -300,7 +320,9 @@ export default function App() {
         categoryCount={facets.categories.length}
         inert={listInert}
         phone={phone}
+        theme={theme}
         onQueryChange={(query) => setFilters((current) => ({ ...current, query }))}
+        onThemeChange={setTheme}
       />
       <div className="shell">
         <FacetRail

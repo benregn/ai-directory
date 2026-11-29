@@ -5,6 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Factory Index — All Products</title>
+    <script>
+      // Theme boot: resolve the fi-theme preference before first paint so a
+      // dark preference never flashes light. Mirrors src/theme.ts — absence
+      // or an invalid value means system. try/catch-safe: a failure leaves
+      // the default light tokens, exactly as before themes existed.
+      try {
+        var fiTheme = localStorage.getItem('fi-theme');
+        var fiResolved =
+          fiTheme === 'light' || fiTheme === 'dark'
+            ? fiTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = fiResolved;
+        document.documentElement.style.colorScheme = fiResolved;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
