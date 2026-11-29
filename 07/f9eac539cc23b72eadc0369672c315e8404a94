@@ -1,0 +1,30 @@
+index.html
+  s_9c998912c159b0::t_a0366f414c58fd 9,14
+src/theme.ts
+  s_9c998912c159b0::t_a0366f414c58fd 4-8,16
+src/index.css
+  s_9c998912c159b0::t_a0366f414c58fd 37-42
+src/theme-switcher.test.tsx
+  s_9c998912c159b0::t_25ce161c4c7a29 4,98,146
+src/components/ThemeSwitcher.css
+  s_9c998912c159b0::t_a0366f414c58fd 43
+src/App.tsx
+  s_9c998912c159b0::t_a0366f414c58fd 126
+  s_9c998912c159b0::t_1e78c961cdb742 127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "07f9eac539cc23b72eadc0369672c315e8404a94",
+  "prompts": {},
+  "sessions": {
+    "s_9c998912c159b0": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "issue-17-impl",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson <benregn@gmail.com>"
+    }
+  }
+}
