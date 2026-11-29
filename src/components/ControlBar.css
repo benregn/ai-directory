@@ -12,14 +12,14 @@
   gap: 8px;
   font-family: 'Red Hat Mono', monospace;
   font-size: 11px;
-  color: var(--gray);
+  color: var(--secondary);
 }
 
 .cb-btn {
   appearance: none;
   border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--ink);
+  background: var(--canvas);
+  color: var(--text);
   font: inherit;
   font-weight: 500;
   height: 30px;
@@ -32,7 +32,7 @@
 
 .cb-btn b {
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .cb-btn.on {
@@ -52,7 +52,7 @@
 
 .cb-res {
   margin-left: auto;
-  color: var(--ink);
+  color: var(--text);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -68,7 +68,7 @@
   overflow-x: auto;
   font-family: 'Red Hat Mono', monospace;
   font-size: 10.5px;
-  color: var(--gray);
+  color: var(--secondary);
   scrollbar-width: none;
 }
 
@@ -82,7 +82,7 @@
   align-items: center;
   gap: 5px;
   border: 1px solid var(--line);
-  background: var(--white);
+  background: var(--canvas);
   padding: 4px 8px;
   white-space: nowrap;
   max-width: 260px;
@@ -91,7 +91,7 @@
 }
 
 .cb-chip b {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -133,7 +133,7 @@
   z-index: 30;
   border: 0;
   padding: 0;
-  background: rgba(20, 24, 29, 0.34);
+  background: var(--veil);
   cursor: default;
 }
 
@@ -143,8 +143,8 @@
   right: 0;
   bottom: 0;
   z-index: 31;
-  background: var(--white);
-  border-top: 1px solid var(--ink);
+  background: var(--canvas);
+  border-top: 1px solid var(--text);
   padding-bottom: max(8px, env(safe-area-inset-bottom));
 }
 
@@ -160,7 +160,7 @@
   border-bottom: 1px solid var(--line);
   font-family: 'Red Hat Mono', monospace;
   font-size: 12px;
-  color: var(--ink);
+  color: var(--text);
   cursor: pointer;
   text-align: left;
 }

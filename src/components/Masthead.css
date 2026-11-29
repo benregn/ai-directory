@@ -2,7 +2,7 @@
 .masthead {
   height: 52px;
   flex: none;
-  background: var(--ink);
+  background: var(--chrome-bg);
   display: flex;
   align-items: center;
   padding: 0 20px;
@@ -18,8 +18,8 @@
 .mark .tile {
   width: 22px;
   height: 22px;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--chrome-fg);
+  color: var(--chrome-bg);
   font-weight: 700;
   font-size: 13px;
   display: flex;
@@ -28,7 +28,7 @@
 }
 
 .mark b {
-  color: var(--white);
+  color: var(--chrome-fg);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -59,8 +59,8 @@
 }
 
 .mastnav a.on {
-  color: var(--white);
-  border-bottom: 2px solid var(--white);
+  color: var(--chrome-fg);
+  border-bottom: 2px solid var(--chrome-fg);
   padding-bottom: 3px;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .mastsearch input::placeholder {
-  color: var(--gray);
+  color: var(--field-placeholder);
 }
 
 .mastsearch .count {
@@ -110,7 +110,7 @@
 }
 
 .mastsearch .copylink:hover {
-  color: var(--white);
+  color: var(--chrome-fg);
 }
 
 .mastsearch .copylink:focus-visible {
